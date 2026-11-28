@@ -37,6 +37,26 @@ def load_jsonl(path: Path) -> list[dict[str, Any]]:
     ]
 
 
+def validate_freeze(
+    matchday: int,
+    predictions: list[dict[str, Any]],
+    reviews: list[dict[str, Any]],
+    cutoff: datetime,
+) -> None:
+    def parse(value: str) -> datetime:
+        timestamp = datetime.fromisoformat(value.replace("Z", "+00:00"))
+        if timestamp.utcoffset() is None:
+            raise ValueError("UCL archives require timezone-aware timestamps")
+        return timestamp
+
+    for prediction in predictions:
+        if parse(prediction["kickoff_utc"]) <= cutoff:
+            raise ValueError(f"refusing a post-kickoff forecast for match {prediction['match_id']}")
+    for review in reviews:
+        if int(review["matchday"]) >= matchday or parse(review["generated_at_utc"]) > cutoff:
+            raise ValueError("UCL learning reviews must precede the forecast")
+
+
 def raw_ucl_forecast(
     contextual: dict[str, Any], calibration_config: dict[str, Any]
 ) -> dict[str, Any]:
@@ -127,6 +147,8 @@ def main() -> int:
     }
     if set(baseline_by_id) != set(contextual_by_id) or len(baseline_by_id) != 18:
         raise ValueError("UCL base and context must reconcile to 18 fixtures")
+    if len(baseline) != 18 or len(contextual) != 18:
+        raise ValueError("UCL slate must not contain duplicate fixtures")
     if any(int(row["fixture"]["round"]) != args.matchday for row in baseline):
         raise ValueError("UCL cycle contains the wrong matchday")
 
@@ -141,6 +163,8 @@ def main() -> int:
     ):
         base = baseline_by_id[match_id]
         context = contextual_by_id[match_id]
+        if context["fixture"]["kickoff_utc"] != base["fixture"]["kickoff_utc"]:
+            raise ValueError(f"UCL base and context have different kickoff times for match {match_id}")
         raw = raw_ucl_forecast(context, calibration_config)
         side = evaluate_side(base, context, raw, decision_config)
         total = evaluate_total(raw, decision_config)
@@ -179,7 +203,6 @@ def main() -> int:
         "version": "clubalpha_ucl_alpha_cycle_v1_1_league_strength",
         "status": "provisional_research_uncalibrated",
         "as_of": args.as_of,
-        "generated_at_utc": datetime.now(timezone.utc).isoformat(),
         "competition": "Champions League",
         "season": "2026/2027",
         "completed_evidence": {
@@ -276,11 +299,12 @@ def main() -> int:
             "capital_deployment_ready": False,
         },
     }
+    cutoff = datetime.now(timezone.utc)
+    validate_freeze(args.matchday, predictions, reviews, cutoff)
+    payload["generated_at_utc"] = cutoff.isoformat()
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(
-        json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
-        encoding="utf-8",
-    )
+    with args.output.open("x", encoding="utf-8") as output:
+        output.write(json.dumps(payload, ensure_ascii=False, indent=2) + "\n")
     print(
         json.dumps(
             {

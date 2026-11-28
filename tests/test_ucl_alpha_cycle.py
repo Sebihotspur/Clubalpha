@@ -1,9 +1,26 @@
 import unittest
+from datetime import datetime, timezone
 
-from research.build_ucl_alpha_cycle_v1 import raw_ucl_forecast
+from research.build_ucl_alpha_cycle_v1 import raw_ucl_forecast, validate_freeze
 
 
 class UclAlphaCycleTests(unittest.TestCase):
+    def test_cycle_only_freezes_with_prior_reviews_and_future_fixtures(self):
+        cutoff = datetime(2026, 12, 8, 17, 44, tzinfo=timezone.utc)
+        predictions = [{"match_id": 42, "kickoff_utc": "2026-12-08T17:45:00Z"}]
+        prior = [{"matchday": 5, "generated_at_utc": "2026-11-27T15:00:00Z"}]
+        validate_freeze(6, predictions, prior, cutoff)
+        with self.assertRaisesRegex(ValueError, "post-kickoff forecast"):
+            validate_freeze(6, predictions, prior, cutoff.replace(minute=45))
+        with self.assertRaisesRegex(ValueError, "reviews must precede"):
+            validate_freeze(5, predictions, prior, cutoff)
+        with self.assertRaisesRegex(ValueError, "reviews must precede"):
+            validate_freeze(
+                6, predictions,
+                [{"matchday": 5, "generated_at_utc": "2026-12-09T00:00:00Z"}],
+                cutoff,
+            )
+
     def test_raw_forecast_is_explicitly_uncalibrated(self):
         contextual = {
             "fixture": {"match_id": 1},
