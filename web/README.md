@@ -34,3 +34,11 @@ settlements via the existing result collectors, regenerate the site with
 linked Vercel project. The display discovers dated artifacts on rebuild; it
 does not place wagers, generate predictions, or treat score-only fixtures as
 scored forecasts.
+
+The scheduled research run calls `web/scripts/publish_if_changed.py` after
+committing verified updates. The publisher compares the rebuilt dashboard and
+matchups with production, skips timestamp-only scoreboard checks, and runs the
+tests before deploying. It stages only `web/public` and the existing linked
+Vercel project configuration. The paper task stays responsible for accounting;
+it does not deploy. An authentication or validation failure is reported
+without replacing the last good site.

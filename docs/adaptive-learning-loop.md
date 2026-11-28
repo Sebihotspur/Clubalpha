@@ -41,8 +41,9 @@ quotes. Score 1X2 and O/U 2.5 by competition against historical or naive
 baselines and the saved market consensus where available. Use probability
 scores and calibration as well as hit rate. Track closing-price comparisons
 only when comparable closing quotes exist. Leave paper accounting to its
-existing settlement task. Do not merge, deploy, promote the champion or place
-trades as part of the research pass.
+existing settlement task. Do not merge, promote the champion or place trades
+as part of the research pass. After committing verified public data, use the
+publisher documented in `web/README.md` to update the existing Vercel site.
 
 ## Match Learning Card
 
