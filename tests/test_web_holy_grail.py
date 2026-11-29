@@ -615,13 +615,17 @@ class WebHolyGrailTests(unittest.TestCase):
         self.assertGreater(
             calibration["draw_calibration"]["applied_logit_correction"], 0
         )
-        calibration_artifact = json.loads(
-            (
-                ROOT
-                / "artifacts/fixture_calibration"
-                / calibration["as_of"]
-                / "calibration.json"
-            ).read_text(encoding="utf-8")
+        saved_calibrations = (
+            json.loads(path.read_text(encoding="utf-8"))
+            for path in sorted(
+                (ROOT / "artifacts/fixture_calibration").glob("*/calibration.json"),
+                reverse=True,
+            )
+        )
+        calibration_artifact = next(
+            saved for saved in saved_calibrations
+            if saved["as_of"] == calibration["as_of"]
+            and saved["training_matches"] == calibration["training_matches"]
         )
         self.assertEqual(
             calibration["active_team_venue_modifiers"],
