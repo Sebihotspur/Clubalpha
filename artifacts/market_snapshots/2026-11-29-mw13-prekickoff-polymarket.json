@@ -1,0 +1,1432 @@
+{
+  "version": "clubalpha_polymarket_readonly_v1",
+  "status": "read_only_market_observation",
+  "captured_at_utc": "2026-11-29T22:43:33.945686+00:00",
+  "sources": {
+    "events": "https://gamma-api.polymarket.com",
+    "order_books": "https://clob.polymarket.com",
+    "authentication": "none"
+  },
+  "fixtures": [
+    {
+      "fixture": {
+        "match_id": 5795539,
+        "source": "fotmob",
+        "source_scope": "premier_league_current",
+        "competition_id": 47,
+        "competition_stage_id": null,
+        "competition": "Premier League",
+        "round": 13,
+        "kickoff_utc": "2026-12-01T20:00:00Z",
+        "home_team_id": 8669,
+        "home_team": "Coventry City",
+        "away_team_id": 9902,
+        "away_team": "Ipswich Town",
+        "score": null,
+        "started": false,
+        "finished": false,
+        "cancelled": false,
+        "season": "2026/2027"
+      },
+      "football_baseline": {
+        "predicted_xg": {
+          "home": 1.638609,
+          "away": 1.380235,
+          "total": 3.018844
+        },
+        "home_win": 0.43644,
+        "draw": 0.24062,
+        "away_win": 0.32294,
+        "over_2_5": 0.57992,
+        "under_2_5": 0.42008
+      },
+      "model": {
+        "home_win": 0.35026,
+        "draw": 0.279153,
+        "away_win": 0.370587,
+        "over_2_5": 0.557792,
+        "under_2_5": 0.442208
+      },
+      "prematch_load": {
+        "home": "high",
+        "away": "high"
+      },
+      "market_available": true,
+      "one_x_two": {
+        "event_id": "1449627",
+        "event_slug": "epl-cov-ips-2026-12-01",
+        "event_liquidity": 251812.1585,
+        "event_volume": 1876.4391449999998,
+        "outcomes": {
+          "home_win": {
+            "book": {
+              "token_id": "111895456177511963746972896662631259307863359205113217485993878618391303449782",
+              "best_bid": 0.42,
+              "best_ask": 0.43,
+              "midpoint": 0.425,
+              "spread": 0.010000000000000009,
+              "top_ask_shares": 12126.26,
+              "top_ask_notional": 5214.2918,
+              "ask_notional_within_2c": 17353.2377,
+              "minimum_order_size": 5.0,
+              "tick_size": 0.01
+            },
+            "model_probability": 0.35026,
+            "market_no_vig_probability": 0.4228855721393035,
+            "edge_vs_best_ask": -0.07973999999999998
+          },
+          "draw": {
+            "book": {
+              "token_id": "2764962741982717407610418184267476062114373030311702801436337383366786416044",
+              "best_bid": 0.27,
+              "best_ask": 0.28,
+              "midpoint": 0.275,
+              "spread": 0.010000000000000009,
+              "top_ask_shares": 14965.29,
+              "top_ask_notional": 4190.2812,
+              "ask_notional_within_2c": 32072.724100000003,
+              "minimum_order_size": 5.0,
+              "tick_size": 0.01
+            },
+            "model_probability": 0.279153,
+            "market_no_vig_probability": 0.27363184079601993,
+            "edge_vs_best_ask": -0.0008470000000000422
+          },
+          "away_win": {
+            "book": {
+              "token_id": "69055662561102906683675399277019682354243753573168201635761780292698032343180",
+              "best_bid": 0.3,
+              "best_ask": 0.31,
+              "midpoint": 0.305,
+              "spread": 0.010000000000000009,
+              "top_ask_shares": 1512.71,
+              "top_ask_notional": 468.94010000000003,
+              "ask_notional_within_2c": 6946.650799999999,
+              "minimum_order_size": 5.0,
+              "tick_size": 0.01
+            },
+            "model_probability": 0.370587,
+            "market_no_vig_probability": 0.3034825870646766,
+            "edge_vs_best_ask": 0.060587
+          }
+        }
+      },
+      "over_under_2_5": {
+        "market_id": "7292559",
+        "market_slug": "epl-cov-ips-2026-12-01-total-2pt5",
+        "reported_liquidity": 36347.625,
+        "reported_volume": 0.0,
+        "over": {
+          "book": {
+            "token_id": "72842178140229738219385008775887470102838513060308932637211910103597702443508",
+            "best_bid": 0.56,
+            "best_ask": 0.57,
+            "midpoint": 0.565,
+            "spread": 0.009999999999999898,
+            "top_ask_shares": 1567.71,
+            "top_ask_notional": 893.5947,
+            "ask_notional_within_2c": 4872.0075,
+            "minimum_order_size": 5.0,
+            "tick_size": 0.01
+          },
+          "model_probability": 0.557792,
+          "edge_vs_best_ask": -0.012207999999999997
+        },
+        "under": {
+          "book": {
+            "token_id": "84793027728729409696373705177646118557677943557664280777466991908749585437108",
+            "best_bid": 0.43,
+            "best_ask": 0.44,
+            "midpoint": 0.435,
+            "spread": 0.010000000000000009,
+            "top_ask_shares": 3587.0,
+            "top_ask_notional": 1578.28,
+            "ask_notional_within_2c": 5682.978,
+            "minimum_order_size": 5.0,
+            "tick_size": 0.01
+          },
+          "model_probability": 0.442208,
+          "edge_vs_best_ask": 0.0022079999999999878
+        }
+      },
+      "decision_boundaries": {
+        "read_only": true,
+        "wallet_used": false,
+        "credentials_used": false,
+        "trading_endpoint_present": false,
+        "probability_validated": false,
+        "market_ready": false,
+        "capital_deployment_ready": false
+      }
+    },
+    {
+      "fixture": {
+        "match_id": 5795538,
+        "source": "fotmob",
+        "source_scope": "premier_league_current",
+        "competition_id": 47,
+        "competition_stage_id": null,
+        "competition": "Premier League",
+        "round": 13,
+        "kickoff_utc": "2026-12-02T19:30:00Z",
+        "home_team_id": 8455,
+        "home_team": "Chelsea",
+        "away_team_id": 9826,
+        "away_team": "Crystal Palace",
+        "score": null,
+        "started": false,
+        "finished": false,
+        "cancelled": false,
+        "season": "2026/2027"
+      },
+      "football_baseline": {
+        "predicted_xg": {
+          "home": 1.977885,
+          "away": 1.370542,
+          "total": 3.348427
+        },
+        "home_win": 0.52008,
+        "draw": 0.21838,
+        "away_win": 0.26154,
+        "over_2_5": 0.64762,
+        "under_2_5": 0.35238
+      },
+      "model": {
+        "home_win": 0.505634,
+        "draw": 0.250696,
+        "away_win": 0.24367,
+        "over_2_5": 0.633136,
+        "under_2_5": 0.366864
+      },
+      "prematch_load": {
+        "home": "medium",
+        "away": "high"
+      },
+      "market_available": true,
+      "one_x_two": {
+        "event_id": "1454545",
+        "event_slug": "epl-che-cry-2026-12-02",
+        "event_liquidity": 95440.6397,
+        "event_volume": 696.984815,
+        "outcomes": {
+          "home_win": {
+            "book": {
+              "token_id": "60793855220194112395377870457030590995235071221996748767266565905598503727884",
+              "best_bid": 0.61,
+              "best_ask": 0.62,
+              "midpoint": 0.615,
+              "spread": 0.010000000000000009,
+              "top_ask_shares": 5072.76,
+              "top_ask_notional": 3145.1112000000003,
+              "ask_notional_within_2c": 8831.175899999998,
+              "minimum_order_size": 5.0,
+              "tick_size": 0.01
+            },
+            "model_probability": 0.505634,
+            "market_no_vig_probability": 0.6180904522613064,
+            "edge_vs_best_ask": -0.11436599999999997
+          },
+          "draw": {
+            "book": {
+              "token_id": "11567960747968711881093178148759826724600949476132596106521977811683455683635",
+              "best_bid": 0.2,
+              "best_ask": 0.21,
+              "midpoint": 0.20500000000000002,
+              "spread": 0.009999999999999981,
+              "top_ask_shares": 1324.96,
+              "top_ask_notional": 278.2416,
+              "ask_notional_within_2c": 3814.3494,
+              "minimum_order_size": 5.0,
+              "tick_size": 0.01
+            },
+            "model_probability": 0.250696,
+            "market_no_vig_probability": 0.20603015075376885,
+            "edge_vs_best_ask": 0.04069599999999998
+          },
+          "away_win": {
+            "book": {
+              "token_id": "75130323730810836258595247565558047861257975368064286046832456137823283075363",
+              "best_bid": 0.17,
+              "best_ask": 0.18,
+              "midpoint": 0.175,
+              "spread": 0.009999999999999981,
+              "top_ask_shares": 1146.97,
+              "top_ask_notional": 206.4546,
+              "ask_notional_within_2c": 1365.5176999999999,
+              "minimum_order_size": 5.0,
+              "tick_size": 0.01
+            },
+            "model_probability": 0.24367,
+            "market_no_vig_probability": 0.17587939698492458,
+            "edge_vs_best_ask": 0.06367
+          }
+        }
+      },
+      "over_under_2_5": {
+        "market_id": "7324539",
+        "market_slug": "epl-che-cry-2026-12-02-total-2pt5",
+        "reported_liquidity": 16044.3611,
+        "reported_volume": 0.0,
+        "over": {
+          "book": {
+            "token_id": "9764574236836756862904320409735322149145387828973710682253565076014155302911",
+            "best_bid": 0.64,
+            "best_ask": 0.65,
+            "midpoint": 0.645,
+            "spread": 0.010000000000000009,
+            "top_ask_shares": 2901.56,
+            "top_ask_notional": 1886.0140000000001,
+            "ask_notional_within_2c": 5735.600200000001,
+            "minimum_order_size": 5.0,
+            "tick_size": 0.01
+          },
+          "model_probability": 0.633136,
+          "edge_vs_best_ask": -0.01686399999999999
+        },
+        "under": {
+          "book": {
+            "token_id": "70132017885624012298795073378813653436860089002146719967690029714566306050667",
+            "best_bid": 0.35,
+            "best_ask": 0.36,
+            "midpoint": 0.355,
+            "spread": 0.010000000000000009,
+            "top_ask_shares": 1227.68,
+            "top_ask_notional": 441.9648,
+            "ask_notional_within_2c": 2516.6102,
+            "minimum_order_size": 5.0,
+            "tick_size": 0.01
+          },
+          "model_probability": 0.366864,
+          "edge_vs_best_ask": 0.006864000000000037
+        }
+      },
+      "decision_boundaries": {
+        "read_only": true,
+        "wallet_used": false,
+        "credentials_used": false,
+        "trading_endpoint_present": false,
+        "probability_validated": false,
+        "market_ready": false,
+        "capital_deployment_ready": false
+      }
+    },
+    {
+      "fixture": {
+        "match_id": 5795540,
+        "source": "fotmob",
+        "source_scope": "premier_league_current",
+        "competition_id": 47,
+        "competition_stage_id": null,
+        "competition": "Premier League",
+        "round": 13,
+        "kickoff_utc": "2026-12-02T19:30:00Z",
+        "home_team_id": 8667,
+        "home_team": "Hull City",
+        "away_team_id": 10203,
+        "away_team": "Nottingham Forest",
+        "score": null,
+        "started": false,
+        "finished": false,
+        "cancelled": false,
+        "season": "2026/2027"
+      },
+      "football_baseline": {
+        "predicted_xg": {
+          "home": 1.290021,
+          "away": 1.475177,
+          "total": 2.765198
+        },
+        "home_win": 0.33216,
+        "draw": 0.25312,
+        "away_win": 0.41472,
+        "over_2_5": 0.52404,
+        "under_2_5": 0.47596
+      },
+      "model": {
+        "home_win": 0.262016,
+        "draw": 0.282651,
+        "away_win": 0.455333,
+        "over_2_5": 0.505925,
+        "under_2_5": 0.494075
+      },
+      "prematch_load": {
+        "home": "high",
+        "away": "medium"
+      },
+      "market_available": true,
+      "one_x_two": {
+        "event_id": "1454544",
+        "event_slug": "epl-hul-not-2026-12-02",
+        "event_liquidity": 151555.5883,
+        "event_volume": 1844.15283,
+        "outcomes": {
+          "home_win": {
+            "book": {
+              "token_id": "88660784869920297663792383828222882511707436260213024079232562510759429488195",
+              "best_bid": 0.23,
+              "best_ask": 0.25,
+              "midpoint": 0.24,
+              "spread": 0.01999999999999999,
+              "top_ask_shares": 9440.04,
+              "top_ask_notional": 2360.01,
+              "ask_notional_within_2c": 8833.5848,
+              "minimum_order_size": 5.0,
+              "tick_size": 0.01
+            },
+            "model_probability": 0.262016,
+            "market_no_vig_probability": 0.2376237623762376,
+            "edge_vs_best_ask": 0.012016000000000027
+          },
+          "draw": {
+            "book": {
+              "token_id": "12878061006950953450189431609459746331526064709148084156903992764018212693403",
+              "best_bid": 0.27,
+              "best_ask": 0.28,
+              "midpoint": 0.275,
+              "spread": 0.010000000000000009,
+              "top_ask_shares": 13012.25,
+              "top_ask_notional": 3643.4300000000003,
+              "ask_notional_within_2c": 11929.5805,
+              "minimum_order_size": 5.0,
+              "tick_size": 0.01
+            },
+            "model_probability": 0.282651,
+            "market_no_vig_probability": 0.2722772277227723,
+            "edge_vs_best_ask": 0.002650999999999959
+          },
+          "away_win": {
+            "book": {
+              "token_id": "18026766773604687289478674360440594002310890180388789095887515225204880256618",
+              "best_bid": 0.49,
+              "best_ask": 0.5,
+              "midpoint": 0.495,
+              "spread": 0.010000000000000009,
+              "top_ask_shares": 12525.56,
+              "top_ask_notional": 6262.78,
+              "ask_notional_within_2c": 16865.170299999998,
+              "minimum_order_size": 5.0,
+              "tick_size": 0.01
+            },
+            "model_probability": 0.455333,
+            "market_no_vig_probability": 0.4900990099009901,
+            "edge_vs_best_ask": -0.04466700000000001
+          }
+        }
+      },
+      "over_under_2_5": {
+        "market_id": "7324590",
+        "market_slug": "epl-hul-not-2026-12-02-total-2pt5",
+        "reported_liquidity": 15422.0734,
+        "reported_volume": 28.92,
+        "over": {
+          "book": {
+            "token_id": "82281865836406087999264224949640353059131971272824414776468962224281311450138",
+            "best_bid": 0.49,
+            "best_ask": 0.5,
+            "midpoint": 0.495,
+            "spread": 0.010000000000000009,
+            "top_ask_shares": 1158.39,
+            "top_ask_notional": 579.195,
+            "ask_notional_within_2c": 3235.5246,
+            "minimum_order_size": 5.0,
+            "tick_size": 0.01
+          },
+          "model_probability": 0.505925,
+          "edge_vs_best_ask": 0.005924999999999958
+        },
+        "under": {
+          "book": {
+            "token_id": "65387690918262050009719429127031757250330099215863880800429595692797713299271",
+            "best_bid": 0.5,
+            "best_ask": 0.51,
+            "midpoint": 0.505,
+            "spread": 0.010000000000000009,
+            "top_ask_shares": 1413.21,
+            "top_ask_notional": 720.7371,
+            "ask_notional_within_2c": 3733.6269,
+            "minimum_order_size": 5.0,
+            "tick_size": 0.01
+          },
+          "model_probability": 0.494075,
+          "edge_vs_best_ask": -0.015925000000000022
+        }
+      },
+      "decision_boundaries": {
+        "read_only": true,
+        "wallet_used": false,
+        "credentials_used": false,
+        "trading_endpoint_present": false,
+        "probability_validated": false,
+        "market_ready": false,
+        "capital_deployment_ready": false
+      }
+    },
+    {
+      "fixture": {
+        "match_id": 5795541,
+        "source": "fotmob",
+        "source_scope": "premier_league_current",
+        "competition_id": 47,
+        "competition_stage_id": null,
+        "competition": "Premier League",
+        "round": 13,
+        "kickoff_utc": "2026-12-02T19:30:00Z",
+        "home_team_id": 8650,
+        "home_team": "Liverpool",
+        "away_team_id": 8472,
+        "away_team": "Sunderland",
+        "score": null,
+        "started": false,
+        "finished": false,
+        "cancelled": false,
+        "season": "2026/2027"
+      },
+      "football_baseline": {
+        "predicted_xg": {
+          "home": 1.849801,
+          "away": 0.993349,
+          "total": 2.84315
+        },
+        "home_win": 0.57402,
+        "draw": 0.2237,
+        "away_win": 0.20228,
+        "over_2_5": 0.54118,
+        "under_2_5": 0.45882
+      },
+      "model": {
+        "home_win": 0.539378,
+        "draw": 0.263878,
+        "away_win": 0.196744,
+        "over_2_5": 0.513428,
+        "under_2_5": 0.486572
+      },
+      "prematch_load": {
+        "home": "high",
+        "away": "high"
+      },
+      "market_available": true,
+      "one_x_two": {
+        "event_id": "1454546",
+        "event_slug": "epl-liv-sun-2026-12-02",
+        "event_liquidity": 406123.6782,
+        "event_volume": 530.511881,
+        "outcomes": {
+          "home_win": {
+            "book": {
+              "token_id": "11904665340611673309186773416707187667609111463982287121803799174816982368965",
+              "best_bid": 0.73,
+              "best_ask": 0.75,
+              "midpoint": 0.74,
+              "spread": 0.020000000000000018,
+              "top_ask_shares": 54654.29,
+              "top_ask_notional": 40990.7175,
+              "ask_notional_within_2c": 131695.4021,
+              "minimum_order_size": 5.0,
+              "tick_size": 0.01
+            },
+            "model_probability": 0.539378,
+            "market_no_vig_probability": 0.74,
+            "edge_vs_best_ask": -0.21062199999999998
+          },
+          "draw": {
+            "book": {
+              "token_id": "17396394877863177143630263602342908559919000722841923985163379284680103583014",
+              "best_bid": 0.16,
+              "best_ask": 0.17,
+              "midpoint": 0.165,
+              "spread": 0.010000000000000009,
+              "top_ask_shares": 3136.11,
+              "top_ask_notional": 533.1387000000001,
+              "ask_notional_within_2c": 3007.8734,
+              "minimum_order_size": 5.0,
+              "tick_size": 0.01
+            },
+            "model_probability": 0.263878,
+            "market_no_vig_probability": 0.165,
+            "edge_vs_best_ask": 0.09387799999999999
+          },
+          "away_win": {
+            "book": {
+              "token_id": "38261069161436733267006371956715159839028176545306828599993888928175004356194",
+              "best_bid": 0.09,
+              "best_ask": 0.1,
+              "midpoint": 0.095,
+              "spread": 0.010000000000000009,
+              "top_ask_shares": 14011.39,
+              "top_ask_notional": 1401.1390000000001,
+              "ask_notional_within_2c": 8572.5729,
+              "minimum_order_size": 5.0,
+              "tick_size": 0.01
+            },
+            "model_probability": 0.196744,
+            "market_no_vig_probability": 0.095,
+            "edge_vs_best_ask": 0.096744
+          }
+        }
+      },
+      "over_under_2_5": {
+        "market_id": "7324488",
+        "market_slug": "epl-liv-sun-2026-12-02-total-2pt5",
+        "reported_liquidity": 18122.0035,
+        "reported_volume": 240.163935,
+        "over": {
+          "book": {
+            "token_id": "21790402645887081823463004336744222587414644026579138119492719135433876265116",
+            "best_bid": 0.61,
+            "best_ask": 0.62,
+            "midpoint": 0.615,
+            "spread": 0.010000000000000009,
+            "top_ask_shares": 1540.56,
+            "top_ask_notional": 955.1472,
+            "ask_notional_within_2c": 4742.4489,
+            "minimum_order_size": 5.0,
+            "tick_size": 0.01
+          },
+          "model_probability": 0.513428,
+          "edge_vs_best_ask": -0.106572
+        },
+        "under": {
+          "book": {
+            "token_id": "69627877434892883122837578529118038087663513679900705497893403993853284026662",
+            "best_bid": 0.38,
+            "best_ask": 0.39,
+            "midpoint": 0.385,
+            "spread": 0.010000000000000009,
+            "top_ask_shares": 3094.3,
+            "top_ask_notional": 1206.777,
+            "ask_notional_within_2c": 3545.1986,
+            "minimum_order_size": 5.0,
+            "tick_size": 0.01
+          },
+          "model_probability": 0.486572,
+          "edge_vs_best_ask": 0.09657199999999999
+        }
+      },
+      "decision_boundaries": {
+        "read_only": true,
+        "wallet_used": false,
+        "credentials_used": false,
+        "trading_endpoint_present": false,
+        "probability_validated": false,
+        "market_ready": false,
+        "capital_deployment_ready": false
+      }
+    },
+    {
+      "fixture": {
+        "match_id": 5795542,
+        "source": "fotmob",
+        "source_scope": "premier_league_current",
+        "competition_id": 47,
+        "competition_stage_id": null,
+        "competition": "Premier League",
+        "round": 13,
+        "kickoff_utc": "2026-12-02T19:30:00Z",
+        "home_team_id": 8456,
+        "home_team": "Manchester City",
+        "away_team_id": 8463,
+        "away_team": "Leeds United",
+        "score": null,
+        "started": false,
+        "finished": false,
+        "cancelled": false,
+        "season": "2026/2027"
+      },
+      "football_baseline": {
+        "predicted_xg": {
+          "home": 1.817196,
+          "away": 1.213917,
+          "total": 3.031113
+        },
+        "home_win": 0.50952,
+        "draw": 0.23132,
+        "away_win": 0.25916,
+        "over_2_5": 0.58462,
+        "under_2_5": 0.41538
+      },
+      "model": {
+        "home_win": 0.451096,
+        "draw": 0.271275,
+        "away_win": 0.277629,
+        "over_2_5": 0.553827,
+        "under_2_5": 0.446173
+      },
+      "prematch_load": {
+        "home": "high",
+        "away": "medium"
+      },
+      "market_available": true,
+      "one_x_two": {
+        "event_id": "1454543",
+        "event_slug": "epl-mac-lee-2026-12-02",
+        "event_liquidity": 120767.089,
+        "event_volume": 6567.539335999999,
+        "outcomes": {
+          "home_win": {
+            "book": {
+              "token_id": "51229276410235394918326563690102891724474795647494960694726279267170584559873",
+              "best_bid": 0.58,
+              "best_ask": 0.59,
+              "midpoint": 0.585,
+              "spread": 0.010000000000000009,
+              "top_ask_shares": 7801.47,
+              "top_ask_notional": 4602.8673,
+              "ask_notional_within_2c": 14706.2175,
+              "minimum_order_size": 5.0,
+              "tick_size": 0.01
+            },
+            "model_probability": 0.451096,
+            "market_no_vig_probability": 0.582089552238806,
+            "edge_vs_best_ask": -0.13890399999999997
+          },
+          "draw": {
+            "book": {
+              "token_id": "46155473148813556722816045296819994989517053880005324676874671034902874916116",
+              "best_bid": 0.22,
+              "best_ask": 0.23,
+              "midpoint": 0.225,
+              "spread": 0.010000000000000009,
+              "top_ask_shares": 5067.43,
+              "top_ask_notional": 1165.5089,
+              "ask_notional_within_2c": 6228.3157,
+              "minimum_order_size": 5.0,
+              "tick_size": 0.01
+            },
+            "model_probability": 0.271275,
+            "market_no_vig_probability": 0.2238805970149254,
+            "edge_vs_best_ask": 0.04127499999999998
+          },
+          "away_win": {
+            "book": {
+              "token_id": "63606730565103363766794860535530427490970576120362617813536807760008661490422",
+              "best_bid": 0.19,
+              "best_ask": 0.2,
+              "midpoint": 0.195,
+              "spread": 0.010000000000000009,
+              "top_ask_shares": 5339.23,
+              "top_ask_notional": 1067.846,
+              "ask_notional_within_2c": 5638.9092,
+              "minimum_order_size": 5.0,
+              "tick_size": 0.01
+            },
+            "model_probability": 0.277629,
+            "market_no_vig_probability": 0.1940298507462687,
+            "edge_vs_best_ask": 0.077629
+          }
+        }
+      },
+      "over_under_2_5": {
+        "market_id": "7324646",
+        "market_slug": "epl-mac-lee-2026-12-02-total-2pt5",
+        "reported_liquidity": 13465.5642,
+        "reported_volume": 349.814912,
+        "over": {
+          "book": {
+            "token_id": "81730701883255830310694066815847238944200552941710739924759541401779706590943",
+            "best_bid": 0.6,
+            "best_ask": 0.61,
+            "midpoint": 0.605,
+            "spread": 0.010000000000000009,
+            "top_ask_shares": 2438.95,
+            "top_ask_notional": 1487.7595,
+            "ask_notional_within_2c": 5121.193,
+            "minimum_order_size": 5.0,
+            "tick_size": 0.01
+          },
+          "model_probability": 0.553827,
+          "edge_vs_best_ask": -0.05617300000000003
+        },
+        "under": {
+          "book": {
+            "token_id": "23065110486479361768712276420865467242557339590918091769652176665858441322632",
+            "best_bid": 0.39,
+            "best_ask": 0.4,
+            "midpoint": 0.395,
+            "spread": 0.010000000000000009,
+            "top_ask_shares": 1011.54,
+            "top_ask_notional": 404.616,
+            "ask_notional_within_2c": 2095.5978999999998,
+            "minimum_order_size": 5.0,
+            "tick_size": 0.01
+          },
+          "model_probability": 0.446173,
+          "edge_vs_best_ask": 0.046172999999999964
+        }
+      },
+      "decision_boundaries": {
+        "read_only": true,
+        "wallet_used": false,
+        "credentials_used": false,
+        "trading_endpoint_present": false,
+        "probability_validated": false,
+        "market_ready": false,
+        "capital_deployment_ready": false
+      }
+    },
+    {
+      "fixture": {
+        "match_id": 5795535,
+        "source": "fotmob",
+        "source_scope": "premier_league_current",
+        "competition_id": 47,
+        "competition_stage_id": null,
+        "competition": "Premier League",
+        "round": 13,
+        "kickoff_utc": "2026-12-02T20:15:00Z",
+        "home_team_id": 8678,
+        "home_team": "AFC Bournemouth",
+        "away_team_id": 10204,
+        "away_team": "Brighton & Hove Albion",
+        "score": null,
+        "started": false,
+        "finished": false,
+        "cancelled": false,
+        "season": "2026/2027"
+      },
+      "football_baseline": {
+        "predicted_xg": {
+          "home": 1.597177,
+          "away": 1.301642,
+          "total": 2.898819
+        },
+        "home_win": 0.44064,
+        "draw": 0.2475,
+        "away_win": 0.31186,
+        "over_2_5": 0.55126,
+        "under_2_5": 0.44874
+      },
+      "model": {
+        "home_win": 0.414506,
+        "draw": 0.282738,
+        "away_win": 0.302756,
+        "over_2_5": 0.529083,
+        "under_2_5": 0.470917
+      },
+      "prematch_load": {
+        "home": "high",
+        "away": "high"
+      },
+      "market_available": true,
+      "one_x_two": {
+        "event_id": "1455053",
+        "event_slug": "epl-bou-bri-2026-12-02",
+        "event_liquidity": 252699.874,
+        "event_volume": 12478.840866,
+        "outcomes": {
+          "home_win": {
+            "book": {
+              "token_id": "25624179673596692123975593355014391015879803435769397685360344380918438868522",
+              "best_bid": 0.45,
+              "best_ask": 0.46,
+              "midpoint": 0.455,
+              "spread": 0.010000000000000009,
+              "top_ask_shares": 5991.01,
+              "top_ask_notional": 2755.8646000000003,
+              "ask_notional_within_2c": 10909.5361,
+              "minimum_order_size": 5.0,
+              "tick_size": 0.01
+            },
+            "model_probability": 0.414506,
+            "market_no_vig_probability": 0.4504950495049504,
+            "edge_vs_best_ask": -0.045494000000000034
+          },
+          "draw": {
+            "book": {
+              "token_id": "93201851103680175964886359155945362317761528436955870517788211005442575836826",
+              "best_bid": 0.26,
+              "best_ask": 0.28,
+              "midpoint": 0.27,
+              "spread": 0.020000000000000018,
+              "top_ask_shares": 17661.83,
+              "top_ask_notional": 4945.312400000001,
+              "ask_notional_within_2c": 13589.622000000001,
+              "minimum_order_size": 5.0,
+              "tick_size": 0.01
+            },
+            "model_probability": 0.282738,
+            "market_no_vig_probability": 0.2673267326732673,
+            "edge_vs_best_ask": 0.0027379999999999627
+          },
+          "away_win": {
+            "book": {
+              "token_id": "28670720225876104191797340374224568424349432352242782936764692978476020516881",
+              "best_bid": 0.28,
+              "best_ask": 0.29,
+              "midpoint": 0.28500000000000003,
+              "spread": 0.009999999999999953,
+              "top_ask_shares": 4516.5,
+              "top_ask_notional": 1309.7849999999999,
+              "ask_notional_within_2c": 6344.9028,
+              "minimum_order_size": 5.0,
+              "tick_size": 0.01
+            },
+            "model_probability": 0.302756,
+            "market_no_vig_probability": 0.28217821782178215,
+            "edge_vs_best_ask": 0.012756000000000045
+          }
+        }
+      },
+      "over_under_2_5": {
+        "market_id": "7326522",
+        "market_slug": "epl-bou-bri-2026-12-02-total-2pt5",
+        "reported_liquidity": 16327.4136,
+        "reported_volume": 0.0,
+        "over": {
+          "book": {
+            "token_id": "99075783602178308242272708758177291945898037216707803770483454440008085641408",
+            "best_bid": 0.57,
+            "best_ask": 0.58,
+            "midpoint": 0.575,
+            "spread": 0.010000000000000009,
+            "top_ask_shares": 2909.66,
+            "top_ask_notional": 1687.6028,
+            "ask_notional_within_2c": 5284.7116,
+            "minimum_order_size": 5.0,
+            "tick_size": 0.01
+          },
+          "model_probability": 0.529083,
+          "edge_vs_best_ask": -0.05091699999999999
+        },
+        "under": {
+          "book": {
+            "token_id": "62236373422304692286851515035852192619614324250583958090030724055975592225030",
+            "best_bid": 0.42,
+            "best_ask": 0.43,
+            "midpoint": 0.425,
+            "spread": 0.010000000000000009,
+            "top_ask_shares": 136.0,
+            "top_ask_notional": 58.48,
+            "ask_notional_within_2c": 2890.7294,
+            "minimum_order_size": 5.0,
+            "tick_size": 0.01
+          },
+          "model_probability": 0.470917,
+          "edge_vs_best_ask": 0.04091699999999998
+        }
+      },
+      "decision_boundaries": {
+        "read_only": true,
+        "wallet_used": false,
+        "credentials_used": false,
+        "trading_endpoint_present": false,
+        "probability_validated": false,
+        "market_ready": false,
+        "capital_deployment_ready": false
+      }
+    },
+    {
+      "fixture": {
+        "match_id": 5795536,
+        "source": "fotmob",
+        "source_scope": "premier_league_current",
+        "competition_id": 47,
+        "competition_stage_id": null,
+        "competition": "Premier League",
+        "round": 13,
+        "kickoff_utc": "2026-12-02T20:15:00Z",
+        "home_team_id": 10252,
+        "home_team": "Aston Villa",
+        "away_team_id": 8668,
+        "away_team": "Everton",
+        "score": null,
+        "started": false,
+        "finished": false,
+        "cancelled": false,
+        "season": "2026/2027"
+      },
+      "football_baseline": {
+        "predicted_xg": {
+          "home": 1.598908,
+          "away": 1.239075,
+          "total": 2.837984
+        },
+        "home_win": 0.45866,
+        "draw": 0.24522,
+        "away_win": 0.29612,
+        "over_2_5": 0.54118,
+        "under_2_5": 0.45882
+      },
+      "model": {
+        "home_win": 0.37283,
+        "draw": 0.286036,
+        "away_win": 0.341134,
+        "over_2_5": 0.516396,
+        "under_2_5": 0.483604
+      },
+      "prematch_load": {
+        "home": "medium",
+        "away": "high"
+      },
+      "market_available": true,
+      "one_x_two": {
+        "event_id": "1455054",
+        "event_slug": "epl-ast-eve-2026-12-02",
+        "event_liquidity": 100888.8651,
+        "event_volume": 231.17149,
+        "outcomes": {
+          "home_win": {
+            "book": {
+              "token_id": "31271126092777985818073047879961030144823221276452951525284602187925980115903",
+              "best_bid": 0.48,
+              "best_ask": 0.49,
+              "midpoint": 0.485,
+              "spread": 0.010000000000000009,
+              "top_ask_shares": 1730.98,
+              "top_ask_notional": 848.1802,
+              "ask_notional_within_2c": 8528.7896,
+              "minimum_order_size": 5.0,
+              "tick_size": 0.01
+            },
+            "model_probability": 0.37283,
+            "market_no_vig_probability": 0.48743718592964824,
+            "edge_vs_best_ask": -0.11717
+          },
+          "draw": {
+            "book": {
+              "token_id": "6257861678770587481151911224348278101916597388933172365800707566579867599587",
+              "best_bid": 0.25,
+              "best_ask": 0.26,
+              "midpoint": 0.255,
+              "spread": 0.010000000000000009,
+              "top_ask_shares": 121.88,
+              "top_ask_notional": 31.6888,
+              "ask_notional_within_2c": 4045.7633,
+              "minimum_order_size": 5.0,
+              "tick_size": 0.01
+            },
+            "model_probability": 0.286036,
+            "market_no_vig_probability": 0.2562814070351759,
+            "edge_vs_best_ask": 0.026036000000000004
+          },
+          "away_win": {
+            "book": {
+              "token_id": "70597894445757613494800123615618626079903772853314159802072246827455448593072",
+              "best_bid": 0.25,
+              "best_ask": 0.26,
+              "midpoint": 0.255,
+              "spread": 0.010000000000000009,
+              "top_ask_shares": 4477.86,
+              "top_ask_notional": 1164.2436,
+              "ask_notional_within_2c": 3931.1873000000005,
+              "minimum_order_size": 5.0,
+              "tick_size": 0.01
+            },
+            "model_probability": 0.341134,
+            "market_no_vig_probability": 0.2562814070351759,
+            "edge_vs_best_ask": 0.08113399999999998
+          }
+        }
+      },
+      "over_under_2_5": {
+        "market_id": "7326471",
+        "market_slug": "epl-ast-eve-2026-12-02-total-2pt5",
+        "reported_liquidity": 18257.1305,
+        "reported_volume": 0.0,
+        "over": {
+          "book": {
+            "token_id": "97660950592704107111242470725347199942957501183069619748858693691393332459115",
+            "best_bid": 0.56,
+            "best_ask": 0.57,
+            "midpoint": 0.565,
+            "spread": 0.009999999999999898,
+            "top_ask_shares": 3007.09,
+            "top_ask_notional": 1714.0412999999999,
+            "ask_notional_within_2c": 5058.7055,
+            "minimum_order_size": 5.0,
+            "tick_size": 0.01
+          },
+          "model_probability": 0.516396,
+          "edge_vs_best_ask": -0.053603999999999985
+        },
+        "under": {
+          "book": {
+            "token_id": "110107408214742467367171737818521568592797631825094770017572000462458478755969",
+            "best_bid": 0.43,
+            "best_ask": 0.44,
+            "midpoint": 0.435,
+            "spread": 0.010000000000000009,
+            "top_ask_shares": 67.38,
+            "top_ask_notional": 29.647199999999998,
+            "ask_notional_within_2c": 2675.2125,
+            "minimum_order_size": 5.0,
+            "tick_size": 0.01
+          },
+          "model_probability": 0.483604,
+          "edge_vs_best_ask": 0.043603999999999976
+        }
+      },
+      "decision_boundaries": {
+        "read_only": true,
+        "wallet_used": false,
+        "credentials_used": false,
+        "trading_endpoint_present": false,
+        "probability_validated": false,
+        "market_ready": false,
+        "capital_deployment_ready": false
+      }
+    },
+    {
+      "fixture": {
+        "match_id": 5795537,
+        "source": "fotmob",
+        "source_scope": "premier_league_current",
+        "competition_id": 47,
+        "competition_stage_id": null,
+        "competition": "Premier League",
+        "round": 13,
+        "kickoff_utc": "2026-12-02T20:15:00Z",
+        "home_team_id": 9937,
+        "home_team": "Brentford",
+        "away_team_id": 9825,
+        "away_team": "Arsenal",
+        "score": null,
+        "started": false,
+        "finished": false,
+        "cancelled": false,
+        "season": "2026/2027"
+      },
+      "football_baseline": {
+        "predicted_xg": {
+          "home": 1.32494,
+          "away": 1.388468,
+          "total": 2.713407
+        },
+        "home_win": 0.36098,
+        "draw": 0.25524,
+        "away_win": 0.38378,
+        "over_2_5": 0.50948,
+        "under_2_5": 0.49052
+      },
+      "model": {
+        "home_win": 0.389233,
+        "draw": 0.29314,
+        "away_win": 0.317627,
+        "over_2_5": 0.49081,
+        "under_2_5": 0.50919
+      },
+      "prematch_load": {
+        "home": "medium",
+        "away": "high"
+      },
+      "market_available": true,
+      "one_x_two": {
+        "event_id": "1455055",
+        "event_slug": "epl-bre-ars-2026-12-02",
+        "event_liquidity": 116413.0267,
+        "event_volume": 1173.423159,
+        "outcomes": {
+          "home_win": {
+            "book": {
+              "token_id": "75795107604103488608944368331791886258454433915919628391415713112441102970751",
+              "best_bid": 0.23,
+              "best_ask": 0.24,
+              "midpoint": 0.235,
+              "spread": 0.009999999999999981,
+              "top_ask_shares": 156.04,
+              "top_ask_notional": 37.4496,
+              "ask_notional_within_2c": 3414.5006000000003,
+              "minimum_order_size": 5.0,
+              "tick_size": 0.01
+            },
+            "model_probability": 0.389233,
+            "market_no_vig_probability": 0.23618090452261306,
+            "edge_vs_best_ask": 0.149233
+          },
+          "draw": {
+            "book": {
+              "token_id": "81312618073712244703735192360149077338350263804962951147937594020557369915556",
+              "best_bid": 0.25,
+              "best_ask": 0.26,
+              "midpoint": 0.255,
+              "spread": 0.010000000000000009,
+              "top_ask_shares": 1789.17,
+              "top_ask_notional": 465.18420000000003,
+              "ask_notional_within_2c": 4311.715,
+              "minimum_order_size": 5.0,
+              "tick_size": 0.01
+            },
+            "model_probability": 0.29314,
+            "market_no_vig_probability": 0.2562814070351759,
+            "edge_vs_best_ask": 0.03314
+          },
+          "away_win": {
+            "book": {
+              "token_id": "23535315380851531737760833236168744425415556290821375236319199536935846399695",
+              "best_bid": 0.5,
+              "best_ask": 0.51,
+              "midpoint": 0.505,
+              "spread": 0.010000000000000009,
+              "top_ask_shares": 3003.76,
+              "top_ask_notional": 1531.9176000000002,
+              "ask_notional_within_2c": 7548.392,
+              "minimum_order_size": 5.0,
+              "tick_size": 0.01
+            },
+            "model_probability": 0.317627,
+            "market_no_vig_probability": 0.507537688442211,
+            "edge_vs_best_ask": -0.19237300000000002
+          }
+        }
+      },
+      "over_under_2_5": {
+        "market_id": "7326420",
+        "market_slug": "epl-bre-ars-2026-12-02-total-2pt5",
+        "reported_liquidity": 18966.0843,
+        "reported_volume": 0.0,
+        "over": {
+          "book": {
+            "token_id": "52147588913089276281737300891281144746059760836375110711580857892586043127604",
+            "best_bid": 0.54,
+            "best_ask": 0.55,
+            "midpoint": 0.545,
+            "spread": 0.010000000000000009,
+            "top_ask_shares": 1600.66,
+            "top_ask_notional": 880.3630000000002,
+            "ask_notional_within_2c": 5152.9978,
+            "minimum_order_size": 5.0,
+            "tick_size": 0.01
+          },
+          "model_probability": 0.49081,
+          "edge_vs_best_ask": -0.05919000000000002
+        },
+        "under": {
+          "book": {
+            "token_id": "10372066786265831909611461467305372999244881820089901266522026777630421482802",
+            "best_bid": 0.45,
+            "best_ask": 0.46,
+            "midpoint": 0.455,
+            "spread": 0.010000000000000009,
+            "top_ask_shares": 1604.64,
+            "top_ask_notional": 738.1344,
+            "ask_notional_within_2c": 3945.8580999999995,
+            "minimum_order_size": 5.0,
+            "tick_size": 0.01
+          },
+          "model_probability": 0.50919,
+          "edge_vs_best_ask": 0.04919000000000001
+        }
+      },
+      "decision_boundaries": {
+        "read_only": true,
+        "wallet_used": false,
+        "credentials_used": false,
+        "trading_endpoint_present": false,
+        "probability_validated": false,
+        "market_ready": false,
+        "capital_deployment_ready": false
+      }
+    },
+    {
+      "fixture": {
+        "match_id": 5795543,
+        "source": "fotmob",
+        "source_scope": "premier_league_current",
+        "competition_id": 47,
+        "competition_stage_id": null,
+        "competition": "Premier League",
+        "round": 13,
+        "kickoff_utc": "2026-12-02T20:15:00Z",
+        "home_team_id": 10261,
+        "home_team": "Newcastle United",
+        "away_team_id": 10260,
+        "away_team": "Manchester United",
+        "score": null,
+        "started": false,
+        "finished": false,
+        "cancelled": false,
+        "season": "2026/2027"
+      },
+      "football_baseline": {
+        "predicted_xg": {
+          "home": 1.686694,
+          "away": 1.392087,
+          "total": 3.078781
+        },
+        "home_win": 0.44778,
+        "draw": 0.23458,
+        "away_win": 0.31764,
+        "over_2_5": 0.59312,
+        "under_2_5": 0.40688
+      },
+      "model": {
+        "home_win": 0.411819,
+        "draw": 0.271057,
+        "away_win": 0.317124,
+        "over_2_5": 0.572031,
+        "under_2_5": 0.427969
+      },
+      "prematch_load": {
+        "home": "high",
+        "away": "medium"
+      },
+      "market_available": true,
+      "one_x_two": {
+        "event_id": "1455052",
+        "event_slug": "epl-new-mun-2026-12-02",
+        "event_liquidity": 179727.3491,
+        "event_volume": 11206.56681,
+        "outcomes": {
+          "home_win": {
+            "book": {
+              "token_id": "694960618704172577814963165971543643634108603308771513964683140092286832829",
+              "best_bid": 0.43,
+              "best_ask": 0.44,
+              "midpoint": 0.435,
+              "spread": 0.010000000000000009,
+              "top_ask_shares": 6916.99,
+              "top_ask_notional": 3043.4755999999998,
+              "ask_notional_within_2c": 10279.4729,
+              "minimum_order_size": 5.0,
+              "tick_size": 0.01
+            },
+            "model_probability": 0.411819,
+            "market_no_vig_probability": 0.4328358208955224,
+            "edge_vs_best_ask": -0.02818100000000001
+          },
+          "draw": {
+            "book": {
+              "token_id": "22801833133960027531221753090854709879455208980079780929882966792121927206514",
+              "best_bid": 0.24,
+              "best_ask": 0.25,
+              "midpoint": 0.245,
+              "spread": 0.010000000000000009,
+              "top_ask_shares": 12963.54,
+              "top_ask_notional": 3240.885,
+              "ask_notional_within_2c": 10637.5049,
+              "minimum_order_size": 5.0,
+              "tick_size": 0.01
+            },
+            "model_probability": 0.271057,
+            "market_no_vig_probability": 0.2437810945273632,
+            "edge_vs_best_ask": 0.021056999999999992
+          },
+          "away_win": {
+            "book": {
+              "token_id": "5659810768563092663956552045480936191193238860281872618005902083842853235853",
+              "best_bid": 0.32,
+              "best_ask": 0.33,
+              "midpoint": 0.325,
+              "spread": 0.010000000000000009,
+              "top_ask_shares": 2728.42,
+              "top_ask_notional": 900.3786000000001,
+              "ask_notional_within_2c": 6412.8279,
+              "minimum_order_size": 5.0,
+              "tick_size": 0.01
+            },
+            "model_probability": 0.317124,
+            "market_no_vig_probability": 0.32338308457711445,
+            "edge_vs_best_ask": -0.012875999999999999
+          }
+        }
+      },
+      "over_under_2_5": {
+        "market_id": "7326591",
+        "market_slug": "epl-new-mun-2026-12-02-total-2pt5",
+        "reported_liquidity": 11447.3836,
+        "reported_volume": 1.515152,
+        "over": {
+          "book": {
+            "token_id": "70868676253150745842226481237778852703112819814873309726026784761514428566846",
+            "best_bid": 0.65,
+            "best_ask": 0.66,
+            "midpoint": 0.655,
+            "spread": 0.010000000000000009,
+            "top_ask_shares": 1168.09,
+            "top_ask_notional": 770.9394,
+            "ask_notional_within_2c": 4618.2659,
+            "minimum_order_size": 5.0,
+            "tick_size": 0.01
+          },
+          "model_probability": 0.572031,
+          "edge_vs_best_ask": -0.08796900000000007
+        },
+        "under": {
+          "book": {
+            "token_id": "84580447116625790000817615102697302719279843417784222609159725956195154623181",
+            "best_bid": 0.34,
+            "best_ask": 0.35,
+            "midpoint": 0.345,
+            "spread": 0.009999999999999953,
+            "top_ask_shares": 1458.75,
+            "top_ask_notional": 510.56249999999994,
+            "ask_notional_within_2c": 2622.444,
+            "minimum_order_size": 5.0,
+            "tick_size": 0.01
+          },
+          "model_probability": 0.427969,
+          "edge_vs_best_ask": 0.07796900000000001
+        }
+      },
+      "decision_boundaries": {
+        "read_only": true,
+        "wallet_used": false,
+        "credentials_used": false,
+        "trading_endpoint_present": false,
+        "probability_validated": false,
+        "market_ready": false,
+        "capital_deployment_ready": false
+      }
+    },
+    {
+      "fixture": {
+        "match_id": 5795544,
+        "source": "fotmob",
+        "source_scope": "premier_league_current",
+        "competition_id": 47,
+        "competition_stage_id": null,
+        "competition": "Premier League",
+        "round": 13,
+        "kickoff_utc": "2026-12-03T20:00:00Z",
+        "home_team_id": 8586,
+        "home_team": "Tottenham Hotspur",
+        "away_team_id": 9879,
+        "away_team": "Fulham",
+        "score": null,
+        "started": false,
+        "finished": false,
+        "cancelled": false,
+        "season": "2026/2027"
+      },
+      "football_baseline": {
+        "predicted_xg": {
+          "home": 1.481244,
+          "away": 1.070668,
+          "total": 2.551912
+        },
+        "home_win": 0.46684,
+        "draw": 0.25766,
+        "away_win": 0.2755,
+        "over_2_5": 0.47108,
+        "under_2_5": 0.52892
+      },
+      "model": {
+        "home_win": 0.438562,
+        "draw": 0.294654,
+        "away_win": 0.266784,
+        "over_2_5": 0.446546,
+        "under_2_5": 0.553454
+      },
+      "prematch_load": {
+        "home": "medium",
+        "away": "medium"
+      },
+      "market_available": false,
+      "one_x_two": null,
+      "over_under_2_5": null,
+      "decision_boundaries": {
+        "read_only": true,
+        "wallet_used": false,
+        "credentials_used": false,
+        "trading_endpoint_present": false,
+        "probability_validated": false,
+        "market_ready": false,
+        "capital_deployment_ready": false
+      }
+    }
+  ],
+  "decision_boundaries": {
+    "writes_external_state": false,
+    "can_place_orders": false,
+    "capital_deployment_ready": false
+  }
+}

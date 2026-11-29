@@ -1,0 +1,805 @@
+{
+  "form_version": "clubalpha_club_form_v1_1_league_strength",
+  "generated_at_utc": "2026-11-29T22:42:25.742500+00:00",
+  "as_of": "2026-11-29",
+  "counts": {
+    "target_teams": 51,
+    "teams_with_form": 51,
+    "unique_matches": 2500,
+    "team_match_rows": 5000,
+    "match_cards_missing_from_cache": 0,
+    "source_scope_team_rows": {
+      "champions_league_current": 180,
+      "champions_league_previous": 378,
+      "champions_league_qualification_2026_27": 28,
+      "domestic_current_2026_27": 752,
+      "domestic_history_previous": 2312,
+      "premier_league_current": 240,
+      "premier_league_previous": 760,
+      "preseason_2026": 350
+    }
+  },
+  "input_handoff": {
+    "source_normalized_team_match_rows": 5000,
+    "legacy_cache_fallback_rows": 0,
+    "note": "The fallback keeps older snapshots buildable; refreshed collectors materialize every row before Club Form scoring."
+  },
+  "metric_coverage": {
+    "goals": {
+      "team_match_rows_with_value": 5000,
+      "team_match_rows": 5000,
+      "pct": 100.0
+    },
+    "expected_goals": {
+      "team_match_rows_with_value": 4304,
+      "team_match_rows": 5000,
+      "pct": 86.1
+    },
+    "shots_on_target": {
+      "team_match_rows_with_value": 4716,
+      "team_match_rows": 5000,
+      "pct": 94.3
+    },
+    "big_chances": {
+      "team_match_rows_with_value": 4632,
+      "team_match_rows": 5000,
+      "pct": 92.6
+    }
+  },
+  "normalisation": {
+    "groups": {
+      "champions_league": {
+        "goals": {
+          "peer_rows": 586,
+          "source": "competition"
+        },
+        "expected_goals": {
+          "peer_rows": 586,
+          "source": "competition"
+        },
+        "shots_on_target": {
+          "peer_rows": 586,
+          "source": "competition"
+        },
+        "big_chances": {
+          "peer_rows": 586,
+          "source": "competition"
+        }
+      },
+      "competition:122": {
+        "goals": {
+          "peer_rows": 100,
+          "source": "competition"
+        },
+        "expected_goals": {
+          "peer_rows": 0,
+          "source": "global_fallback"
+        },
+        "shots_on_target": {
+          "peer_rows": 100,
+          "source": "competition"
+        },
+        "big_chances": {
+          "peer_rows": 100,
+          "source": "competition"
+        }
+      },
+      "competition:135": {
+        "goals": {
+          "peer_rows": 84,
+          "source": "competition"
+        },
+        "expected_goals": {
+          "peer_rows": 84,
+          "source": "competition"
+        },
+        "shots_on_target": {
+          "peer_rows": 84,
+          "source": "competition"
+        },
+        "big_chances": {
+          "peer_rows": 84,
+          "source": "competition"
+        }
+      },
+      "competition:176": {
+        "goals": {
+          "peer_rows": 94,
+          "source": "competition"
+        },
+        "expected_goals": {
+          "peer_rows": 0,
+          "source": "global_fallback"
+        },
+        "shots_on_target": {
+          "peer_rows": 94,
+          "source": "competition"
+        },
+        "big_chances": {
+          "peer_rows": 94,
+          "source": "competition"
+        }
+      },
+      "competition:262": {
+        "goals": {
+          "peer_rows": 88,
+          "source": "competition"
+        },
+        "expected_goals": {
+          "peer_rows": 0,
+          "source": "global_fallback"
+        },
+        "shots_on_target": {
+          "peer_rows": 0,
+          "source": "global_fallback"
+        },
+        "big_chances": {
+          "peer_rows": 0,
+          "source": "global_fallback"
+        }
+      },
+      "competition:38": {
+        "goals": {
+          "peer_rows": 90,
+          "source": "competition"
+        },
+        "expected_goals": {
+          "peer_rows": 90,
+          "source": "competition"
+        },
+        "shots_on_target": {
+          "peer_rows": 90,
+          "source": "competition"
+        },
+        "big_chances": {
+          "peer_rows": 90,
+          "source": "competition"
+        }
+      },
+      "competition:40": {
+        "goals": {
+          "peer_rows": 104,
+          "source": "competition"
+        },
+        "expected_goals": {
+          "peer_rows": 104,
+          "source": "competition"
+        },
+        "shots_on_target": {
+          "peer_rows": 104,
+          "source": "competition"
+        },
+        "big_chances": {
+          "peer_rows": 104,
+          "source": "competition"
+        }
+      },
+      "competition:441": {
+        "goals": {
+          "peer_rows": 86,
+          "source": "competition"
+        },
+        "expected_goals": {
+          "peer_rows": 0,
+          "source": "global_fallback"
+        },
+        "shots_on_target": {
+          "peer_rows": 82,
+          "source": "competition"
+        },
+        "big_chances": {
+          "peer_rows": 0,
+          "source": "global_fallback"
+        }
+      },
+      "competition:47": {
+        "goals": {
+          "peer_rows": 1000,
+          "source": "competition"
+        },
+        "expected_goals": {
+          "peer_rows": 1000,
+          "source": "competition"
+        },
+        "shots_on_target": {
+          "peer_rows": 1000,
+          "source": "competition"
+        },
+        "big_chances": {
+          "peer_rows": 1000,
+          "source": "competition"
+        }
+      },
+      "competition:48": {
+        "goals": {
+          "peer_rows": 272,
+          "source": "competition"
+        },
+        "expected_goals": {
+          "peer_rows": 272,
+          "source": "competition"
+        },
+        "shots_on_target": {
+          "peer_rows": 272,
+          "source": "competition"
+        },
+        "big_chances": {
+          "peer_rows": 272,
+          "source": "competition"
+        }
+      },
+      "competition:53": {
+        "goals": {
+          "peer_rows": 254,
+          "source": "competition"
+        },
+        "expected_goals": {
+          "peer_rows": 254,
+          "source": "competition"
+        },
+        "shots_on_target": {
+          "peer_rows": 254,
+          "source": "competition"
+        },
+        "big_chances": {
+          "peer_rows": 254,
+          "source": "competition"
+        }
+      },
+      "competition:54": {
+        "goals": {
+          "peer_rows": 320,
+          "source": "competition"
+        },
+        "expected_goals": {
+          "peer_rows": 320,
+          "source": "competition"
+        },
+        "shots_on_target": {
+          "peer_rows": 320,
+          "source": "competition"
+        },
+        "big_chances": {
+          "peer_rows": 320,
+          "source": "competition"
+        }
+      },
+      "competition:55": {
+        "goals": {
+          "peer_rows": 364,
+          "source": "competition"
+        },
+        "expected_goals": {
+          "peer_rows": 364,
+          "source": "competition"
+        },
+        "shots_on_target": {
+          "peer_rows": 364,
+          "source": "competition"
+        },
+        "big_chances": {
+          "peer_rows": 364,
+          "source": "competition"
+        }
+      },
+      "competition:57": {
+        "goals": {
+          "peer_rows": 182,
+          "source": "competition"
+        },
+        "expected_goals": {
+          "peer_rows": 182,
+          "source": "competition"
+        },
+        "shots_on_target": {
+          "peer_rows": 182,
+          "source": "competition"
+        },
+        "big_chances": {
+          "peer_rows": 182,
+          "source": "competition"
+        }
+      },
+      "competition:59": {
+        "goals": {
+          "peer_rows": 220,
+          "source": "competition"
+        },
+        "expected_goals": {
+          "peer_rows": 220,
+          "source": "competition"
+        },
+        "shots_on_target": {
+          "peer_rows": 220,
+          "source": "competition"
+        },
+        "big_chances": {
+          "peer_rows": 220,
+          "source": "competition"
+        }
+      },
+      "competition:61": {
+        "goals": {
+          "peer_rows": 176,
+          "source": "competition"
+        },
+        "expected_goals": {
+          "peer_rows": 176,
+          "source": "competition"
+        },
+        "shots_on_target": {
+          "peer_rows": 176,
+          "source": "competition"
+        },
+        "big_chances": {
+          "peer_rows": 176,
+          "source": "competition"
+        }
+      },
+      "competition:71": {
+        "goals": {
+          "peer_rows": 178,
+          "source": "competition"
+        },
+        "expected_goals": {
+          "peer_rows": 178,
+          "source": "competition"
+        },
+        "shots_on_target": {
+          "peer_rows": 178,
+          "source": "competition"
+        },
+        "big_chances": {
+          "peer_rows": 178,
+          "source": "competition"
+        }
+      },
+      "competition:87": {
+        "goals": {
+          "peer_rows": 452,
+          "source": "competition"
+        },
+        "expected_goals": {
+          "peer_rows": 452,
+          "source": "competition"
+        },
+        "shots_on_target": {
+          "peer_rows": 452,
+          "source": "competition"
+        },
+        "big_chances": {
+          "peer_rows": 452,
+          "source": "competition"
+        }
+      },
+      "preseason": {
+        "goals": {
+          "peer_rows": 350,
+          "source": "competition"
+        },
+        "expected_goals": {
+          "peer_rows": 22,
+          "source": "competition"
+        },
+        "shots_on_target": {
+          "peer_rows": 158,
+          "source": "competition"
+        },
+        "big_chances": {
+          "peer_rows": 156,
+          "source": "competition"
+        }
+      }
+    },
+    "team_reference": {
+      "attack": {
+        "reference_teams": 51,
+        "mean": 0.389053,
+        "sample_sd": 0.444063
+      },
+      "defense": {
+        "reference_teams": 51,
+        "mean": 0.275263,
+        "sample_sd": 0.382368
+      }
+    },
+    "league_strength": {
+      "enabled": true,
+      "application": "once after competition normalisation and opponent adjustment",
+      "team_match_rows_by_key": {
+        "Austrian Bundesliga": 90,
+        "Bundesliga": 320,
+        "Champions League": 586,
+        "Championship": 272,
+        "Czech First League": 100,
+        "Eredivisie": 182,
+        "Greek Super League": 84,
+        "Jupiler Pro": 104,
+        "La Liga": 452,
+        "Ligue 1": 254,
+        "Norway": 220,
+        "Other": 174,
+        "PL": 1000,
+        "Preseason neutral": 350,
+        "Primeira": 176,
+        "Serie A": 364,
+        "Slovak First League": 94,
+        "Super Lig": 178
+      },
+      "offsets_used": {
+        "Austrian Bundesliga": -0.6,
+        "Bundesliga": 0.3,
+        "Champions League": 0.36,
+        "Championship": -0.42,
+        "Czech First League": -0.6,
+        "Eredivisie": -0.15,
+        "Greek Super League": -0.6,
+        "Jupiler Pro": -0.3,
+        "La Liga": 0.36,
+        "Ligue 1": 0.15,
+        "Norway": -0.72,
+        "Other": -0.9,
+        "PL": 0.45,
+        "Preseason neutral": 0.0,
+        "Primeira": -0.12,
+        "Serie A": 0.24,
+        "Slovak First League": -0.84,
+        "Super Lig": -0.54
+      }
+    }
+  },
+  "quality_flags": {
+    "partial_match_detail": 2
+  },
+  "availability_snapshot": {
+    "unavailable": 129,
+    "questionable": 48,
+    "unknown": 3
+  },
+  "leaders": {
+    "overall": [
+      {
+        "team_id": 8634,
+        "team": "Barcelona",
+        "overall_form_z": 1.2666,
+        "attack_form_z": 1.8705,
+        "defense_form_z": 0.6626,
+        "attack_confidence": 0.708,
+        "defense_confidence": 0.708,
+        "matches": 73,
+        "preseason_weight_share": 0.0283
+      },
+      {
+        "team_id": 8633,
+        "team": "Real Madrid",
+        "overall_form_z": 1.0702,
+        "attack_form_z": 1.3922,
+        "defense_form_z": 0.7482,
+        "attack_confidence": 0.7101,
+        "defense_confidence": 0.7101,
+        "matches": 75,
+        "preseason_weight_share": 0.0271
+      },
+      {
+        "team_id": 9825,
+        "team": "Arsenal",
+        "overall_form_z": 0.8973,
+        "attack_form_z": 0.5157,
+        "defense_form_z": 1.2789,
+        "attack_confidence": 0.7152,
+        "defense_confidence": 0.7152,
+        "matches": 74,
+        "preseason_weight_share": 0.0212
+      },
+      {
+        "team_id": 9823,
+        "team": "Bayern München",
+        "overall_form_z": 0.855,
+        "attack_form_z": 0.9822,
+        "defense_form_z": 0.7279,
+        "attack_confidence": 0.6889,
+        "defense_confidence": 0.6889,
+        "matches": 69,
+        "preseason_weight_share": 0.0357
+      },
+      {
+        "team_id": 8678,
+        "team": "AFC Bournemouth",
+        "overall_form_z": 0.8488,
+        "attack_form_z": 0.7997,
+        "defense_form_z": 0.8979,
+        "attack_confidence": 0.6288,
+        "defense_confidence": 0.6288,
+        "matches": 53,
+        "preseason_weight_share": 0.023
+      },
+      {
+        "team_id": 10204,
+        "team": "Brighton & Hove Albion",
+        "overall_form_z": 0.8479,
+        "attack_form_z": 0.8619,
+        "defense_form_z": 0.834,
+        "attack_confidence": 0.6307,
+        "defense_confidence": 0.6307,
+        "matches": 52,
+        "preseason_weight_share": 0.0165
+      },
+      {
+        "team_id": 8650,
+        "team": "Liverpool",
+        "overall_form_z": 0.6918,
+        "attack_form_z": 0.6143,
+        "defense_form_z": 0.7693,
+        "attack_confidence": 0.7124,
+        "defense_confidence": 0.7124,
+        "matches": 73,
+        "preseason_weight_share": 0.0319
+      },
+      {
+        "team_id": 8456,
+        "team": "Manchester City",
+        "overall_form_z": 0.6871,
+        "attack_form_z": 0.8861,
+        "defense_form_z": 0.4881,
+        "attack_confidence": 0.7074,
+        "defense_confidence": 0.7074,
+        "matches": 68,
+        "preseason_weight_share": 0.0161
+      },
+      {
+        "team_id": 8463,
+        "team": "Leeds United",
+        "overall_form_z": 0.6738,
+        "attack_form_z": 0.4908,
+        "defense_form_z": 0.8568,
+        "attack_confidence": 0.6326,
+        "defense_confidence": 0.6326,
+        "matches": 56,
+        "preseason_weight_share": 0.0448
+      },
+      {
+        "team_id": 9847,
+        "team": "Paris Saint-Germain",
+        "overall_form_z": 0.6155,
+        "attack_form_z": 1.1444,
+        "defense_form_z": 0.0866,
+        "attack_confidence": 0.6962,
+        "defense_confidence": 0.6962,
+        "matches": 69,
+        "preseason_weight_share": 0.0116
+      }
+    ],
+    "attack": [
+      {
+        "team_id": 8634,
+        "team": "Barcelona",
+        "attack_z": 1.8705,
+        "attack_form_z": 1.8705,
+        "defense_form_z": 0.6626,
+        "attack_confidence": 0.708,
+        "defense_confidence": 0.708,
+        "matches": 73,
+        "preseason_weight_share": 0.0283
+      },
+      {
+        "team_id": 8633,
+        "team": "Real Madrid",
+        "attack_z": 1.3922,
+        "attack_form_z": 1.3922,
+        "defense_form_z": 0.7482,
+        "attack_confidence": 0.7101,
+        "defense_confidence": 0.7101,
+        "matches": 75,
+        "preseason_weight_share": 0.0271
+      },
+      {
+        "team_id": 9847,
+        "team": "Paris Saint-Germain",
+        "attack_z": 1.1444,
+        "attack_form_z": 1.1444,
+        "defense_form_z": 0.0866,
+        "attack_confidence": 0.6962,
+        "defense_confidence": 0.6962,
+        "matches": 69,
+        "preseason_weight_share": 0.0116
+      },
+      {
+        "team_id": 8636,
+        "team": "Inter",
+        "attack_z": 1.1031,
+        "attack_form_z": 1.1031,
+        "defense_form_z": 0.1175,
+        "attack_confidence": 0.7047,
+        "defense_confidence": 0.7047,
+        "matches": 70,
+        "preseason_weight_share": 0.0273
+      },
+      {
+        "team_id": 9823,
+        "team": "Bayern München",
+        "attack_z": 0.9822,
+        "attack_form_z": 0.9822,
+        "defense_form_z": 0.7279,
+        "attack_confidence": 0.6889,
+        "defense_confidence": 0.6889,
+        "matches": 69,
+        "preseason_weight_share": 0.0357
+      },
+      {
+        "team_id": 8686,
+        "team": "Roma",
+        "attack_z": 0.9819,
+        "attack_form_z": 0.9819,
+        "defense_form_z": -0.1413,
+        "attack_confidence": 0.7005,
+        "defense_confidence": 0.7005,
+        "matches": 60,
+        "preseason_weight_share": 0.0277
+      },
+      {
+        "team_id": 8456,
+        "team": "Manchester City",
+        "attack_z": 0.8861,
+        "attack_form_z": 0.8861,
+        "defense_form_z": 0.4881,
+        "attack_confidence": 0.7074,
+        "defense_confidence": 0.7074,
+        "matches": 68,
+        "preseason_weight_share": 0.0161
+      },
+      {
+        "team_id": 10204,
+        "team": "Brighton & Hove Albion",
+        "attack_z": 0.8619,
+        "attack_form_z": 0.8619,
+        "defense_form_z": 0.834,
+        "attack_confidence": 0.6307,
+        "defense_confidence": 0.6307,
+        "matches": 52,
+        "preseason_weight_share": 0.0165
+      },
+      {
+        "team_id": 8678,
+        "team": "AFC Bournemouth",
+        "attack_z": 0.7997,
+        "attack_form_z": 0.7997,
+        "defense_form_z": 0.8979,
+        "attack_confidence": 0.6288,
+        "defense_confidence": 0.6288,
+        "matches": 53,
+        "preseason_weight_share": 0.023
+      },
+      {
+        "team_id": 8650,
+        "team": "Liverpool",
+        "attack_z": 0.6143,
+        "attack_form_z": 0.6143,
+        "defense_form_z": 0.7693,
+        "attack_confidence": 0.7124,
+        "defense_confidence": 0.7124,
+        "matches": 73,
+        "preseason_weight_share": 0.0319
+      }
+    ],
+    "defense": [
+      {
+        "team_id": 9825,
+        "team": "Arsenal",
+        "defense_z": 1.2789,
+        "attack_form_z": 0.5157,
+        "defense_form_z": 1.2789,
+        "attack_confidence": 0.7152,
+        "defense_confidence": 0.7152,
+        "matches": 74,
+        "preseason_weight_share": 0.0212
+      },
+      {
+        "team_id": 8586,
+        "team": "Tottenham Hotspur",
+        "defense_z": 1.0916,
+        "attack_form_z": 0.062,
+        "defense_form_z": 1.0916,
+        "attack_confidence": 0.6378,
+        "defense_confidence": 0.6378,
+        "matches": 65,
+        "preseason_weight_share": 0.0347
+      },
+      {
+        "team_id": 9906,
+        "team": "Atlético Madrid",
+        "defense_z": 0.9148,
+        "attack_form_z": 0.1383,
+        "defense_form_z": 0.9148,
+        "attack_confidence": 0.7117,
+        "defense_confidence": 0.7117,
+        "matches": 76,
+        "preseason_weight_share": 0.0212
+      },
+      {
+        "team_id": 8678,
+        "team": "AFC Bournemouth",
+        "defense_z": 0.8979,
+        "attack_form_z": 0.7997,
+        "defense_form_z": 0.8979,
+        "attack_confidence": 0.6288,
+        "defense_confidence": 0.6288,
+        "matches": 53,
+        "preseason_weight_share": 0.023
+      },
+      {
+        "team_id": 8463,
+        "team": "Leeds United",
+        "defense_z": 0.8568,
+        "attack_form_z": 0.4908,
+        "defense_form_z": 0.8568,
+        "attack_confidence": 0.6326,
+        "defense_confidence": 0.6326,
+        "matches": 56,
+        "preseason_weight_share": 0.0448
+      },
+      {
+        "team_id": 10204,
+        "team": "Brighton & Hove Albion",
+        "defense_z": 0.834,
+        "attack_form_z": 0.8619,
+        "defense_form_z": 0.834,
+        "attack_confidence": 0.6307,
+        "defense_confidence": 0.6307,
+        "matches": 52,
+        "preseason_weight_share": 0.0165
+      },
+      {
+        "team_id": 8650,
+        "team": "Liverpool",
+        "defense_z": 0.7693,
+        "attack_form_z": 0.6143,
+        "defense_form_z": 0.7693,
+        "attack_confidence": 0.7124,
+        "defense_confidence": 0.7124,
+        "matches": 73,
+        "preseason_weight_share": 0.0319
+      },
+      {
+        "team_id": 8633,
+        "team": "Real Madrid",
+        "defense_z": 0.7482,
+        "attack_form_z": 1.3922,
+        "defense_form_z": 0.7482,
+        "attack_confidence": 0.7101,
+        "defense_confidence": 0.7101,
+        "matches": 75,
+        "preseason_weight_share": 0.0271
+      },
+      {
+        "team_id": 9823,
+        "team": "Bayern München",
+        "defense_z": 0.7279,
+        "attack_form_z": 0.9822,
+        "defense_form_z": 0.7279,
+        "attack_confidence": 0.6889,
+        "defense_confidence": 0.6889,
+        "matches": 69,
+        "preseason_weight_share": 0.0357
+      },
+      {
+        "team_id": 8634,
+        "team": "Barcelona",
+        "defense_z": 0.6626,
+        "attack_form_z": 1.8705,
+        "defense_form_z": 0.6626,
+        "attack_confidence": 0.708,
+        "defense_confidence": 0.708,
+        "matches": 73,
+        "preseason_weight_share": 0.0283
+      }
+    ]
+  },
+  "missing_cache_match_ids_sample": [],
+  "warnings": [
+    "FotMob is an undocumented source; field-shape tests protect the normalization boundary.",
+    "Missing match metrics remain missing. Score-only matches carry lower evidence through metric coverage.",
+    "Preseason has a 0.25 source weight and cannot exceed 20% of a club's aggregate match weight.",
+    "Injury flags are a dated availability snapshot and do not modify form without projected lineups.",
+    "World Cup workload and tactical-role changes remain explicit future Club Form inputs."
+  ]
+}
