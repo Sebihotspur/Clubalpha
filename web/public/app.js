@@ -28,9 +28,6 @@ const dateOnly = (value) =>
     year: "numeric",
     timeZone: "UTC",
   }).format(new Date(value));
-const kickoffTime = (value) => new Intl.DateTimeFormat("en-US", {
-  hour: "numeric", minute: "2-digit", timeZone: "America/New_York", timeZoneName: "short",
-}).format(new Date(value));
 
 function routeName() {
   const query = new URLSearchParams(location.search).get("view");
@@ -62,28 +59,26 @@ function matchupLink(row) {
   return `/matchups/?home=${encodeURIComponent(row.home_team)}&amp;away=${encodeURIComponent(row.away_team)}`;
 }
 
-function slateSummary(slate) {
-  const pending = slate.fixtures.filter((row) => !row.score);
-  if (!pending.length) return `${slate.settled}/${slate.fixtures.length} results in the ledger.`;
-  const sides = pending.filter((row) => row.side_call !== "pass").length;
-  const totals = pending.filter((row) => totalLabel(row.total_call)).length;
-  return `${pending.length} pending · ${sides || "No"} 1X2 ${sides === 1 ? "pick" : "picks"} · ${totals || "no"} O/U ${totals === 1 ? "pick" : "picks"}`;
-}
-
-function paperPosition(position, slate) {
+function paperPosition(position, { detailed = false } = {}) {
   const status = position.settled ? (position.won ? "Won" : "Lost") : "Pending";
   const market = totalLabel(position.outcome);
+  const [home_team, away_team] = position.fixture.split(" vs ");
+  const pick = market ? `${market} goals` : sideLabel({ home_team, away_team }, position.outcome);
   const price = position.captured_best_ask == null ? "No captured ask" : `${Math.round(position.captured_best_ask * 100)}¢ entry`;
-  const match = !position.settled && slate?.fixtures.find((row) =>
-    !row.score && `${row.home_team} vs ${row.away_team}` === position.fixture &&
-    row.kickoff_utc === position.kickoff_utc
-  );
+  const { projected_xg: xg, players = [] } = position.entry_facts || {};
+  const edge = position.model_vs_executable_ask;
   return `<article class="paper-card">
     <div>
       <div class="paper-tag"><span>Paper position</span><span class="paper-state">${status}</span></div>
       <h3>${esc(position.fixture)}</h3>
-      <p>${esc(market ? `${market} goals` : position.outcome.replaceAll("_", " "))} · ${esc(price)}${position.settled && position.score ? ` · Final ${esc(position.score)}` : ""}</p>
-      ${position.entry_reason ? `<p class="paper-context"><strong>Why:</strong> ${esc(position.entry_reason)}${match ? ` <a href="${matchupLink(match)}">Matchup details</a>` : ""}</p>` : ""}
+      <p>${esc(pick)} · ${esc(price)}${position.settled && position.score ? ` · Final ${esc(position.score)}` : ""}</p>
+      ${position.entry_reason ? `<p class="paper-context"><strong>Why:</strong> ${esc(position.entry_reason)}</p>` : ""}
+      ${detailed ? `<div class="paper-evidence">
+        ${xg ? `<p><strong>Match stats:</strong> ${dec(xg.total)} projected goals (${dec(xg.home)}–${dec(xg.away)}).</p>` : ""}
+        ${players.length ? `<p><strong>Players:</strong> ${players.map((player) =>
+          `${esc(player.name)} led ${esc(player.team)}’s projected XI for ${esc(player.rating)}`).join("; ")}.</p>` : ""}
+        ${edge != null && position.model_probability != null && position.captured_best_ask != null ? `<p><strong>Price edge:</strong> ${pct(position.model_probability)} model chance vs. ${Math.round(position.captured_best_ask * 100)}¢ on ${esc(({ polymarket: "Polymarket", kalshi: "Kalshi" })[position.captured_source] || "the saved market")}. ${signed(edge * 100, 1)} percentage points before fees.</p>` : ""}
+      </div>` : ""}
     </div>
     <div class="paper-size"><strong>${position.risk_reference == null ? `${dec(position.official_stake_units)}u` : money(position.risk_reference)}</strong>
     <small>${position.risk_reference == null ? "Paper stake" : "Simulated risk at entry"}</small></div>
@@ -110,7 +105,6 @@ function homePaperPositions(positions) {
 
 function overview(data) {
   const latest = data.premier_league[0];
-  const uclSettled = data.ucl.fixtures.filter((row) => row.status === "final").length;
   return `<section class="clean-hero${latest ? " clean-hero-with-slate" : ""}">
     <div>
       <p class="eyebrow">Premier League · Champions League</p>
@@ -120,95 +114,75 @@ function overview(data) {
     ${latest ? `<aside class="week-brief" aria-label="Premier League at a glance">
       <span>Premier League at a glance</span>
       <strong>Matchweek ${esc(latest.round)}</strong>
-      <p>${esc(slateSummary(latest))}</p>
-      <a href="/predictions/">View the slate</a>
+      <a href="/ledger/#premier-league-forecasts">View forecasts</a>
     </aside>` : ""}
   </section>
   ${homePaperPositions(data.paper.positions)}
   ${homePnlChart(data.paper.pnl)}
   <section class="home-links" aria-label="Explore Clubalpha">
-    <a href="/predictions/"><span>Premier League</span><strong>Matchweek ${esc(latest?.round ?? "—")}</strong><small>Fixtures and forecasts</small></a>
-    <a href="/ucl/"><span>Champions League</span><strong>Matchday ${esc(data.ucl.matchday)}</strong><small>${uclSettled}/${data.ucl.fixtures.length} final scores</small></a>
+    <a href="/predictions/"><span>Premier League</span><strong>Matchweek ${esc(latest?.round ?? "—")}</strong><small>Approved paper positions</small></a>
+    <a href="/ucl/"><span>Champions League</span><strong>Paper positions</strong><small>Approved positions only</small></a>
     <a href="/matchups/"><span>Matchups</span><strong>Compare two teams</strong><small>Venue, probabilities and playing styles</small></a>
     <a href="/ledger/"><span>Ledger</span><strong>Track the record</strong><small>Results and simulated performance</small></a>
   </section>`;
 }
 
-function fixtureList(slate) {
-  const mixed = slate.fixtures.some((row) => !row.score && row.final_forecast) && slate.provisional;
+function ledgerMarket(row, market, paper) {
+  const side = market === "one_x_two";
+  const direction = side ? row.side_leader : row.over_probability >= 0.5 ? "over_2_5" : "under_2_5";
+  const label = (pick) => side ? sideLabel(row, pick) : totalLabel(pick);
+  if (!row.frozen_at) return '<span class="quiet">No forecast</span>';
+  const probability = side ? row.probabilities[direction] :
+    direction === "over_2_5" ? row.over_probability : 1 - row.over_probability;
+  const call = side ? row.side_call : row.total_call;
+  const hit = side ? direction === row.actual_side : (direction === "over_2_5") === row.actual_over;
+  const status = row.score ? hit ? "Hit" : "Miss" : "Pending";
+  const decision = paper ? `Paper: ${label(paper.outcome)}` : call === "pass" ? "Passed" :
+    call ? `Model call: ${label(call)} · No paper position` : "Model only";
+  const split = side ? `<small class="ledger-market-note">H ${pct(row.probabilities.home_win)} · D ${pct(row.probabilities.draw)} · A ${pct(row.probabilities.away_win)}</small>` : "";
+  return `<strong>${esc(label(direction))} · ${pct(probability)}</strong>${split}<small class="ledger-market-note">${status} · ${esc(decision)}</small>`;
+}
+
+function fixtureList(slate, competition, papers) {
   return `<div class="clean-list">
-    <div class="fixture-columns" aria-hidden="true"><span>Fixture</span><span>1X2</span><span>Goals</span><span>Result</span></div>
+    <div class="fixture-columns" aria-hidden="true"><span>Fixture</span><span>Win/draw/loss</span><span>Over/under 2.5</span><span>Result</span></div>
     <ul class="fixture-list">
     ${slate.fixtures.map((row) => {
-      const side = sideLabel(row, row.side_call);
-      const total = totalLabel(row.total_call) || "Pass";
-      const probability = row.total_call === "over_2_5" ? row.over_probability : 1 - row.over_probability;
+      const teams = `${esc(row.home_team)} <span>vs</span> ${esc(row.away_team)}`;
+      const name = competition === "premier_league" ? `<a href="${matchupLink(row)}">${teams}</a>` : `<strong>${teams}</strong>`;
       return `<li>
-        <div class="fixture-name"><a href="${matchupLink(row)}">${esc(row.home_team)} <span>vs</span> ${esc(row.away_team)}</a>
-        <small>${esc(dateTime(row.kickoff_utc))}${mixed && !row.score && !row.final_forecast ? " · Provisional" : ""}</small></div>
-        <div class="fixture-call"><small>1X2</small><strong class="${side === "Pass" ? "quiet" : ""}">${esc(side)}</strong></div>
-        <div class="fixture-call"><small>Goals</small><strong class="${total === "Pass" ? "quiet" : "green"}">${esc(total)}${total === "Pass" ? "" : ` · ${pct(probability)}`}</strong></div>
+        <div class="fixture-name">${name}<small>${esc(dateTime(row.kickoff_utc))}</small></div>
+        <div class="fixture-call"><small>1X2</small>${ledgerMarket(row, "one_x_two", papers.get(`${row.match_id}:one_x_two`))}</div>
+        <div class="fixture-call"><small>Goals</small>${ledgerMarket(row, "over_under_2_5", papers.get(`${row.match_id}:over_under_2_5`))}</div>
         <div class="fixture-score"><small>Result</small><strong>${esc(row.score ?? "—")}</strong></div>
       </li>`;
     }).join("")}
   </ul></div>`;
 }
 
-function predictions(data) {
-  const [latest, previous] = data.premier_league;
-  if (!latest) return pageHead("Premier League", "Predictions", "No frozen slate available.");
-  const pending = data.paper.positions.filter((position) => !position.settled);
-  const snapshot = new Date(latest.updated_at).toLocaleDateString("en-US", {
-    month: "short", day: "numeric", timeZone: "America/New_York",
-  });
-  return `${pageHead("Premier League", `Matchweek ${latest.round}`,
-    `${latest.provisional ? "Provisional forecasts" : "Frozen forecasts"} · Snapshot ${snapshot}.`)}
-  ${pending.map((position) => paperPosition(position, latest)).join("")}
-  <section class="clean-section"><div class="clean-section-head"><h2>Fixtures</h2><span>${latest.settled}/${latest.fixtures.length} final</span></div>
-  ${fixtureList(latest)}</section>
-  ${previous ? `<details class="clean-fold">
-    <summary>Matchweek ${previous.round} results <span>${previous.settled}/${previous.fixtures.length} final</span></summary>
-    ${previous.settled ? `<p class="fold-note">Model directions: 1X2 ${previous.leader_hits}/${previous.settled} · O/U 2.5 ${previous.total_direction_hits}/${previous.settled}</p>` : ""}
-    ${fixtureList(previous)}
-  </details>` : ""}`;
+function competitionPositions(data, competition, title, anchor) {
+  const book = data.paper.positions.filter((position) => position.competition === competition);
+  const pending = book.filter((position) => !position.settled);
+  const settled = book.filter((position) => position.settled);
+  return `${pageHead("Paper only", title, "Only positions approved for paper deployment.")}
+    <section class="clean-section">
+      <div class="clean-section-head"><h2>Open paper positions</h2></div>
+      ${pending.length ? pending.map((position) => paperPosition(position, { detailed: true })).join("")
+        : '<p class="clean-note">No open approved positions.</p>'}
+    </section>
+    ${settled.length ? `<section class="clean-section">
+      <div class="clean-section-head"><h2>Settled paper positions</h2></div>
+      ${settled.map((position) => paperPosition(position, { detailed: true })).join("")}
+    </section>` : ""}
+    <p class="clean-note"><a href="/ledger/#${anchor}">See all ${esc(title)} forecasts in the Ledger</a></p>`;
 }
 
-function ucl(data) {
-  const cup = data.ucl;
-  const settled = cup.fixtures.filter((row) => row.status === "final").length;
-  const archive = cup.last_forecast_review;
-  const review = archive.settlement;
-  const byDay = new Map();
-  for (const row of cup.fixtures) {
-    const day = new Date(row.kickoff_utc).toLocaleDateString("en-US", {
-      weekday: "long", month: "short", day: "numeric", timeZone: "America/New_York",
-    });
-    if (!byDay.has(day)) byDay.set(day, []);
-    byDay.get(day).push(row);
-  }
-  return `${pageHead("Champions League", `Matchday ${cup.matchday}`, `${settled}/${cup.fixtures.length} final · Scores checked ${dateTime(cup.captured_at_utc)}.`)}
-    ${!review || Number(archive.matchday) !== Number(cup.matchday) ? `<p class="clean-note">Results only. No frozen forecast is scored for this matchday.</p>` : ""}
-    ${[...byDay].map(([day, rows]) => `<section class="clean-section cup-day">
-      <div class="clean-section-head"><h2>${esc(day)}</h2></div>
-      <ul class="scoreboard clean-list">${rows.map((row) => `<li>
-        <div class="fixture-name"><strong>${esc(row.home_team)} <span>vs</span> ${esc(row.away_team)}</strong>
-        <small>${esc(kickoffTime(row.kickoff_utc))}</small></div>
-        <div class="cup-result">${row.status === "final" ? `<strong>${esc(String(row.score).replace(/\s*-\s*/g, "–"))}</strong>` :
-          `<small>${row.status === "in_progress" ? "In progress" : row.status === "postponed" ? "Postponed" : "Scheduled"}</small>`}</div>
-      </li>`).join("")}</ul>
-    </section>`).join("")}
-    <p class="clean-note"><a href="${esc(cup.source_url)}">FotMob scores</a></p>
-    ${review ? `<details class="clean-fold"><summary>Matchday ${esc(archive.matchday)} forecast record</summary>
-      <div class="fold-body">
-        <p>1X2 leaders: <strong>${review.raw_probability_leader.hits}/${review.raw_probability_leader.settled}</strong></p>
-        <p>O/U 2.5 directions: <strong>${review.raw_over_under_2_5.hits}/${review.raw_over_under_2_5.settled}</strong></p>
-      </div>
-    </details>` : ""}`;
-}
+const predictions = (data) => competitionPositions(data, "premier_league", "Premier League", "premier-league-forecasts");
+const ucl = (data) => competitionPositions(data, "ucl", "Champions League", "ucl-forecasts");
 
 const ledgerMarkets = [
-  ["one_x_two", "1X2", "side"],
-  ["over_under_2_5", "O/U 2.5", "total"],
+  ["one_x_two", "1X2"],
+  ["over_under_2_5", "O/U 2.5"],
 ];
 
 const hitMiss = (hits, misses) =>
@@ -231,37 +205,36 @@ function forecastRecord(record) {
   </section>`;
 }
 
-function matchweekFold(week) {
-  const noPublishedCalls = week.settled && ledgerMarkets.every(([key]) => !week.markets[key].settled);
-  const basis = ({
-    selective_calls: noPublishedCalls ? "No settled calls" : "Published calls",
-    official_archive: "Official 1X2 archive · Model totals",
-    full_slate: "Full-slate model record",
-  })[week.basis];
+function matchweekFold(week, competition, label, papers) {
+  const status = !week.forecast_count ? "Scores only · No frozen forecasts" :
+    `${week.forecast_count} forecasts · ${week.settled} scored`;
   return `<details class="clean-fold ledger-week"><summary>
     <span class="week-row">
-      <span class="week-name"><strong>Matchweek ${esc(week.matchweek)}</strong>
-        <small>${week.settled}/${week.fixtures} final${basis ? ` · ${esc(basis)}` : ""}</small></span>
-      ${ledgerMarkets.map(([key, label, direction]) => {
+      <span class="week-name"><strong>${label} ${esc(week.round)}</strong>
+        <small>${status}</small></span>
+      ${ledgerMarkets.map(([key, marketLabel]) => {
         const market = week.markets[key];
-        const modelOnly = !market.settled && week.settled && week.model_directions;
-        const rate = market.settled ? pct(market.hit_rate)
-          : modelOnly ? pct(week.model_directions[direction] / week.settled)
-            : week.settled ? "No calls" : "Pending";
-        const sample = market.settled ? `${market.hits}/${market.settled}`
-          : modelOnly ? `${week.model_directions[direction]}/${week.settled}` : "";
-        return `<span class="week-rate"><small>${label}${modelOnly ? " · model" : ""}</small><strong>${rate}${sample ? ` <em>${sample}</em>` : ""}</strong></span>`;
+        const rate = market.settled ? pct(market.hit_rate) : week.forecast_count ? "Pending" : "—";
+        const sample = market.settled ? `${market.hits}/${market.settled}` : "";
+        return `<span class="week-rate"><small>${marketLabel}</small><strong>${rate}${sample ? ` <em>${sample}</em>` : ""}</strong></span>`;
       }).join("")}
     </span>
   </summary>
-    <div class="fold-body">${ledgerMarkets.map(([key]) => {
+    ${week.settled ? `<div class="fold-body">${ledgerMarkets.map(([key, marketLabel]) => {
       const market = week.markets[key];
-      return `<p>${esc(market.label)} <strong>
-        ${market.settled ? hitMiss(market.hits, market.misses) : week.settled ? "No calls" : "Awaiting results"}
-      </strong></p>`;
-    }).join("")}</div>
-    ${week.model_directions ? `<p class="fold-note">Model only: 1X2 ${hitMiss(week.model_directions.side, week.settled - week.model_directions.side)}; O/U 2.5 ${hitMiss(week.model_directions.total, week.settled - week.model_directions.total)}.</p>` : ""}
+      return `<p>${marketLabel}<strong>${hitMiss(market.hits, market.misses)}</strong></p>`;
+    }).join("")}</div>` : ""}
+    ${fixtureList(week, competition, papers)}
   </details>`;
+}
+
+function leagueForecasts(data, competition, title, label, anchor) {
+  const papers = new Map(data.paper.positions.filter((position) => position.competition === competition)
+    .map((position) => [`${position.match_id}:${position.market}`, position]));
+  return `<section class="clean-section ledger-forecasts" id="${anchor}" aria-labelledby="${anchor}-title">
+    <div class="clean-section-head"><h2 id="${anchor}-title">${title} forecasts</h2></div>
+    ${data.forecasts[competition].map((week) => matchweekFold(week, competition, label, papers)).join("")}
+  </section>`;
 }
 
 function pnlAmount(value, unit) {
@@ -370,11 +343,11 @@ function ledger(data) {
   const settled = book.filter((row) => row.settled);
   const pnl = settled.reduce((sum, row) => sum + (row.official_gross_pnl_units ?? 0), 0);
   return `${pageHead("Paper only", "Ledger", "Frozen forecasts, match results, and simulated positions.")}
-    ${forecastRecord(data.forecast_record)}
     ${paperPerformance(data.paper.pnl)}
-    <section class="clean-section"><div class="clean-section-head"><h2>Matchweek hit rates</h2></div>
-      ${data.matchweeks.map(matchweekFold).join("")}
-    </section>
+    <p class="clean-note">Hit rates grade the model’s most likely outcome, including matches we passed on. Scores without a saved forecast don’t count.</p>
+    ${leagueForecasts(data, "premier_league", "Premier League", "Matchweek", "premier-league-forecasts")}
+    ${leagueForecasts(data, "ucl", "Champions League", "Matchday", "ucl-forecasts")}
+    ${forecastRecord(data.forecast_record)}
     <section class="clean-section">
       <div class="clean-section-head"><h2>Paper positions</h2><span>${book.length - settled.length} pending · ${settled.length} settled</span></div>
       ${book.length ? book.map((position) => paperPosition(position)).join("") : '<p class="clean-note">No paper positions recorded.</p>'}
@@ -565,6 +538,9 @@ async function start() {
     const data = await response.json();
     const views = { overview, predictions, ucl, "holy-grail": holyGrail, matchups, ledger, methodology };
     app.innerHTML = (views[route] || overview)(data);
+    if (route === "ledger" && location.hash) {
+      document.getElementById(location.hash.slice(1))?.scrollIntoView();
+    }
     if (route === "matchups") {
       const attacker = document.querySelector("#matchup-attacker");
       const defender = document.querySelector("#matchup-defender");

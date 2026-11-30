@@ -1,12 +1,14 @@
 import json
 from copy import deepcopy
+from datetime import datetime
 import subprocess
 import sys
 import unittest
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from web.scripts.build_site_data import score_matchweek
-from web.scripts.dashboard_data import paper_entry_reason, pnl_history
+from web.scripts.dashboard_data import archived_forecast, paper_book, paper_entry_reason, pnl_history
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -338,7 +340,7 @@ class WebHolyGrailTests(unittest.TestCase):
         index_html = (ROOT / "web/public/index.html").read_text(encoding="utf-8")
         self.assertNotIn('data-route="methodology"', index_html)
         self.assertNotIn('data-route="holy-grail"', index_html)
-        self.assertIn('/app.js?v=0.22.8-premier-league', index_html)
+        self.assertIn('/app.js?v=0.22.9-forecast-ledger', index_html)
 
     def test_premier_league_nav_keeps_existing_predictions_url(self):
         expected = '<a data-route="predictions" href="/predictions/">Premier League</a>'
@@ -575,7 +577,64 @@ class WebHolyGrailTests(unittest.TestCase):
     def test_matchweek_history_uses_collapsible_native_controls(self):
         app = (ROOT / "web/public/app.js").read_text(encoding="utf-8")
         self.assertIn('<details class="clean-fold ledger-week"><summary>', app)
-        self.assertIn("Matchweek hit rates", app)
+        self.assertIn('leagueForecasts(data, "premier_league", "Premier League", "Matchweek"', app)
+        self.assertIn('leagueForecasts(data, "ucl", "Champions League", "Matchday"', app)
+
+    def test_ledger_includes_passes_and_excludes_results_without_forecasts_from_accuracy(self):
+        forecasts = self.dashboard["forecasts"]
+        premier = {week["round"]: week for week in forecasts["premier_league"]}
+        ucl = {week["round"]: week for week in forecasts["ucl"]}
+        self.assertEqual(premier[2]["settled"], 10)
+        self.assertEqual(premier[12]["settled"], 10)
+        self.assertEqual(premier[12]["markets"]["one_x_two"]["hits"], 3)
+        self.assertEqual(premier[12]["markets"]["over_under_2_5"]["hits"], 7)
+        self.assertTrue(any(row["side_call"] == "pass" for row in premier[12]["fixtures"]))
+        self.assertEqual(ucl[4]["settled"], 18)
+        self.assertEqual(ucl[4]["markets"]["one_x_two"]["hits"], 11)
+        self.assertEqual(ucl[4]["markets"]["over_under_2_5"]["hits"], 14)
+        self.assertEqual((ucl[5]["final_count"], ucl[5]["forecast_count"], ucl[5]["settled"]), (18, 0, 0))
+        for rounds in forecasts.values():
+            fixture_ids = [row["match_id"] for slate in rounds for row in slate["fixtures"]]
+            self.assertEqual(len(set(fixture_ids)), len(fixture_ids))
+            for slate in rounds:
+                for row in slate["fixtures"]:
+                    if row.get("frozen_at"):
+                        self.assertLess(
+                            datetime.fromisoformat(row["frozen_at"]),
+                            datetime.fromisoformat(row["kickoff_utc"].replace("Z", "+00:00")),
+                        )
+
+    def test_ledger_rejects_a_forecast_frozen_at_kickoff(self):
+        kickoff = "2026-11-29T16:00:00+00:00"
+        self.assertIsNone(archived_forecast(
+            {"kickoff_utc": kickoff}, {}, datetime.fromisoformat(kickoff), kind="test",
+        ))
+
+    def test_league_paper_view_uses_only_approved_positions_with_entry_evidence(self):
+        palace = next(row for row in self.dashboard["paper"]["positions"] if row["match_id"] == 5795527)
+        self.assertEqual(palace["competition"], "premier_league")
+        self.assertAlmostEqual(palace["model_vs_executable_ask"], 0.027437)
+        self.assertGreater(palace["entry_facts"]["projected_xg"]["total"], 3)
+        self.assertEqual(
+            {row["name"] for row in palace["entry_facts"]["players"]},
+            {"Anan Khalaili", "Mohamed Belloumi"},
+        )
+        approved = {
+            "selection_id": "ucl-approved", "match_id": 12, "market": "one_x_two",
+            "outcome": "home_win", "kickoff_utc": "2026-12-08T20:00:00+00:00",
+            "official_position": True, "official_stake_units": 0.25, "settled": False,
+        }
+        unapproved = {**approved, "selection_id": "pass", "official_position": False}
+        shadow = {**approved, "selection_id": "shadow", "match_id": 13}
+        with TemporaryDirectory() as folder:
+            packet = Path(folder) / "paper_performance" / "test" / "ledger.json"
+            packet.parent.mkdir(parents=True)
+            packet.write_text(json.dumps({
+                "competition": "Champions League",
+                "books": {"official_paper": [approved, unapproved], "shadow": [shadow]},
+            }))
+            positions = paper_book(Path(folder), {}, {})
+        self.assertEqual([(row["match_id"], row["competition"]) for row in positions], [(12, "ucl")])
 
     def test_methodology_exposes_the_append_only_learning_loop(self):
         learning = self.data["methodology"]["research_loop"]

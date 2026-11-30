@@ -3,11 +3,16 @@
 from collections import defaultdict
 from datetime import datetime
 from decimal import Decimal
+from hashlib import sha256
 import json
 from pathlib import Path
+import re
 from zoneinfo import ZoneInfo
 
+from clubalpha.research_cycle import load_registered_cycle
+
 LEDGER_MARKETS = ("one_x_two", "over_under_2_5")
+SIDES = ("home_win", "draw", "away_win")
 PNL_AVERAGE_DAYS = 5
 MATCH_DAY_ZONE = ZoneInfo("America/New_York")
 
@@ -101,41 +106,171 @@ def fixture_slates(artifacts):
     return output
 
 
+def archived_forecast(fixture, probabilities, freeze, result=None, *, side=None, total=None, kind):
+    if freeze >= timestamp(fixture["kickoff_utc"]):
+        return None
+    sides = {key: probabilities[key] for key in SIDES}
+    return {
+        **{key: fixture[key] for key in ("match_id", "home_team", "away_team", "kickoff_utc")},
+        "frozen_at": freeze.isoformat(),
+        "forecast_kind": kind,
+        "probabilities": sides,
+        "side_leader": max(sides, key=sides.get),
+        "side_call": side,
+        "total_call": total,
+        "over_probability": probabilities["over"]["2.5"],
+        "score": scoreline(result) if result else None,
+        "actual_side": result["outcome"] if result else None,
+        "actual_over": (result["final_home_goals"] + result["final_away_goals"] > 2)
+        if result else None,
+    }
+
+
+def forecast_rounds(fixtures):
+    rounds = []
+    for number, rows in sorted(fixtures.items(), reverse=True):
+        items = sorted(rows.values(), key=lambda row: (row["kickoff_utc"], row["home_team"]))
+        forecast = [row for row in items if row.get("frozen_at")]
+        scored = [row for row in forecast if row["score"] is not None]
+        rounds.append({
+            "round": number,
+            "fixtures": items,
+            "forecast_count": len(forecast),
+            "final_count": sum(row["score"] is not None for row in items),
+            "settled": len(scored),
+            "markets": {
+                "one_x_two": accuracy(sum(row["side_leader"] == row["actual_side"] for row in scored), len(scored)),
+                "over_under_2_5": accuracy(
+                    sum((row["over_probability"] >= 0.5) == row["actual_over"] for row in scored), len(scored)
+                ),
+            },
+        })
+    return rounds
+
+
+def premier_forecast_archive(root, slates):
+    fixtures = defaultdict(dict)
+    registry = read_json(root / "config/research-loop-2026-27.json")
+    for cycle in registry["cycles"]:
+        data = load_registered_cycle(root, cycle)
+        manifest = read_json(data["archive"] / "manifest.json")
+        saved = (manifest.get("frozen_at_utc") or manifest.get("published_at_utc")
+                 or manifest.get("as_of_utc") or manifest.get("generated_at_utc")
+                 or read_json(data["archive"] / "report.json").get("generated_at_utc"))
+        if not saved:
+            continue
+        results = {int(row["match_id"]): row for row in data["results"]}
+        for row in data["predictions"]:
+            fixture = row["fixture"]
+            match_id = int(fixture["match_id"])
+            archived = archived_forecast(
+                fixture, row["contextual"]["probabilities"], timestamp(saved),
+                results.get(match_id), kind="Archived model",
+            )
+            if archived:
+                archive = fixtures[int(fixture["round"])]
+                if match_id not in archive or timestamp(archive[match_id]["frozen_at"]) < timestamp(saved):
+                    archive[match_id] = archived
+
+    # The saved decision packet is the published forecast for recent slates.
+    for slate in slates:
+        archive = fixtures[slate["round"]]
+        for row in slate["fixtures"]:
+            earlier = archive.get(row["match_id"])
+            result = {key: earlier[key] for key in ("score", "actual_side", "actual_over")} if earlier else {}
+            newer = {**row, "forecast_kind": "Calibrated model"}
+            if earlier and not row["score"]:
+                newer.update(result)
+            archive[row["match_id"]] = newer
+    return forecast_rounds(fixtures)
+
+
+def ucl_cycles(root):
+    return sorted(
+        (doc for path in (root / "reports").glob("ucl-alpha-cycle-*.json")
+         if (doc := read_json(path)).get("competition") == "Champions League"),
+        key=lambda row: timestamp(row["generated_at_utc"]),
+    )
+
+
+def ucl_forecast_archive(root, reviews, captures):
+    fixtures = defaultdict(dict)
+    for slate in sorted([*reviews, *captures], key=lambda row: timestamp(
+        row.get("captured_at_utc") or row["generated_at_utc"]
+    )):
+        matchday = int(slate["matchday"])
+        for row in slate.get("fixtures", slate.get("matches", [])):
+            score = row.get("score")
+            if isinstance(score, str):
+                match = re.fullmatch(r"\s*(\d+)\s*[-–]\s*(\d+)\s*", score)
+                score = dict(zip(("home", "away"), map(int, match.groups()))) if match and row["status"] == "final" else None
+            elif not isinstance(score, dict) or row["status"] != "completed":
+                score = None
+            match_id = int(row["match_id"])
+            old = fixtures[matchday].get(match_id)
+            if not score and old and old["score"] is not None:
+                continue
+            home, away = (score["home"], score["away"]) if score else (None, None)
+            fixtures[matchday][match_id] = {
+                **{key: row[key] for key in ("match_id", "home_team", "away_team", "kickoff_utc")},
+                "score": f"{home}–{away}" if score else None,
+                "actual_side": ("home_win" if home > away else "away_win" if away > home else "draw") if score else None,
+                "actual_over": home + away > 2 if score else None,
+            }
+
+    for cycle in ucl_cycles(root):
+        freeze = timestamp(cycle["generated_at_utc"])
+        archive = fixtures[int(cycle["upcoming"]["matchday"])]
+        for row in cycle["upcoming"]["predictions"]:
+            archived = archived_forecast(
+                row, row["probabilities"], freeze, side=row["side_research_candidate"]["call"],
+                total=row["total_research_candidate"]["call"], kind="UCL research model",
+            )
+            if archived is None:
+                continue
+            old = archive.get(int(row["match_id"]))
+            if old:
+                if timestamp(old["kickoff_utc"]) != timestamp(row["kickoff_utc"]):
+                    continue
+                archived.update({key: old[key] for key in ("score", "actual_side", "actual_over")})
+            archive[int(row["match_id"])] = archived
+    return forecast_rounds(fixtures)
+
+
+def paper_entry_decision(position, decisions):
+    """Match the entry to the exact forecast that existed at the quoted price."""
+    capture = position.get("price_captured_at_utc")
+    if not capture or position.get("model_probability") is None:
+        return None, None
+    cutoff, kickoff = timestamp(capture), timestamp(position["kickoff_utc"])
+    for doc in decisions:
+        if not timestamp(doc["generated_at_utc"]) <= cutoff < kickoff:
+            continue
+        for row in doc["fixtures"]:
+            if row["match_id"] != position["match_id"] or timestamp(row["kickoff_utc"]) != kickoff:
+                continue
+            market = row["total_decision"] if position["market"] == "over_under_2_5" else row["side_decision"]
+            probability = market.get("call_probability", market.get("leader_probability"))
+            if market["call"] == position["outcome"] and probability is not None and abs(probability - position["model_probability"]) <= 1e-6:
+                return doc, row
+    return None, None
+
+
 def paper_entry_reason(position, decisions):
-    """Describe an existing paper entry using only information saved by capture."""
     chance = position.get("model_probability")
     ask = position.get("captured_best_ask")
     if chance is None or ask is None:
         return None
     reasons = []
-    capture = position.get("price_captured_at_utc")
     market = position.get("market")
-    if capture and market == "over_under_2_5":
-        cutoff = timestamp(capture)
-        kickoff = timestamp(position["kickoff_utc"])
-        for doc in decisions:
-            if not timestamp(doc["generated_at_utc"]) <= cutoff < kickoff:
-                continue
-            fixture = next(
-                (row for row in doc["fixtures"] if row["match_id"] == position["match_id"]),
-                None,
-            )
-            if not fixture or timestamp(fixture["kickoff_utc"]) != kickoff:
-                continue
-            total = fixture["total_decision"]
-            if (total["call"] != position["outcome"]
-                    or abs(total["call_probability"] - chance) > 1e-6):
-                continue
-            xg = fixture["calibrated_predicted_xg"]["total"]
-            others = [
-                row["calibrated_predicted_xg"]["total"]
-                for row in doc["fixtures"] if row is not fixture
-            ]
-            if others and position["outcome"] == "over_2_5" and xg > max(others):
-                reasons.append("We expected more goals here than in any other match that week.")
-            elif others and position["outcome"] == "under_2_5" and xg < min(others):
-                reasons.append("We expected fewer goals here than in any other match that week.")
-            break
+    doc, fixture = paper_entry_decision(position, decisions)
+    if fixture and market == "over_under_2_5":
+        xg = fixture["calibrated_predicted_xg"]["total"]
+        others = [row["calibrated_predicted_xg"]["total"] for row in doc["fixtures"] if row is not fixture]
+        if others and position["outcome"] == "over_2_5" and xg > max(others):
+            reasons.append("We expected more goals here than in any other match that week.")
+        elif others and position["outcome"] == "under_2_5" and xg < min(others):
+            reasons.append("We expected fewer goals here than in any other match that week.")
     if not reasons and chance > 0.5 and market == "over_under_2_5":
         goals = "three goals or more" if position["outcome"] == "over_2_5" else "two goals or fewer"
         reasons.append(f"We thought {goals} were more likely than not.")
@@ -155,14 +290,74 @@ def paper_entry_reason(position, decisions):
     return " ".join(reasons)
 
 
-def paper_book(artifacts, legacy):
+def paper_entry_facts(root, position, decisions):
+    if position["competition"] == "ucl":
+        capture = position.get("price_captured_at_utc")
+        chance = position.get("model_probability")
+        if not capture or chance is None:
+            return {}
+        kickoff = timestamp(position["kickoff_utc"])
+        for cycle in reversed(ucl_cycles(root)):
+            if not timestamp(cycle["generated_at_utc"]) <= timestamp(capture) < kickoff:
+                continue
+            for row in cycle["upcoming"]["predictions"]:
+                if row["match_id"] != position["match_id"] or timestamp(row["kickoff_utc"]) != kickoff:
+                    continue
+                probabilities = row["probabilities"]
+                outcome = position["outcome"]
+                if outcome in ("over_2_5", "under_2_5"):
+                    over = probabilities["over"]["2.5"]
+                    probability = over if outcome == "over_2_5" else 1 - over
+                else:
+                    probability = probabilities.get(outcome)
+                if probability is not None and abs(probability - chance) <= 1e-6:
+                    return {"projected_xg": row["predicted_xg"], "players": []}
+        return {}
+    doc, fixture = paper_entry_decision(position, decisions)
+    if not fixture:
+        return {}
+    facts = {"projected_xg": fixture["calibrated_predicted_xg"], "players": []}
+    baseline = next((source for source in doc.get("provenance", {}) if
+                     source.startswith("artifacts/current_") and source.endswith("/predictions.jsonl")), None)
+    if not baseline:
+        return facts
+    manifest = (root / baseline).with_name("manifest.json")
+    if not manifest.is_file():
+        return facts
+    source = read_json(manifest).get("inputs", {}).get("projected_xi_alpha") or {}
+    path = root / source.get("path", "")
+    if not path.is_file() or sha256(path.read_bytes()).hexdigest() != source.get("sha256"):
+        return facts
+    snapshot = read_json(path)
+    if not snapshot.get("generated_at_utc") or timestamp(snapshot["generated_at_utc"]) > timestamp(doc["generated_at_utc"]):
+        return facts
+    metric, label = ("defensive_prevention_z", "defensive rating") if position["outcome"] == "under_2_5" else (
+        "scoring_threat_z", "scoring-threat rating"
+    )
+    for club in snapshot["clubs"]:
+        if club.get("next_fixture", {}).get("match_id") != position["match_id"]:
+            continue
+        players = [row for row in club["expected_xi"] if row.get(metric) is not None and row.get("player")]
+        if players:
+            best = max(players, key=lambda row: row[metric])
+            facts["players"].append({"name": best["player"], "team": club["team"], "rating": label})
+    return facts
+
+
+def paper_book(artifacts, legacy, fixture_competitions):
     saved = {}
     for path in sorted((artifacts / "paper_performance").glob("*/ledger.json")):
         doc = read_json(path)
         for position in doc["books"]["official_paper"]:
+            if position.get("official_position") is not True or not position.get("official_stake_units"):
+                continue
             key = position["selection_id"]
             if key not in saved:
-                saved[key] = dict(position)
+                raw_competition = position.get("competition") or doc.get("competition")
+                league = {"Premier League": "premier_league", "Champions League": "ucl"}.get(
+                    raw_competition, raw_competition
+                )
+                saved[key] = {**position, "competition": fixture_competitions.get(int(position["match_id"]), league)}
             elif position["settled"] and not saved[key]["settled"]:
                 original = saved[key]
                 entry_fields = ("captured_best_ask", "captured_source", "official_stake_units")
@@ -174,7 +369,8 @@ def paper_book(artifacts, legacy):
         position["selection_id"]: position["paper_risk_units"]
         for position in legacy.get("positions", [])
     }
-    fields = ("fixture", "kickoff_utc", "outcome", "captured_best_ask", "captured_source",
+    fields = ("match_id", "competition", "fixture", "kickoff_utc", "market", "outcome",
+              "captured_best_ask", "captured_source", "model_vs_executable_ask",
               "model_probability", "official_stake_units", "settled", "won",
               "official_gross_pnl_units", "score")
     decisions = sorted(
@@ -188,6 +384,7 @@ def paper_book(artifacts, legacy):
                 **{key: row.get(key) for key in fields},
                 "risk_reference": reference.get(key),
                 "entry_reason": paper_entry_reason(row, decisions),
+                "entry_facts": paper_entry_facts(artifacts.parent, row, decisions),
             }
             for key, row in saved.items()
         ],
@@ -329,7 +526,7 @@ def build_dashboard(root, legacy):
         "source_url": "https://www.fotmob.com/leagues/42/matches/champions-league",
         "fixtures": [
             {
-                **{key: row[key] for key in ("home_team", "away_team", "kickoff_utc")},
+                **{key: row[key] for key in ("match_id", "home_team", "away_team", "kickoff_utc")},
                 "score": f"{row['score']['home']}–{row['score']['away']}"
                 if row["status"] == "completed" else None,
                 "status": "final" if row["status"] == "completed" else "scheduled",
@@ -341,13 +538,22 @@ def build_dashboard(root, legacy):
         int(row["matchday"]), sum(item["status"] == "final" for item in row["fixtures"]),
         timestamp(row["captured_at_utc"]),
     ))
+    forecasts = {
+        "premier_league": premier_forecast_archive(root, slates),
+        "ucl": ucl_forecast_archive(root, reviews, captures),
+    }
+    fixture_competitions = {
+        int(row["match_id"]): competition
+        for competition, rounds in forecasts.items() for slate in rounds for row in slate["fixtures"]
+    }
     rollup = max((artifacts / "paper_performance").glob("*/bankroll.json"), default=None)
     simulation = read_json(rollup)["simulation"] if rollup else None
-    positions = paper_book(artifacts, legacy["paper_portfolio"])
+    positions = paper_book(artifacts, legacy["paper_portfolio"], fixture_competitions)
     return {
         "premier_league": slates[:2],
         "matchweeks": matchweeks,
         "forecast_record": record,
+        "forecasts": forecasts,
         "paper": {
             "positions": positions,
             "standardized_bankroll": simulation["ending_bankroll"] if simulation else None,
