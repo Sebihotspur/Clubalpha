@@ -10,9 +10,10 @@ python3 web/scripts/build_site_data.py
 python3 -m http.server 4173 --directory web/public
 ```
 
-Premier League and Champions League show only approved paper positions, with
-the saved entry evidence when available. The Ledger lists the frozen model
-forecasts for both competitions, including passes. Each fixture is scored once
+Premier League and Champions League show approved paper positions with the
+saved entry evidence when available. Champions League also shows the latest
+upcoming frozen slate in a separate forecasts section. The Ledger lists the
+frozen model forecasts for both competitions, including passes. Each fixture is scored once
 against its saved forecast; scores alone don't count toward hit rates. The
 Ledger keeps forecast accuracy, paper positions, and the standardized bankroll
 separate. The homepage and Ledger share a P&L chart showing only settled

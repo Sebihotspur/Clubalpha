@@ -340,7 +340,7 @@ class WebHolyGrailTests(unittest.TestCase):
         index_html = (ROOT / "web/public/index.html").read_text(encoding="utf-8")
         self.assertNotIn('data-route="methodology"', index_html)
         self.assertNotIn('data-route="holy-grail"', index_html)
-        self.assertIn('/app.js?v=0.22.9-forecast-ledger', index_html)
+        self.assertIn('/app.js?v=0.22.10-ucl-forecast', index_html)
 
     def test_premier_league_nav_keeps_existing_predictions_url(self):
         expected = '<a data-route="predictions" href="/predictions/">Premier League</a>'
@@ -609,6 +609,25 @@ class WebHolyGrailTests(unittest.TestCase):
         self.assertIsNone(archived_forecast(
             {"kickoff_utc": kickoff}, {}, datetime.fromisoformat(kickoff), kind="test",
         ))
+
+    def test_ucl_matchday_six_frozen_forecast_is_in_the_public_archive(self):
+        source = ROOT / "reports/ucl-alpha-cycle-2026-11-29-md6-early.json"
+        cycle = json.loads(source.read_text(encoding="utf-8"))
+        self.assertEqual(cycle["completed_evidence"]["matchdays"], [1, 2, 3, 4, 5])
+        self.assertEqual(cycle["completed_evidence"]["matches"], 90)
+        self.assertFalse(cycle["integrity"]["capital_deployment_ready"])
+        self.assertEqual(cycle["domestic_evidence"]["foreign_ucl_clubs"], 31)
+        frozen = cycle["upcoming"]["predictions"]
+        self.assertEqual(len({row["match_id"] for row in frozen}), 18)
+        self.assertTrue(all(not row["final_call_eligible"] for row in frozen))
+        matchday = next(row for row in self.dashboard["forecasts"]["ucl"] if row["round"] == 6)
+        self.assertEqual(matchday["forecast_count"], 18)
+        self.assertEqual({row["match_id"] for row in matchday["fixtures"]},
+                         {row["match_id"] for row in frozen})
+        for row in matchday["fixtures"]:
+            self.assertAlmostEqual(sum(row["probabilities"].values()), 1.0, places=4)
+            self.assertGreaterEqual(row["over_probability"], 0)
+            self.assertLessEqual(row["over_probability"], 1)
 
     def test_league_paper_view_uses_only_approved_positions_with_entry_evidence(self):
         palace = next(row for row in self.dashboard["paper"]["positions"] if row["match_id"] == 5795527)

@@ -1,0 +1,1133 @@
+{
+  "snapshot_version": "clubalpha_style_matchup_v0",
+  "as_of": "2026-11-29",
+  "generated_at_utc": "2026-11-30T04:08:14.184034+00:00",
+  "status": "research_challenger",
+  "composite_weight": 0,
+  "question": "By which route can one team make the next opponent vulnerable?",
+  "method": {
+    "matchup_read": "70% route fit plus 30% projected-XI execution edge",
+    "route_fit": "mean of attacking route expression and opponent exposure",
+    "decision_boundaries": {
+      "strong_route": 0.25,
+      "leans_favorable": 0.08,
+      "likely_resisted": -0.12
+    },
+    "safeguards": [
+      "No signal modifies the locked 60/30/10 composite.",
+      "High-press and direct-transition exposures are style invitations, not observed defensive failures.",
+      "Wide delivery is partial until aerial and cross-defending player evidence is joined.",
+      "Every route must pass chronological walk-forward validation before receiving model weight."
+    ]
+  },
+  "channels": [
+    {
+      "key": "box_pressure",
+      "label": "Box pressure",
+      "evidence_tier": "measured",
+      "exposure_type": "defensive_exposure",
+      "xi_execution": "chance creation plus scoring threat versus defensive prevention"
+    },
+    {
+      "key": "set_pieces",
+      "label": "Set pieces",
+      "evidence_tier": "measured",
+      "exposure_type": "defensive_exposure",
+      "xi_execution": "scoring threat versus defensive prevention"
+    },
+    {
+      "key": "wide_delivery",
+      "label": "Wide delivery",
+      "evidence_tier": "partial",
+      "exposure_type": "defensive_exposure",
+      "xi_execution": "chance creation versus defensive prevention"
+    },
+    {
+      "key": "high_press",
+      "label": "High press",
+      "evidence_tier": "hypothesis",
+      "exposure_type": "style_invitation",
+      "xi_execution": "defensive prevention versus opponent chance creation"
+    },
+    {
+      "key": "direct_transition",
+      "label": "Direct transition",
+      "evidence_tier": "hypothesis",
+      "exposure_type": "style_invitation",
+      "xi_execution": "scoring threat versus defensive prevention"
+    }
+  ],
+  "teams": [
+    {
+      "team_id": 8563,
+      "team": "AEK Athens",
+      "archetype_key": "promoted_forming",
+      "archetype": "Promoted / forming",
+      "route_expression": {
+        "box_pressure": 0.051,
+        "set_pieces": -0.023,
+        "wide_delivery": 0.06,
+        "high_press": 0.0,
+        "direct_transition": -0.075
+      },
+      "opponent_exposure": {
+        "box_pressure": -0.126,
+        "set_pieces": -0.181,
+        "wide_delivery": -0.155,
+        "high_press": 0.207,
+        "direct_transition": -0.035
+      },
+      "projected_xi": {
+        "attacking_unit": -0.576,
+        "scoring_threat": -0.438,
+        "chance_creation": -0.335,
+        "defensive_prevention": -0.956,
+        "grade_confidence": "low"
+      },
+      "quality_flags": [
+        "pressing_evidence_missing",
+        "projected_xi_alpha_provisional"
+      ]
+    },
+    {
+      "team_id": 9825,
+      "team": "Arsenal",
+      "archetype_key": "territorial_controller",
+      "archetype": "Territorial controller",
+      "route_expression": {
+        "box_pressure": 0.488,
+        "set_pieces": 0.068,
+        "wide_delivery": -0.003,
+        "high_press": 1.254,
+        "direct_transition": -0.142
+      },
+      "opponent_exposure": {
+        "box_pressure": -0.304,
+        "set_pieces": -0.092,
+        "wide_delivery": -0.323,
+        "high_press": 0.505,
+        "direct_transition": 0.587
+      },
+      "projected_xi": {
+        "attacking_unit": 0.522,
+        "scoring_threat": 0.335,
+        "chance_creation": 0.299,
+        "defensive_prevention": 0.433,
+        "grade_confidence": "high"
+      },
+      "quality_flags": []
+    },
+    {
+      "team_id": 10252,
+      "team": "Aston Villa",
+      "archetype_key": "adaptive_hybrid",
+      "archetype": "Adaptive hybrid",
+      "route_expression": {
+        "box_pressure": -0.117,
+        "set_pieces": 0.085,
+        "wide_delivery": -0.211,
+        "high_press": -0.336,
+        "direct_transition": -0.104
+      },
+      "opponent_exposure": {
+        "box_pressure": 0.113,
+        "set_pieces": -0.161,
+        "wide_delivery": 0.118,
+        "high_press": 0.146,
+        "direct_transition": -0.163
+      },
+      "projected_xi": {
+        "attacking_unit": 0.26,
+        "scoring_threat": 0.003,
+        "chance_creation": 0.286,
+        "defensive_prevention": 0.11,
+        "grade_confidence": "low"
+      },
+      "quality_flags": [
+        "projected_xi_alpha_provisional"
+      ]
+    },
+    {
+      "team_id": 9906,
+      "team": "Atlético Madrid",
+      "archetype_key": "adaptive_hybrid",
+      "archetype": "Adaptive hybrid",
+      "route_expression": {
+        "box_pressure": 0.002,
+        "set_pieces": -0.002,
+        "wide_delivery": -0.167,
+        "high_press": -0.428,
+        "direct_transition": -0.015
+      },
+      "opponent_exposure": {
+        "box_pressure": -0.211,
+        "set_pieces": -0.196,
+        "wide_delivery": -0.231,
+        "high_press": 0.161,
+        "direct_transition": 0.017
+      },
+      "projected_xi": {
+        "attacking_unit": 0.085,
+        "scoring_threat": 0.358,
+        "chance_creation": 0.079,
+        "defensive_prevention": -0.002,
+        "grade_confidence": "high"
+      },
+      "quality_flags": []
+    },
+    {
+      "team_id": 8634,
+      "team": "Barcelona",
+      "archetype_key": "territorial_controller",
+      "archetype": "Territorial controller",
+      "route_expression": {
+        "box_pressure": 0.649,
+        "set_pieces": 0.393,
+        "wide_delivery": 0.078,
+        "high_press": 0.247,
+        "direct_transition": -0.1
+      },
+      "opponent_exposure": {
+        "box_pressure": -0.517,
+        "set_pieces": -0.397,
+        "wide_delivery": -0.479,
+        "high_press": 1.021,
+        "direct_transition": 0.705
+      },
+      "projected_xi": {
+        "attacking_unit": 0.922,
+        "scoring_threat": 0.222,
+        "chance_creation": 0.616,
+        "defensive_prevention": 0.606,
+        "grade_confidence": "high"
+      },
+      "quality_flags": []
+    },
+    {
+      "team_id": 9823,
+      "team": "Bayern München",
+      "archetype_key": "territorial_controller",
+      "archetype": "Territorial controller",
+      "route_expression": {
+        "box_pressure": 0.741,
+        "set_pieces": 0.089,
+        "wide_delivery": -0.03,
+        "high_press": 1.113,
+        "direct_transition": -0.162
+      },
+      "opponent_exposure": {
+        "box_pressure": -0.428,
+        "set_pieces": -0.145,
+        "wide_delivery": -0.417,
+        "high_press": 0.803,
+        "direct_transition": 0.924
+      },
+      "projected_xi": {
+        "attacking_unit": 0.847,
+        "scoring_threat": 0.303,
+        "chance_creation": 0.536,
+        "defensive_prevention": 0.393,
+        "grade_confidence": "high"
+      },
+      "quality_flags": []
+    },
+    {
+      "team_id": 8402,
+      "team": "Bodø/Glimt",
+      "archetype_key": "territorial_controller",
+      "archetype": "Territorial controller",
+      "route_expression": {
+        "box_pressure": 0.479,
+        "set_pieces": 0.068,
+        "wide_delivery": -0.072,
+        "high_press": -0.455,
+        "direct_transition": -0.018
+      },
+      "opponent_exposure": {
+        "box_pressure": -0.371,
+        "set_pieces": -0.363,
+        "wide_delivery": -0.384,
+        "high_press": 0.46,
+        "direct_transition": 0.538
+      },
+      "projected_xi": {
+        "attacking_unit": -0.402,
+        "scoring_threat": 0.102,
+        "chance_creation": -0.463,
+        "defensive_prevention": -0.653,
+        "grade_confidence": "high"
+      },
+      "quality_flags": []
+    },
+    {
+      "team_id": 9789,
+      "team": "Borussia Dortmund",
+      "archetype_key": "developing_possession",
+      "archetype": "Developing possession",
+      "route_expression": {
+        "box_pressure": 0.139,
+        "set_pieces": -0.004,
+        "wide_delivery": 0.025,
+        "high_press": 0.289,
+        "direct_transition": -0.152
+      },
+      "opponent_exposure": {
+        "box_pressure": -0.053,
+        "set_pieces": 0.176,
+        "wide_delivery": -0.102,
+        "high_press": 0.187,
+        "direct_transition": 0.245
+      },
+      "projected_xi": {
+        "attacking_unit": 0.264,
+        "scoring_threat": 0.168,
+        "chance_creation": 0.429,
+        "defensive_prevention": 0.118,
+        "grade_confidence": "medium"
+      },
+      "quality_flags": [
+        "projected_xi_alpha_provisional"
+      ]
+    },
+    {
+      "team_id": 8342,
+      "team": "Club Brugge",
+      "archetype_key": "developing_possession",
+      "archetype": "Developing possession",
+      "route_expression": {
+        "box_pressure": 0.376,
+        "set_pieces": 0.268,
+        "wide_delivery": 0.166,
+        "high_press": -0.153,
+        "direct_transition": 0.017
+      },
+      "opponent_exposure": {
+        "box_pressure": -0.067,
+        "set_pieces": -0.127,
+        "wide_delivery": -0.092,
+        "high_press": 0.5,
+        "direct_transition": 0.253
+      },
+      "projected_xi": {
+        "attacking_unit": -0.273,
+        "scoring_threat": -0.19,
+        "chance_creation": -0.032,
+        "defensive_prevention": -0.309,
+        "grade_confidence": "high"
+      },
+      "quality_flags": []
+    },
+    {
+      "team_id": 10171,
+      "team": "Como",
+      "archetype_key": "promoted_forming",
+      "archetype": "Promoted / forming",
+      "route_expression": {
+        "box_pressure": 0.273,
+        "set_pieces": 0.08,
+        "wide_delivery": -0.084,
+        "high_press": 0.0,
+        "direct_transition": -0.301
+      },
+      "opponent_exposure": {
+        "box_pressure": -0.342,
+        "set_pieces": -0.372,
+        "wide_delivery": -0.357,
+        "high_press": 0.716,
+        "direct_transition": 0.466
+      },
+      "projected_xi": {
+        "attacking_unit": 0.062,
+        "scoring_threat": 0.094,
+        "chance_creation": 0.298,
+        "defensive_prevention": 0.09,
+        "grade_confidence": "medium"
+      },
+      "quality_flags": [
+        "pressing_evidence_missing",
+        "projected_xi_alpha_provisional"
+      ]
+    },
+    {
+      "team_id": 9773,
+      "team": "FC Porto",
+      "archetype_key": "promoted_forming",
+      "archetype": "Promoted / forming",
+      "route_expression": {
+        "box_pressure": 0.136,
+        "set_pieces": 0.049,
+        "wide_delivery": 0.203,
+        "high_press": 0.0,
+        "direct_transition": 0.032
+      },
+      "opponent_exposure": {
+        "box_pressure": -0.273,
+        "set_pieces": -0.238,
+        "wide_delivery": -0.348,
+        "high_press": 0.119,
+        "direct_transition": -0.031
+      },
+      "projected_xi": {
+        "attacking_unit": -0.359,
+        "scoring_threat": -0.157,
+        "chance_creation": -0.065,
+        "defensive_prevention": -0.109,
+        "grade_confidence": "high"
+      },
+      "quality_flags": [
+        "pressing_evidence_missing"
+      ]
+    },
+    {
+      "team_id": 8695,
+      "team": "Fenerbahçe",
+      "archetype_key": "promoted_forming",
+      "archetype": "Promoted / forming",
+      "route_expression": {
+        "box_pressure": 0.155,
+        "set_pieces": 0.066,
+        "wide_delivery": 0.063,
+        "high_press": 0.0,
+        "direct_transition": -0.076
+      },
+      "opponent_exposure": {
+        "box_pressure": -0.171,
+        "set_pieces": -0.156,
+        "wide_delivery": -0.239,
+        "high_press": 0.25,
+        "direct_transition": 0.212
+      },
+      "projected_xi": {
+        "attacking_unit": -0.313,
+        "scoring_threat": -0.406,
+        "chance_creation": -0.179,
+        "defensive_prevention": -0.299,
+        "grade_confidence": "medium"
+      },
+      "quality_flags": [
+        "pressing_evidence_missing",
+        "projected_xi_alpha_provisional"
+      ]
+    },
+    {
+      "team_id": 10235,
+      "team": "Feyenoord",
+      "archetype_key": "promoted_forming",
+      "archetype": "Promoted / forming",
+      "route_expression": {
+        "box_pressure": 0.192,
+        "set_pieces": 0.058,
+        "wide_delivery": -0.08,
+        "high_press": 0.0,
+        "direct_transition": -0.227
+      },
+      "opponent_exposure": {
+        "box_pressure": -0.291,
+        "set_pieces": -0.263,
+        "wide_delivery": -0.326,
+        "high_press": 0.378,
+        "direct_transition": 0.257
+      },
+      "projected_xi": {
+        "attacking_unit": 0.139,
+        "scoring_threat": -0.128,
+        "chance_creation": 0.111,
+        "defensive_prevention": 0.037,
+        "grade_confidence": "low"
+      },
+      "quality_flags": [
+        "pressing_evidence_missing",
+        "projected_xi_alpha_provisional"
+      ]
+    },
+    {
+      "team_id": 8637,
+      "team": "Galatasaray",
+      "archetype_key": "adaptive_hybrid",
+      "archetype": "Adaptive hybrid",
+      "route_expression": {
+        "box_pressure": 0.165,
+        "set_pieces": 0.362,
+        "wide_delivery": 0.143,
+        "high_press": -0.104,
+        "direct_transition": 0.022
+      },
+      "opponent_exposure": {
+        "box_pressure": -0.253,
+        "set_pieces": -0.11,
+        "wide_delivery": -0.286,
+        "high_press": 0.187,
+        "direct_transition": 0.179
+      },
+      "projected_xi": {
+        "attacking_unit": -0.587,
+        "scoring_threat": -0.347,
+        "chance_creation": -0.665,
+        "defensive_prevention": -0.334,
+        "grade_confidence": "medium"
+      },
+      "quality_flags": [
+        "projected_xi_alpha_provisional"
+      ]
+    },
+    {
+      "team_id": 8636,
+      "team": "Inter",
+      "archetype_key": "developing_possession",
+      "archetype": "Developing possession",
+      "route_expression": {
+        "box_pressure": 0.633,
+        "set_pieces": 0.184,
+        "wide_delivery": 0.371,
+        "high_press": -0.596,
+        "direct_transition": 0.042
+      },
+      "opponent_exposure": {
+        "box_pressure": -0.205,
+        "set_pieces": -0.176,
+        "wide_delivery": -0.195,
+        "high_press": 0.51,
+        "direct_transition": 0.384
+      },
+      "projected_xi": {
+        "attacking_unit": 0.463,
+        "scoring_threat": 0.429,
+        "chance_creation": 0.297,
+        "defensive_prevention": 0.036,
+        "grade_confidence": "high"
+      },
+      "quality_flags": []
+    },
+    {
+      "team_id": 9977,
+      "team": "LASK",
+      "archetype_key": "promoted_forming",
+      "archetype": "Promoted / forming",
+      "route_expression": {
+        "box_pressure": 0.434,
+        "set_pieces": 0.454,
+        "wide_delivery": 0.23,
+        "high_press": 0.0,
+        "direct_transition": 0.052
+      },
+      "opponent_exposure": {
+        "box_pressure": -0.288,
+        "set_pieces": -0.406,
+        "wide_delivery": -0.274,
+        "high_press": 0.036,
+        "direct_transition": 0.207
+      },
+      "projected_xi": {
+        "attacking_unit": -0.541,
+        "scoring_threat": 0.056,
+        "chance_creation": -0.432,
+        "defensive_prevention": -0.686,
+        "grade_confidence": "low"
+      },
+      "quality_flags": [
+        "pressing_evidence_missing",
+        "projected_xi_alpha_provisional"
+      ]
+    },
+    {
+      "team_id": 8588,
+      "team": "Lens",
+      "archetype_key": "promoted_forming",
+      "archetype": "Promoted / forming",
+      "route_expression": {
+        "box_pressure": -0.057,
+        "set_pieces": 0.045,
+        "wide_delivery": 0.304,
+        "high_press": 0.0,
+        "direct_transition": -0.145
+      },
+      "opponent_exposure": {
+        "box_pressure": -0.072,
+        "set_pieces": -0.015,
+        "wide_delivery": -0.089,
+        "high_press": 0.128,
+        "direct_transition": -0.128
+      },
+      "projected_xi": {
+        "attacking_unit": 0.26,
+        "scoring_threat": 0.093,
+        "chance_creation": 0.376,
+        "defensive_prevention": 0.093,
+        "grade_confidence": "low"
+      },
+      "quality_flags": [
+        "pressing_evidence_missing",
+        "projected_xi_alpha_provisional"
+      ]
+    },
+    {
+      "team_id": 8639,
+      "team": "Lille",
+      "archetype_key": "promoted_forming",
+      "archetype": "Promoted / forming",
+      "route_expression": {
+        "box_pressure": -0.233,
+        "set_pieces": -0.168,
+        "wide_delivery": -0.229,
+        "high_press": 0.0,
+        "direct_transition": -0.146
+      },
+      "opponent_exposure": {
+        "box_pressure": -0.142,
+        "set_pieces": -0.025,
+        "wide_delivery": -0.128,
+        "high_press": 0.093,
+        "direct_transition": -0.135
+      },
+      "projected_xi": {
+        "attacking_unit": -0.08,
+        "scoring_threat": 0.014,
+        "chance_creation": -0.05,
+        "defensive_prevention": 0.083,
+        "grade_confidence": "medium"
+      },
+      "quality_flags": [
+        "pressing_evidence_missing",
+        "projected_xi_alpha_provisional"
+      ]
+    },
+    {
+      "team_id": 8650,
+      "team": "Liverpool",
+      "archetype_key": "territorial_controller",
+      "archetype": "Territorial controller",
+      "route_expression": {
+        "box_pressure": 0.613,
+        "set_pieces": 0.118,
+        "wide_delivery": 0.183,
+        "high_press": 0.52,
+        "direct_transition": -0.068
+      },
+      "opponent_exposure": {
+        "box_pressure": -0.083,
+        "set_pieces": -0.154,
+        "wide_delivery": -0.108,
+        "high_press": 0.321,
+        "direct_transition": 0.577
+      },
+      "projected_xi": {
+        "attacking_unit": 0.452,
+        "scoring_threat": 0.377,
+        "chance_creation": 0.251,
+        "defensive_prevention": 0.225,
+        "grade_confidence": "medium"
+      },
+      "quality_flags": [
+        "projected_xi_alpha_provisional"
+      ]
+    },
+    {
+      "team_id": 8456,
+      "team": "Manchester City",
+      "archetype_key": "territorial_controller",
+      "archetype": "Territorial controller",
+      "route_expression": {
+        "box_pressure": 0.635,
+        "set_pieces": 0.048,
+        "wide_delivery": 0.103,
+        "high_press": 1.131,
+        "direct_transition": -0.226
+      },
+      "opponent_exposure": {
+        "box_pressure": -0.371,
+        "set_pieces": -0.159,
+        "wide_delivery": -0.419,
+        "high_press": 0.795,
+        "direct_transition": 0.665
+      },
+      "projected_xi": {
+        "attacking_unit": 0.725,
+        "scoring_threat": 0.33,
+        "chance_creation": 0.703,
+        "defensive_prevention": 0.387,
+        "grade_confidence": "high"
+      },
+      "quality_flags": []
+    },
+    {
+      "team_id": 10260,
+      "team": "Manchester United",
+      "archetype_key": "adaptive_hybrid",
+      "archetype": "Adaptive hybrid",
+      "route_expression": {
+        "box_pressure": 0.177,
+        "set_pieces": -0.092,
+        "wide_delivery": -0.143,
+        "high_press": -0.336,
+        "direct_transition": -0.187
+      },
+      "opponent_exposure": {
+        "box_pressure": 0.145,
+        "set_pieces": 0.111,
+        "wide_delivery": 0.138,
+        "high_press": 0.217,
+        "direct_transition": 0.21
+      },
+      "projected_xi": {
+        "attacking_unit": 0.42,
+        "scoring_threat": -0.056,
+        "chance_creation": 0.403,
+        "defensive_prevention": 0.271,
+        "grade_confidence": "high"
+      },
+      "quality_flags": []
+    },
+    {
+      "team_id": 9875,
+      "team": "Napoli",
+      "archetype_key": "developing_possession",
+      "archetype": "Developing possession",
+      "route_expression": {
+        "box_pressure": 0.066,
+        "set_pieces": 0.001,
+        "wide_delivery": -0.003,
+        "high_press": -0.55,
+        "direct_transition": -0.107
+      },
+      "opponent_exposure": {
+        "box_pressure": 0.137,
+        "set_pieces": -0.029,
+        "wide_delivery": 0.136,
+        "high_press": 0.196,
+        "direct_transition": 0.069
+      },
+      "projected_xi": {
+        "attacking_unit": -0.219,
+        "scoring_threat": 0.228,
+        "chance_creation": 0.149,
+        "defensive_prevention": -0.211,
+        "grade_confidence": "high"
+      },
+      "quality_flags": []
+    },
+    {
+      "team_id": 8640,
+      "team": "PSV Eindhoven",
+      "archetype_key": "territorial_controller",
+      "archetype": "Territorial controller",
+      "route_expression": {
+        "box_pressure": 0.347,
+        "set_pieces": 0.14,
+        "wide_delivery": 0.088,
+        "high_press": 0.062,
+        "direct_transition": 0.021
+      },
+      "opponent_exposure": {
+        "box_pressure": -0.15,
+        "set_pieces": -0.19,
+        "wide_delivery": -0.192,
+        "high_press": 0.424,
+        "direct_transition": 0.462
+      },
+      "projected_xi": {
+        "attacking_unit": -0.074,
+        "scoring_threat": 0.024,
+        "chance_creation": -0.102,
+        "defensive_prevention": -0.164,
+        "grade_confidence": "low"
+      },
+      "quality_flags": [
+        "projected_xi_alpha_provisional"
+      ]
+    },
+    {
+      "team_id": 9847,
+      "team": "Paris Saint-Germain",
+      "archetype_key": "territorial_controller",
+      "archetype": "Territorial controller",
+      "route_expression": {
+        "box_pressure": 0.511,
+        "set_pieces": 0.168,
+        "wide_delivery": -0.1,
+        "high_press": 0.399,
+        "direct_transition": -0.034
+      },
+      "opponent_exposure": {
+        "box_pressure": -0.247,
+        "set_pieces": -0.167,
+        "wide_delivery": -0.289,
+        "high_press": 0.733,
+        "direct_transition": 0.615
+      },
+      "projected_xi": {
+        "attacking_unit": 0.305,
+        "scoring_threat": 0.3,
+        "chance_creation": 0.258,
+        "defensive_prevention": -0.104,
+        "grade_confidence": "high"
+      },
+      "quality_flags": []
+    },
+    {
+      "team_id": 178475,
+      "team": "RB Leipzig",
+      "archetype_key": "promoted_forming",
+      "archetype": "Promoted / forming",
+      "route_expression": {
+        "box_pressure": 0.218,
+        "set_pieces": 0.157,
+        "wide_delivery": 0.042,
+        "high_press": 0.0,
+        "direct_transition": -0.073
+      },
+      "opponent_exposure": {
+        "box_pressure": -0.109,
+        "set_pieces": -0.356,
+        "wide_delivery": -0.132,
+        "high_press": 0.273,
+        "direct_transition": 0.038
+      },
+      "projected_xi": {
+        "attacking_unit": 0.123,
+        "scoring_threat": 0.159,
+        "chance_creation": 0.301,
+        "defensive_prevention": 0.113,
+        "grade_confidence": "medium"
+      },
+      "quality_flags": [
+        "pressing_evidence_missing",
+        "projected_xi_alpha_provisional"
+      ]
+    },
+    {
+      "team_id": 8603,
+      "team": "Real Betis",
+      "archetype_key": "promoted_forming",
+      "archetype": "Promoted / forming",
+      "route_expression": {
+        "box_pressure": 0.046,
+        "set_pieces": -0.06,
+        "wide_delivery": -0.097,
+        "high_press": 0.0,
+        "direct_transition": -0.194
+      },
+      "opponent_exposure": {
+        "box_pressure": -0.033,
+        "set_pieces": 0.199,
+        "wide_delivery": -0.072,
+        "high_press": 0.172,
+        "direct_transition": 0.107
+      },
+      "projected_xi": {
+        "attacking_unit": 0.156,
+        "scoring_threat": -0.065,
+        "chance_creation": 0.092,
+        "defensive_prevention": 0.249,
+        "grade_confidence": "medium"
+      },
+      "quality_flags": [
+        "pressing_evidence_missing",
+        "projected_xi_alpha_provisional"
+      ]
+    },
+    {
+      "team_id": 8633,
+      "team": "Real Madrid",
+      "archetype_key": "developing_possession",
+      "archetype": "Developing possession",
+      "route_expression": {
+        "box_pressure": 0.637,
+        "set_pieces": 0.044,
+        "wide_delivery": 0.292,
+        "high_press": -0.17,
+        "direct_transition": 0.127
+      },
+      "opponent_exposure": {
+        "box_pressure": -0.281,
+        "set_pieces": -0.232,
+        "wide_delivery": -0.283,
+        "high_press": 0.384,
+        "direct_transition": 0.327
+      },
+      "projected_xi": {
+        "attacking_unit": 1.01,
+        "scoring_threat": 0.49,
+        "chance_creation": 0.643,
+        "defensive_prevention": 0.459,
+        "grade_confidence": "high"
+      },
+      "quality_flags": []
+    },
+    {
+      "team_id": 8686,
+      "team": "Roma",
+      "archetype_key": "territorial_controller",
+      "archetype": "Territorial controller",
+      "route_expression": {
+        "box_pressure": 0.531,
+        "set_pieces": 0.029,
+        "wide_delivery": 0.139,
+        "high_press": 0.0,
+        "direct_transition": 0.217
+      },
+      "opponent_exposure": {
+        "box_pressure": -0.119,
+        "set_pieces": 0.114,
+        "wide_delivery": -0.16,
+        "high_press": 0.316,
+        "direct_transition": 0.397
+      },
+      "projected_xi": {
+        "attacking_unit": 0.015,
+        "scoring_threat": 0.255,
+        "chance_creation": 0.069,
+        "defensive_prevention": -0.061,
+        "grade_confidence": "medium"
+      },
+      "quality_flags": [
+        "pressing_evidence_missing",
+        "projected_xi_alpha_provisional"
+      ]
+    },
+    {
+      "team_id": 951893,
+      "team": "Sabah FK",
+      "archetype_key": "direct_wide_set_piece",
+      "archetype": "Direct / wide / set-piece",
+      "route_expression": {
+        "box_pressure": -0.241,
+        "set_pieces": 0.003,
+        "wide_delivery": -0.001,
+        "high_press": 0.0,
+        "direct_transition": 0.122
+      },
+      "opponent_exposure": {
+        "box_pressure": 0.503,
+        "set_pieces": 0.564,
+        "wide_delivery": 0.488,
+        "high_press": -0.344,
+        "direct_transition": -0.385
+      },
+      "projected_xi": {
+        "attacking_unit": null,
+        "scoring_threat": null,
+        "chance_creation": null,
+        "defensive_prevention": null,
+        "grade_confidence": "low"
+      },
+      "quality_flags": [
+        "pressing_evidence_missing",
+        "projected_xi_alpha_provisional"
+      ]
+    },
+    {
+      "team_id": 9728,
+      "team": "Shakhtar Donetsk",
+      "archetype_key": "promoted_forming",
+      "archetype": "Promoted / forming",
+      "route_expression": {
+        "box_pressure": -0.211,
+        "set_pieces": -0.052,
+        "wide_delivery": -0.289,
+        "high_press": 0.0,
+        "direct_transition": -0.204
+      },
+      "opponent_exposure": {
+        "box_pressure": -0.216,
+        "set_pieces": -0.12,
+        "wide_delivery": -0.196,
+        "high_press": 0.364,
+        "direct_transition": 0.22
+      },
+      "projected_xi": {
+        "attacking_unit": null,
+        "scoring_threat": null,
+        "chance_creation": null,
+        "defensive_prevention": null,
+        "grade_confidence": "low"
+      },
+      "quality_flags": [
+        "pressing_evidence_missing",
+        "projected_xi_alpha_provisional"
+      ]
+    },
+    {
+      "team_id": 7787,
+      "team": "Slavia Prague",
+      "archetype_key": "developing_possession",
+      "archetype": "Developing possession",
+      "route_expression": {
+        "box_pressure": 0.138,
+        "set_pieces": 0.398,
+        "wide_delivery": 0.309,
+        "high_press": 0.011,
+        "direct_transition": -0.137
+      },
+      "opponent_exposure": {
+        "box_pressure": -0.306,
+        "set_pieces": -0.161,
+        "wide_delivery": -0.315,
+        "high_press": 0.256,
+        "direct_transition": 0.098
+      },
+      "projected_xi": {
+        "attacking_unit": -0.53,
+        "scoring_threat": -0.09,
+        "chance_creation": -0.437,
+        "defensive_prevention": -0.308,
+        "grade_confidence": "low"
+      },
+      "quality_flags": [
+        "projected_xi_alpha_provisional"
+      ]
+    },
+    {
+      "team_id": 6019,
+      "team": "Slovan Bratislava",
+      "archetype_key": "promoted_forming",
+      "archetype": "Promoted / forming",
+      "route_expression": {
+        "box_pressure": -0.059,
+        "set_pieces": -0.182,
+        "wide_delivery": -0.072,
+        "high_press": 0.0,
+        "direct_transition": -0.333
+      },
+      "opponent_exposure": {
+        "box_pressure": 0.083,
+        "set_pieces": 0.516,
+        "wide_delivery": 0.053,
+        "high_press": 0.213,
+        "direct_transition": 0.062
+      },
+      "projected_xi": {
+        "attacking_unit": -1.033,
+        "scoring_threat": -0.721,
+        "chance_creation": -0.691,
+        "defensive_prevention": -0.8,
+        "grade_confidence": "medium"
+      },
+      "quality_flags": [
+        "pressing_evidence_missing",
+        "projected_xi_alpha_provisional"
+      ]
+    },
+    {
+      "team_id": 9768,
+      "team": "Sporting CP",
+      "archetype_key": "developing_possession",
+      "archetype": "Developing possession",
+      "route_expression": {
+        "box_pressure": 0.201,
+        "set_pieces": -0.06,
+        "wide_delivery": -0.059,
+        "high_press": -0.631,
+        "direct_transition": 0.007
+      },
+      "opponent_exposure": {
+        "box_pressure": -0.235,
+        "set_pieces": -0.049,
+        "wide_delivery": -0.23,
+        "high_press": 0.458,
+        "direct_transition": 0.27
+      },
+      "projected_xi": {
+        "attacking_unit": -0.038,
+        "scoring_threat": 0.232,
+        "chance_creation": -0.148,
+        "defensive_prevention": -0.08,
+        "grade_confidence": "low"
+      },
+      "quality_flags": [
+        "projected_xi_alpha_provisional"
+      ]
+    },
+    {
+      "team_id": 10269,
+      "team": "VfB Stuttgart",
+      "archetype_key": "promoted_forming",
+      "archetype": "Promoted / forming",
+      "route_expression": {
+        "box_pressure": 0.154,
+        "set_pieces": 0.317,
+        "wide_delivery": 0.048,
+        "high_press": 0.0,
+        "direct_transition": -0.055
+      },
+      "opponent_exposure": {
+        "box_pressure": 0.202,
+        "set_pieces": 0.026,
+        "wide_delivery": 0.152,
+        "high_press": 0.194,
+        "direct_transition": 0.274
+      },
+      "projected_xi": {
+        "attacking_unit": 0.636,
+        "scoring_threat": 0.404,
+        "chance_creation": 0.335,
+        "defensive_prevention": 0.298,
+        "grade_confidence": "low"
+      },
+      "quality_flags": [
+        "pressing_evidence_missing",
+        "projected_xi_alpha_provisional"
+      ]
+    },
+    {
+      "team_id": 8478,
+      "team": "Viking",
+      "archetype_key": "direct_wide_set_piece",
+      "archetype": "Direct / wide / set-piece",
+      "route_expression": {
+        "box_pressure": 0.13,
+        "set_pieces": 0.235,
+        "wide_delivery": 0.307,
+        "high_press": 0.0,
+        "direct_transition": 0.211
+      },
+      "opponent_exposure": {
+        "box_pressure": 0.012,
+        "set_pieces": -0.181,
+        "wide_delivery": -0.093,
+        "high_press": -0.156,
+        "direct_transition": 0.022
+      },
+      "projected_xi": {
+        "attacking_unit": -0.443,
+        "scoring_threat": -0.039,
+        "chance_creation": -0.401,
+        "defensive_prevention": -0.451,
+        "grade_confidence": "low"
+      },
+      "quality_flags": [
+        "pressing_evidence_missing",
+        "projected_xi_alpha_provisional"
+      ]
+    },
+    {
+      "team_id": 10205,
+      "team": "Villarreal",
+      "archetype_key": "adaptive_hybrid",
+      "archetype": "Adaptive hybrid",
+      "route_expression": {
+        "box_pressure": -0.025,
+        "set_pieces": -0.125,
+        "wide_delivery": -0.174,
+        "high_press": -0.805,
+        "direct_transition": -0.086
+      },
+      "opponent_exposure": {
+        "box_pressure": -0.004,
+        "set_pieces": 0.096,
+        "wide_delivery": 0.029,
+        "high_press": 0.093,
+        "direct_transition": -0.034
+      },
+      "projected_xi": {
+        "attacking_unit": 0.03,
+        "scoring_threat": 0.176,
+        "chance_creation": 0.05,
+        "defensive_prevention": -0.102,
+        "grade_confidence": "medium"
+      },
+      "quality_flags": [
+        "projected_xi_alpha_provisional"
+      ]
+    }
+  ]
+}

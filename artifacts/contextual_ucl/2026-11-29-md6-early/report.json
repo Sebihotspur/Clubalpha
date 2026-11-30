@@ -1,0 +1,904 @@
+{
+  "report_version": "clubalpha_contextual_next_round_2026_08_26_v1",
+  "generated_at_utc": "2026-11-30T04:08:28.126670+00:00",
+  "status": "shadow_sensitivity_not_validated",
+  "fixtures": 18,
+  "source_provenance": {
+    "baseline": {
+      "filename": "predictions.jsonl",
+      "sha256": "addd3b4e59f5d75e4966b53772566e50499a2b8b63bc666a830b099e35a05304"
+    },
+    "style_snapshot": {
+      "filename": "style-matchups.json",
+      "sha256": "d2e589483525b9e9f75de4fd8db9968f280c4e40c9b2b5f4be3bf8bc8081b8c3"
+    },
+    "config": {
+      "filename": "contextual-interaction-v1.json",
+      "sha256": "159888c285f53d7b29d9b9ebb4d0caf1ea593f899f61f971ec2dc9b716dbd924"
+    },
+    "competition": "Champions League",
+    "fixture_schedule_verified_against": "FotMob normalized competition schedule"
+  },
+  "method": {
+    "base_model_unchanged": true,
+    "archetype_labels_used_in_math": false,
+    "directional": true,
+    "continuous": true,
+    "reliability_shrunk": true,
+    "link": "contextual_xg = base_xg * exp(bounded_context_signal * reliability * maximum_log_sensitivity)",
+    "maximum_absolute_log_xg_adjustment": 0.1,
+    "simulations_per_fixture": 50000,
+    "same_deterministic_seed_as_baseline": true,
+    "common_random_numbers_with_baseline": false,
+    "probability_deltas_are_unpaired_monte_carlo_comparisons": true
+  },
+  "fixtures_summary": [
+    {
+      "match_id": 6106329,
+      "kickoff_utc": "2026-12-08T17:45:00Z",
+      "fixture": "Villarreal vs Sabah FK",
+      "home_archetype": "Adaptive hybrid",
+      "away_archetype": "Direct / wide / set-piece",
+      "base_xg": {
+        "home": 2.181946,
+        "away": 1.185618,
+        "total": 3.367564
+      },
+      "contextual_xg": {
+        "home": 2.216626,
+        "away": 1.189003,
+        "total": 3.405629
+      },
+      "base_1x2": {
+        "home_win": 0.60338,
+        "draw": 0.19916,
+        "away_win": 0.19746
+      },
+      "contextual_1x2": {
+        "home_win": 0.60792,
+        "draw": 0.19704,
+        "away_win": 0.19504
+      },
+      "probability_change_percentage_points": {
+        "home_win": 0.454,
+        "draw": -0.212,
+        "away_win": -0.242,
+        "btts_yes": 0.398
+      },
+      "home_preferred_route": "Box pressure",
+      "away_preferred_route": "Set pieces",
+      "home_context_reliability": 0.430919,
+      "away_context_reliability": 0.373149,
+      "base_favorite_side": "home",
+      "base_favorite": "Villarreal",
+      "favorite_probability_delta": 0.00454,
+      "verdict": "baseline_supported",
+      "goal_environment": "expansive",
+      "quality_flags": [
+        "context_coefficient_not_learned_from_residuals",
+        "context_shadow_sensitivity_only",
+        "pressing_evidence_missing",
+        "projected_xi_alpha_provisional"
+      ]
+    },
+    {
+      "match_id": 6106419,
+      "kickoff_utc": "2026-12-08T17:45:00Z",
+      "fixture": "Viking vs Feyenoord",
+      "home_archetype": "Direct / wide / set-piece",
+      "away_archetype": "Promoted / forming",
+      "base_xg": {
+        "home": 1.606849,
+        "away": 1.569772,
+        "total": 3.17662
+      },
+      "contextual_xg": {
+        "home": 1.597815,
+        "away": 1.585843,
+        "total": 3.183659
+      },
+      "base_1x2": {
+        "home_win": 0.3912,
+        "draw": 0.23654,
+        "away_win": 0.37226
+      },
+      "contextual_1x2": {
+        "home_win": 0.3885,
+        "draw": 0.2341,
+        "away_win": 0.3774
+      },
+      "probability_change_percentage_points": {
+        "home_win": -0.27,
+        "draw": -0.244,
+        "away_win": 0.514,
+        "btts_yes": 0.036
+      },
+      "home_preferred_route": "Set pieces",
+      "away_preferred_route": "Box pressure",
+      "home_context_reliability": 0.326025,
+      "away_context_reliability": 0.328181,
+      "base_favorite_side": "home",
+      "base_favorite": "Viking",
+      "favorite_probability_delta": -0.0027,
+      "verdict": "no_clear_contextual_edge",
+      "goal_environment": "neutral",
+      "quality_flags": [
+        "context_coefficient_not_learned_from_residuals",
+        "context_shadow_sensitivity_only",
+        "pressing_evidence_missing",
+        "projected_xi_alpha_provisional"
+      ]
+    },
+    {
+      "match_id": 6106241,
+      "kickoff_utc": "2026-12-08T20:00:00Z",
+      "fixture": "Bayern München vs Slavia Prague",
+      "home_archetype": "Territorial controller",
+      "away_archetype": "Developing possession",
+      "base_xg": {
+        "home": 2.396307,
+        "away": 0.998073,
+        "total": 3.39438
+      },
+      "contextual_xg": {
+        "home": 2.478572,
+        "away": 0.980328,
+        "total": 3.4589
+      },
+      "base_1x2": {
+        "home_win": 0.68644,
+        "draw": 0.1758,
+        "away_win": 0.13776
+      },
+      "contextual_1x2": {
+        "home_win": 0.7021,
+        "draw": 0.16934,
+        "away_win": 0.12856
+      },
+      "probability_change_percentage_points": {
+        "home_win": 1.566,
+        "draw": -0.646,
+        "away_win": -0.92,
+        "btts_yes": -0.016
+      },
+      "home_preferred_route": "Box pressure",
+      "away_preferred_route": "Set pieces",
+      "home_context_reliability": 0.493558,
+      "away_context_reliability": 0.533479,
+      "base_favorite_side": "home",
+      "base_favorite": "Bayern München",
+      "favorite_probability_delta": 0.01566,
+      "verdict": "baseline_reinforced",
+      "goal_environment": "expansive",
+      "quality_flags": [
+        "context_coefficient_not_learned_from_residuals",
+        "context_shadow_sensitivity_only",
+        "projected_xi_alpha_provisional"
+      ]
+    },
+    {
+      "match_id": 6106262,
+      "kickoff_utc": "2026-12-08T20:00:00Z",
+      "fixture": "Barcelona vs Manchester City",
+      "home_archetype": "Territorial controller",
+      "away_archetype": "Territorial controller",
+      "base_xg": {
+        "home": 2.341862,
+        "away": 1.369689,
+        "total": 3.711551
+      },
+      "contextual_xg": {
+        "home": 2.383873,
+        "away": 1.382265,
+        "total": 3.766138
+      },
+      "base_1x2": {
+        "home_win": 0.59222,
+        "draw": 0.19312,
+        "away_win": 0.21466
+      },
+      "contextual_1x2": {
+        "home_win": 0.59946,
+        "draw": 0.18886,
+        "away_win": 0.21168
+      },
+      "probability_change_percentage_points": {
+        "home_win": 0.724,
+        "draw": -0.426,
+        "away_win": -0.298,
+        "btts_yes": 0.542
+      },
+      "home_preferred_route": "Box pressure",
+      "away_preferred_route": "Box pressure",
+      "home_context_reliability": 0.770897,
+      "away_context_reliability": 0.688256,
+      "base_favorite_side": "home",
+      "base_favorite": "Barcelona",
+      "favorite_probability_delta": 0.00724,
+      "verdict": "baseline_supported",
+      "goal_environment": "expansive",
+      "quality_flags": [
+        "context_coefficient_not_learned_from_residuals",
+        "context_shadow_sensitivity_only"
+      ]
+    },
+    {
+      "match_id": 6106275,
+      "kickoff_utc": "2026-12-08T20:00:00Z",
+      "fixture": "Roma vs Sporting CP",
+      "home_archetype": "Territorial controller",
+      "away_archetype": "Developing possession",
+      "base_xg": {
+        "home": 2.22067,
+        "away": 1.263567,
+        "total": 3.484237
+      },
+      "contextual_xg": {
+        "home": 2.253114,
+        "away": 1.272901,
+        "total": 3.526015
+      },
+      "base_1x2": {
+        "home_win": 0.58942,
+        "draw": 0.20034,
+        "away_win": 0.21024
+      },
+      "contextual_1x2": {
+        "home_win": 0.59538,
+        "draw": 0.19832,
+        "away_win": 0.2063
+      },
+      "probability_change_percentage_points": {
+        "home_win": 0.596,
+        "draw": -0.202,
+        "away_win": -0.394,
+        "btts_yes": 0.554
+      },
+      "home_preferred_route": "Box pressure",
+      "away_preferred_route": "Box pressure",
+      "home_context_reliability": 0.409497,
+      "away_context_reliability": 0.431971,
+      "base_favorite_side": "home",
+      "base_favorite": "Roma",
+      "favorite_probability_delta": 0.00596,
+      "verdict": "baseline_supported",
+      "goal_environment": "expansive",
+      "quality_flags": [
+        "context_coefficient_not_learned_from_residuals",
+        "context_shadow_sensitivity_only",
+        "pressing_evidence_missing",
+        "projected_xi_alpha_provisional"
+      ]
+    },
+    {
+      "match_id": 6106282,
+      "kickoff_utc": "2026-12-08T20:00:00Z",
+      "fixture": "Aston Villa vs Paris Saint-Germain",
+      "home_archetype": "Adaptive hybrid",
+      "away_archetype": "Territorial controller",
+      "base_xg": {
+        "home": 1.864721,
+        "away": 1.591566,
+        "total": 3.456287
+      },
+      "contextual_xg": {
+        "home": 1.867309,
+        "away": 1.61881,
+        "total": 3.48612
+      },
+      "base_1x2": {
+        "home_win": 0.44618,
+        "draw": 0.22112,
+        "away_win": 0.3327
+      },
+      "contextual_1x2": {
+        "home_win": 0.44202,
+        "draw": 0.22122,
+        "away_win": 0.33676
+      },
+      "probability_change_percentage_points": {
+        "home_win": -0.416,
+        "draw": 0.01,
+        "away_win": 0.406,
+        "btts_yes": 0.544
+      },
+      "home_preferred_route": "Set pieces",
+      "away_preferred_route": "Box pressure",
+      "home_context_reliability": 0.525406,
+      "away_context_reliability": 0.52238,
+      "base_favorite_side": "home",
+      "base_favorite": "Aston Villa",
+      "favorite_probability_delta": -0.00416,
+      "verdict": "no_clear_contextual_edge",
+      "goal_environment": "neutral",
+      "quality_flags": [
+        "context_coefficient_not_learned_from_residuals",
+        "context_shadow_sensitivity_only",
+        "projected_xi_alpha_provisional"
+      ]
+    },
+    {
+      "match_id": 6106292,
+      "kickoff_utc": "2026-12-08T20:00:00Z",
+      "fixture": "Manchester United vs RB Leipzig",
+      "home_archetype": "Adaptive hybrid",
+      "away_archetype": "Promoted / forming",
+      "base_xg": {
+        "home": 2.064117,
+        "away": 1.557822,
+        "total": 3.621938
+      },
+      "contextual_xg": {
+        "home": 2.045831,
+        "away": 1.576924,
+        "total": 3.622755
+      },
+      "base_1x2": {
+        "home_win": 0.49458,
+        "draw": 0.21236,
+        "away_win": 0.29306
+      },
+      "contextual_1x2": {
+        "home_win": 0.48922,
+        "draw": 0.2122,
+        "away_win": 0.29858
+      },
+      "probability_change_percentage_points": {
+        "home_win": -0.536,
+        "draw": -0.016,
+        "away_win": 0.552,
+        "btts_yes": -0.106
+      },
+      "home_preferred_route": "Box pressure",
+      "away_preferred_route": "Box pressure",
+      "home_context_reliability": 0.591669,
+      "away_context_reliability": 0.572721,
+      "base_favorite_side": "home",
+      "base_favorite": "Manchester United",
+      "favorite_probability_delta": -0.00536,
+      "verdict": "no_clear_contextual_edge",
+      "goal_environment": "neutral",
+      "quality_flags": [
+        "context_coefficient_not_learned_from_residuals",
+        "context_shadow_sensitivity_only",
+        "pressing_evidence_missing",
+        "projected_xi_alpha_provisional"
+      ]
+    },
+    {
+      "match_id": 6106319,
+      "kickoff_utc": "2026-12-08T20:00:00Z",
+      "fixture": "Napoli vs Club Brugge",
+      "home_archetype": "Developing possession",
+      "away_archetype": "Developing possession",
+      "base_xg": {
+        "home": 2.043359,
+        "away": 1.295467,
+        "total": 3.338826
+      },
+      "contextual_xg": {
+        "home": 2.094382,
+        "away": 1.326558,
+        "total": 3.42094
+      },
+      "base_1x2": {
+        "home_win": 0.54652,
+        "draw": 0.21676,
+        "away_win": 0.23672
+      },
+      "contextual_1x2": {
+        "home_win": 0.55168,
+        "draw": 0.2137,
+        "away_win": 0.23462
+      },
+      "probability_change_percentage_points": {
+        "home_win": 0.516,
+        "draw": -0.306,
+        "away_win": -0.21,
+        "btts_yes": 1.078
+      },
+      "home_preferred_route": "Box pressure",
+      "away_preferred_route": "Box pressure",
+      "home_context_reliability": 0.755464,
+      "away_context_reliability": 0.761914,
+      "base_favorite_side": "home",
+      "base_favorite": "Napoli",
+      "favorite_probability_delta": 0.00516,
+      "verdict": "baseline_supported",
+      "goal_environment": "expansive",
+      "quality_flags": [
+        "context_coefficient_not_learned_from_residuals",
+        "context_shadow_sensitivity_only"
+      ]
+    },
+    {
+      "match_id": 6106403,
+      "kickoff_utc": "2026-12-08T20:00:00Z",
+      "fixture": "AEK Athens vs Galatasaray",
+      "home_archetype": "Promoted / forming",
+      "away_archetype": "Adaptive hybrid",
+      "base_xg": {
+        "home": 1.874704,
+        "away": 1.338309,
+        "total": 3.213013
+      },
+      "contextual_xg": {
+        "home": 1.860423,
+        "away": 1.363713,
+        "total": 3.224135
+      },
+      "base_1x2": {
+        "home_win": 0.49934,
+        "draw": 0.22284,
+        "away_win": 0.27782
+      },
+      "contextual_1x2": {
+        "home_win": 0.48932,
+        "draw": 0.225,
+        "away_win": 0.28568
+      },
+      "probability_change_percentage_points": {
+        "home_win": -1.002,
+        "draw": 0.216,
+        "away_win": 0.786,
+        "btts_yes": 0.314
+      },
+      "home_preferred_route": "Box pressure",
+      "away_preferred_route": "Set pieces",
+      "home_context_reliability": 0.389245,
+      "away_context_reliability": 0.417716,
+      "base_favorite_side": "home",
+      "base_favorite": "AEK Athens",
+      "favorite_probability_delta": -0.01002,
+      "verdict": "baseline_fragile",
+      "goal_environment": "neutral",
+      "quality_flags": [
+        "context_coefficient_not_learned_from_residuals",
+        "context_shadow_sensitivity_only",
+        "pressing_evidence_missing",
+        "projected_xi_alpha_provisional"
+      ]
+    },
+    {
+      "match_id": 6106301,
+      "kickoff_utc": "2026-12-09T17:45:00Z",
+      "fixture": "Real Betis vs Como",
+      "home_archetype": "Promoted / forming",
+      "away_archetype": "Promoted / forming",
+      "base_xg": {
+        "home": 1.563908,
+        "away": 1.408078,
+        "total": 2.971986
+      },
+      "contextual_xg": {
+        "home": 1.537697,
+        "away": 1.412906,
+        "total": 2.950603
+      },
+      "base_1x2": {
+        "home_win": 0.41448,
+        "draw": 0.24194,
+        "away_win": 0.34358
+      },
+      "contextual_1x2": {
+        "home_win": 0.40452,
+        "draw": 0.24404,
+        "away_win": 0.35144
+      },
+      "probability_change_percentage_points": {
+        "home_win": -0.996,
+        "draw": 0.21,
+        "away_win": 0.786,
+        "btts_yes": -0.218
+      },
+      "home_preferred_route": "Box pressure",
+      "away_preferred_route": "Box pressure",
+      "home_context_reliability": 0.475859,
+      "away_context_reliability": 0.500399,
+      "base_favorite_side": "home",
+      "base_favorite": "Real Betis",
+      "favorite_probability_delta": -0.00996,
+      "verdict": "no_clear_contextual_edge",
+      "goal_environment": "neutral",
+      "quality_flags": [
+        "context_coefficient_not_learned_from_residuals",
+        "context_shadow_sensitivity_only",
+        "pressing_evidence_missing",
+        "projected_xi_alpha_provisional"
+      ]
+    },
+    {
+      "match_id": 6106395,
+      "kickoff_utc": "2026-12-09T17:45:00Z",
+      "fixture": "Slovan Bratislava vs Shakhtar Donetsk",
+      "home_archetype": "Promoted / forming",
+      "away_archetype": "Promoted / forming",
+      "base_xg": {
+        "home": 1.446713,
+        "away": 1.563303,
+        "total": 3.010017
+      },
+      "contextual_xg": {
+        "home": 1.408653,
+        "away": 1.598857,
+        "total": 3.00751
+      },
+      "base_1x2": {
+        "home_win": 0.35324,
+        "draw": 0.24196,
+        "away_win": 0.4048
+      },
+      "contextual_1x2": {
+        "home_win": 0.33704,
+        "draw": 0.24284,
+        "away_win": 0.42012
+      },
+      "probability_change_percentage_points": {
+        "home_win": -1.62,
+        "draw": 0.088,
+        "away_win": 1.532,
+        "btts_yes": -0.064
+      },
+      "home_preferred_route": "Box pressure",
+      "away_preferred_route": "Set pieces",
+      "home_context_reliability": 0.380721,
+      "away_context_reliability": 0.375387,
+      "base_favorite_side": "away",
+      "base_favorite": "Shakhtar Donetsk",
+      "favorite_probability_delta": 0.01532,
+      "verdict": "baseline_reinforced",
+      "goal_environment": "neutral",
+      "quality_flags": [
+        "context_coefficient_not_learned_from_residuals",
+        "context_shadow_sensitivity_only",
+        "pressing_evidence_missing",
+        "projected_xi_alpha_provisional"
+      ]
+    },
+    {
+      "match_id": 6106247,
+      "kickoff_utc": "2026-12-09T20:00:00Z",
+      "fixture": "Liverpool vs FC Porto",
+      "home_archetype": "Territorial controller",
+      "away_archetype": "Promoted / forming",
+      "base_xg": {
+        "home": 2.087939,
+        "away": 1.127771,
+        "total": 3.21571
+      },
+      "contextual_xg": {
+        "home": 2.133502,
+        "away": 1.115414,
+        "total": 3.248916
+      },
+      "base_1x2": {
+        "home_win": 0.5937,
+        "draw": 0.20776,
+        "away_win": 0.19854
+      },
+      "contextual_1x2": {
+        "home_win": 0.60836,
+        "draw": 0.20232,
+        "away_win": 0.18932
+      },
+      "probability_change_percentage_points": {
+        "home_win": 1.466,
+        "draw": -0.544,
+        "away_win": -0.922,
+        "btts_yes": -0.196
+      },
+      "home_preferred_route": "Box pressure",
+      "away_preferred_route": "Box pressure",
+      "home_context_reliability": 0.539926,
+      "away_context_reliability": 0.558679,
+      "base_favorite_side": "home",
+      "base_favorite": "Liverpool",
+      "favorite_probability_delta": 0.01466,
+      "verdict": "baseline_reinforced",
+      "goal_environment": "expansive",
+      "quality_flags": [
+        "context_coefficient_not_learned_from_residuals",
+        "context_shadow_sensitivity_only",
+        "pressing_evidence_missing",
+        "projected_xi_alpha_provisional"
+      ]
+    },
+    {
+      "match_id": 6106258,
+      "kickoff_utc": "2026-12-09T20:00:00Z",
+      "fixture": "Arsenal vs Real Madrid",
+      "home_archetype": "Territorial controller",
+      "away_archetype": "Developing possession",
+      "base_xg": {
+        "home": 1.752276,
+        "away": 1.392631,
+        "total": 3.144907
+      },
+      "contextual_xg": {
+        "home": 1.774632,
+        "away": 1.424817,
+        "total": 3.199449
+      },
+      "base_1x2": {
+        "home_win": 0.46156,
+        "draw": 0.23396,
+        "away_win": 0.30448
+      },
+      "contextual_1x2": {
+        "home_win": 0.46024,
+        "draw": 0.23138,
+        "away_win": 0.30838
+      },
+      "probability_change_percentage_points": {
+        "home_win": -0.132,
+        "draw": -0.258,
+        "away_win": 0.39,
+        "btts_yes": 0.916
+      },
+      "home_preferred_route": "Box pressure",
+      "away_preferred_route": "Box pressure",
+      "home_context_reliability": 0.664905,
+      "away_context_reliability": 0.761715,
+      "base_favorite_side": "home",
+      "base_favorite": "Arsenal",
+      "favorite_probability_delta": -0.00132,
+      "verdict": "no_clear_contextual_edge",
+      "goal_environment": "expansive",
+      "quality_flags": [
+        "context_coefficient_not_learned_from_residuals",
+        "context_shadow_sensitivity_only"
+      ]
+    },
+    {
+      "match_id": 6106270,
+      "kickoff_utc": "2026-12-09T20:00:00Z",
+      "fixture": "Borussia Dortmund vs Inter",
+      "home_archetype": "Developing possession",
+      "away_archetype": "Developing possession",
+      "base_xg": {
+        "home": 1.705417,
+        "away": 1.48238,
+        "total": 3.187797
+      },
+      "contextual_xg": {
+        "home": 1.724939,
+        "away": 1.533307,
+        "total": 3.258246
+      },
+      "base_1x2": {
+        "home_win": 0.42726,
+        "draw": 0.2351,
+        "away_win": 0.33764
+      },
+      "contextual_1x2": {
+        "home_win": 0.42512,
+        "draw": 0.23064,
+        "away_win": 0.34424
+      },
+      "probability_change_percentage_points": {
+        "home_win": -0.214,
+        "draw": -0.446,
+        "away_win": 0.66,
+        "btts_yes": 1.068
+      },
+      "home_preferred_route": "Box pressure",
+      "away_preferred_route": "Box pressure",
+      "home_context_reliability": 0.621557,
+      "away_context_reliability": 0.680705,
+      "base_favorite_side": "home",
+      "base_favorite": "Borussia Dortmund",
+      "favorite_probability_delta": -0.00214,
+      "verdict": "no_clear_contextual_edge",
+      "goal_environment": "expansive",
+      "quality_flags": [
+        "context_coefficient_not_learned_from_residuals",
+        "context_shadow_sensitivity_only",
+        "projected_xi_alpha_provisional"
+      ]
+    },
+    {
+      "match_id": 6106302,
+      "kickoff_utc": "2026-12-09T20:00:00Z",
+      "fixture": "PSV Eindhoven vs Atlético Madrid",
+      "home_archetype": "Territorial controller",
+      "away_archetype": "Adaptive hybrid",
+      "base_xg": {
+        "home": 1.559878,
+        "away": 1.527985,
+        "total": 3.087863
+      },
+      "contextual_xg": {
+        "home": 1.559268,
+        "away": 1.544423,
+        "total": 3.103691
+      },
+      "base_1x2": {
+        "home_win": 0.38602,
+        "draw": 0.2413,
+        "away_win": 0.37268
+      },
+      "contextual_1x2": {
+        "home_win": 0.381,
+        "draw": 0.2407,
+        "away_win": 0.3783
+      },
+      "probability_change_percentage_points": {
+        "home_win": -0.502,
+        "draw": -0.06,
+        "away_win": 0.562,
+        "btts_yes": 0.188
+      },
+      "home_preferred_route": "Box pressure",
+      "away_preferred_route": "Box pressure",
+      "home_context_reliability": 0.525542,
+      "away_context_reliability": 0.525064,
+      "base_favorite_side": "home",
+      "base_favorite": "PSV Eindhoven",
+      "favorite_probability_delta": -0.00502,
+      "verdict": "no_clear_contextual_edge",
+      "goal_environment": "neutral",
+      "quality_flags": [
+        "context_coefficient_not_learned_from_residuals",
+        "context_shadow_sensitivity_only",
+        "projected_xi_alpha_provisional"
+      ]
+    },
+    {
+      "match_id": 6106399,
+      "kickoff_utc": "2026-12-09T20:00:00Z",
+      "fixture": "VfB Stuttgart vs Lille",
+      "home_archetype": "Promoted / forming",
+      "away_archetype": "Promoted / forming",
+      "base_xg": {
+        "home": 1.746569,
+        "away": 1.131573,
+        "total": 2.878141
+      },
+      "contextual_xg": {
+        "home": 1.768605,
+        "away": 1.118951,
+        "total": 2.887557
+      },
+      "base_1x2": {
+        "home_win": 0.52178,
+        "draw": 0.23534,
+        "away_win": 0.24288
+      },
+      "contextual_1x2": {
+        "home_win": 0.53018,
+        "draw": 0.23346,
+        "away_win": 0.23636
+      },
+      "probability_change_percentage_points": {
+        "home_win": 0.84,
+        "draw": -0.188,
+        "away_win": -0.652,
+        "btts_yes": -0.138
+      },
+      "home_preferred_route": "Set pieces",
+      "away_preferred_route": "Set pieces",
+      "home_context_reliability": 0.409325,
+      "away_context_reliability": 0.368124,
+      "base_favorite_side": "home",
+      "base_favorite": "VfB Stuttgart",
+      "favorite_probability_delta": 0.0084,
+      "verdict": "baseline_supported",
+      "goal_environment": "neutral",
+      "quality_flags": [
+        "context_coefficient_not_learned_from_residuals",
+        "context_shadow_sensitivity_only",
+        "pressing_evidence_missing",
+        "projected_xi_alpha_provisional"
+      ]
+    },
+    {
+      "match_id": 6106407,
+      "kickoff_utc": "2026-12-09T20:00:00Z",
+      "fixture": "LASK vs Fenerbahçe",
+      "home_archetype": "Promoted / forming",
+      "away_archetype": "Promoted / forming",
+      "base_xg": {
+        "home": 1.884999,
+        "away": 1.370808,
+        "total": 3.255807
+      },
+      "contextual_xg": {
+        "home": 1.912373,
+        "away": 1.377924,
+        "total": 3.290297
+      },
+      "base_1x2": {
+        "home_win": 0.49128,
+        "draw": 0.22722,
+        "away_win": 0.2815
+      },
+      "contextual_1x2": {
+        "home_win": 0.49748,
+        "draw": 0.22496,
+        "away_win": 0.27756
+      },
+      "probability_change_percentage_points": {
+        "home_win": 0.62,
+        "draw": -0.226,
+        "away_win": -0.394,
+        "btts_yes": 0.486
+      },
+      "home_preferred_route": "Set pieces",
+      "away_preferred_route": "Box pressure",
+      "home_context_reliability": 0.426,
+      "away_context_reliability": 0.398095,
+      "base_favorite_side": "home",
+      "base_favorite": "LASK",
+      "favorite_probability_delta": 0.0062,
+      "verdict": "baseline_supported",
+      "goal_environment": "expansive",
+      "quality_flags": [
+        "context_coefficient_not_learned_from_residuals",
+        "context_shadow_sensitivity_only",
+        "pressing_evidence_missing",
+        "projected_xi_alpha_provisional"
+      ]
+    },
+    {
+      "match_id": 6106415,
+      "kickoff_utc": "2026-12-09T20:00:00Z",
+      "fixture": "Lens vs Bodø/Glimt",
+      "home_archetype": "Promoted / forming",
+      "away_archetype": "Territorial controller",
+      "base_xg": {
+        "home": 2.100198,
+        "away": 1.211674,
+        "total": 3.311872
+      },
+      "contextual_xg": {
+        "home": 2.145174,
+        "away": 1.210222,
+        "total": 3.355396
+      },
+      "base_1x2": {
+        "home_win": 0.57398,
+        "draw": 0.20824,
+        "away_win": 0.21778
+      },
+      "contextual_1x2": {
+        "home_win": 0.58262,
+        "draw": 0.20602,
+        "away_win": 0.21136
+      },
+      "probability_change_percentage_points": {
+        "home_win": 0.864,
+        "draw": -0.222,
+        "away_win": -0.642,
+        "btts_yes": 0.408
+      },
+      "home_preferred_route": "Set pieces",
+      "away_preferred_route": "Box pressure",
+      "home_context_reliability": 0.451678,
+      "away_context_reliability": 0.510624,
+      "base_favorite_side": "home",
+      "base_favorite": "Lens",
+      "favorite_probability_delta": 0.00864,
+      "verdict": "baseline_supported",
+      "goal_environment": "expansive",
+      "quality_flags": [
+        "context_coefficient_not_learned_from_residuals",
+        "context_shadow_sensitivity_only",
+        "pressing_evidence_missing",
+        "projected_xi_alpha_provisional"
+      ]
+    }
+  ],
+  "decision_boundaries": {
+    "archetype_label_used_in_math": false,
+    "base_60_30_10_modified": false,
+    "coefficient_learned_from_residuals": false,
+    "probability_validated": false,
+    "market_ready": false,
+    "capital_deployment_ready": false
+  },
+  "quality_flags": [
+    "first_live_contextual_shadow",
+    "context_coefficient_not_learned_from_residuals",
+    "do_not_use_for_capital_deployment"
+  ]
+}

@@ -14,6 +14,7 @@ import argparse
 import json
 import sys
 from datetime import datetime, timezone
+from hashlib import sha256
 from pathlib import Path
 from typing import Any
 
@@ -141,6 +142,7 @@ def main() -> int:
     )
     if not league_strength.get("enabled"):
         raise ValueError("UCL cycle requires league-strength-adjusted Club Form")
+    alpha_by_team = {row["team"]: row for row in alpha["clubs"]}
     baseline_by_id = {int(row["fixture"]["match_id"]): row for row in baseline}
     contextual_by_id = {
         int(row["fixture"]["match_id"]): row for row in contextual
@@ -169,6 +171,16 @@ def main() -> int:
         side = evaluate_side(base, context, raw, decision_config)
         total = evaluate_total(raw, decision_config)
         fixture = base["fixture"]
+        lineup_evidence = {}
+        for side_name in ("home", "away"):
+            club = alpha_by_team[fixture[f"{side_name}_team"]]
+            if int(club["next_fixture"]["match_id"]) != match_id:
+                raise ValueError(f"projected {side_name} XI does not match fixture {match_id}")
+            lineup_evidence[side_name] = {
+                "alpha_coverage": club["alpha"]["overall_alpha_ability"]["coverage"],
+                "projection_ready": club["projection_ready"],
+                "quality_flags": club["quality_flags"],
+            }
         predictions.append(
             {
                 "match_id": match_id,
@@ -177,6 +189,7 @@ def main() -> int:
                 "away_team": fixture["away_team"],
                 "predicted_xg": raw["predicted_xg"],
                 "probabilities": raw["probabilities"],
+                "projected_lineups": lineup_evidence,
                 "side_research_candidate": side,
                 "total_research_candidate": total,
                 "context_verdict": context["context_read"]["verdict"],
@@ -205,6 +218,25 @@ def main() -> int:
         "as_of": args.as_of,
         "competition": "Champions League",
         "season": "2026/2027",
+        "input_provenance": {
+            "hashes_sha256": {
+                key: sha256(path.read_bytes()).hexdigest()
+                for key, path in {
+                    "projected_xi": args.alpha,
+                    "baseline": args.baseline,
+                    "contextual": args.contextual,
+                    "domestic_coverage": args.domestic_coverage,
+                    "club_form_audit": args.club_form_audit,
+                    "decision_config": args.decision_config,
+                    "calibration_config": args.calibration_config,
+                }.items()
+            },
+            "projected_xi_generated_at_utc": alpha["generated_at_utc"],
+            "domestic_coverage_generated_at_utc": domestic_coverage["generated_at_utc"],
+            "reviews_generated_at_utc": {
+                str(row["matchday"]): row["generated_at_utc"] for row in reviews
+            },
+        },
         "completed_evidence": {
             "matchdays": sorted(int(row["matchday"]) for row in reviews),
             "matches": completed,

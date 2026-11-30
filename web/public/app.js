@@ -105,6 +105,7 @@ function homePaperPositions(positions) {
 
 function overview(data) {
   const latest = data.premier_league[0];
+  const europe = upcomingUcl(data);
   return `<section class="clean-hero${latest ? " clean-hero-with-slate" : ""}">
     <div>
       <p class="eyebrow">Premier League · Champions League</p>
@@ -121,13 +122,13 @@ function overview(data) {
   ${homePnlChart(data.paper.pnl)}
   <section class="home-links" aria-label="Explore Clubalpha">
     <a href="/predictions/"><span>Premier League</span><strong>Matchweek ${esc(latest?.round ?? "—")}</strong><small>Approved paper positions</small></a>
-    <a href="/ucl/"><span>Champions League</span><strong>Paper positions</strong><small>Approved positions only</small></a>
+    <a href="/ucl/"><span>Champions League</span><strong>${europe ? `Matchday ${esc(europe.round)}` : "Paper positions"}</strong><small>${europe ? "Match forecasts and paper positions" : "Approved positions"}</small></a>
     <a href="/matchups/"><span>Matchups</span><strong>Compare two teams</strong><small>Venue, probabilities and playing styles</small></a>
     <a href="/ledger/"><span>Ledger</span><strong>Track the record</strong><small>Results and simulated performance</small></a>
   </section>`;
 }
 
-function ledgerMarket(row, market, paper) {
+function ledgerMarket(row, market, paper, showDecision) {
   const side = market === "one_x_two";
   const direction = side ? row.side_leader : row.over_probability >= 0.5 ? "over_2_5" : "under_2_5";
   const label = (pick) => side ? sideLabel(row, pick) : totalLabel(pick);
@@ -140,10 +141,11 @@ function ledgerMarket(row, market, paper) {
   const decision = paper ? `Paper: ${label(paper.outcome)}` : call === "pass" ? "Passed" :
     call ? `Model call: ${label(call)} · No paper position` : "Model only";
   const split = side ? `<small class="ledger-market-note">H ${pct(row.probabilities.home_win)} · D ${pct(row.probabilities.draw)} · A ${pct(row.probabilities.away_win)}</small>` : "";
-  return `<strong>${esc(label(direction))} · ${pct(probability)}</strong>${split}<small class="ledger-market-note">${status} · ${esc(decision)}</small>`;
+  const note = showDecision ? `<small class="ledger-market-note">${status} · ${esc(decision)}</small>` : "";
+  return `<strong>${esc(label(direction))} · ${pct(probability)}</strong>${split}${note}`;
 }
 
-function fixtureList(slate, competition, papers) {
+function fixtureList(slate, competition, papers, { showDecision = true } = {}) {
   return `<div class="clean-list">
     <div class="fixture-columns" aria-hidden="true"><span>Fixture</span><span>Win/draw/loss</span><span>Over/under 2.5</span><span>Result</span></div>
     <ul class="fixture-list">
@@ -152,19 +154,19 @@ function fixtureList(slate, competition, papers) {
       const name = competition === "premier_league" ? `<a href="${matchupLink(row)}">${teams}</a>` : `<strong>${teams}</strong>`;
       return `<li>
         <div class="fixture-name">${name}<small>${esc(dateTime(row.kickoff_utc))}</small></div>
-        <div class="fixture-call"><small>1X2</small>${ledgerMarket(row, "one_x_two", papers.get(`${row.match_id}:one_x_two`))}</div>
-        <div class="fixture-call"><small>Goals</small>${ledgerMarket(row, "over_under_2_5", papers.get(`${row.match_id}:over_under_2_5`))}</div>
+        <div class="fixture-call"><small>1X2</small>${ledgerMarket(row, "one_x_two", papers.get(`${row.match_id}:one_x_two`), showDecision)}</div>
+        <div class="fixture-call"><small>Goals</small>${ledgerMarket(row, "over_under_2_5", papers.get(`${row.match_id}:over_under_2_5`), showDecision)}</div>
         <div class="fixture-score"><small>Result</small><strong>${esc(row.score ?? "—")}</strong></div>
       </li>`;
     }).join("")}
   </ul></div>`;
 }
 
-function competitionPositions(data, competition, title, anchor) {
+function competitionPositions(data, competition, title, anchor, extra = "") {
   const book = data.paper.positions.filter((position) => position.competition === competition);
   const pending = book.filter((position) => !position.settled);
   const settled = book.filter((position) => position.settled);
-  return `${pageHead("Paper only", title, "Only positions approved for paper deployment.")}
+  return `${pageHead("Paper only", title, extra ? "Match forecasts and approved paper positions." : "Only positions approved for paper deployment.")}
     <section class="clean-section">
       <div class="clean-section-head"><h2>Open paper positions</h2></div>
       ${pending.length ? pending.map((position) => paperPosition(position, { detailed: true })).join("")
@@ -174,11 +176,28 @@ function competitionPositions(data, competition, title, anchor) {
       <div class="clean-section-head"><h2>Settled paper positions</h2></div>
       ${settled.map((position) => paperPosition(position, { detailed: true })).join("")}
     </section>` : ""}
+    ${extra}
     <p class="clean-note"><a href="/ledger/#${anchor}">See all ${esc(title)} forecasts in the Ledger</a></p>`;
 }
 
 const predictions = (data) => competitionPositions(data, "premier_league", "Premier League", "premier-league-forecasts");
-const ucl = (data) => competitionPositions(data, "ucl", "Champions League", "ucl-forecasts");
+
+function upcomingUcl(data) {
+  return data.forecasts.ucl.find((round) => round.forecast_count > round.settled
+    && round.fixtures.some((row) => row.frozen_at && !row.score && Date.parse(row.kickoff_utc) > Date.now()));
+}
+
+function ucl(data) {
+  const slate = upcomingUcl(data);
+  const forecast = slate ? `
+    <section class="clean-section ledger-forecasts" id="ucl-matchday" aria-labelledby="ucl-matchday-title">
+      <div class="clean-section-head"><h2 id="ucl-matchday-title">Matchday ${esc(slate.round)} forecasts</h2>
+        <span>${esc(slate.forecast_count)} fixtures</span></div>
+      <p class="clean-note ucl-forecast-note">Early forecasts, not paper positions. The bold outcome is the model’s lean, even when we pass. Lineups aren’t confirmed.</p>
+      ${fixtureList(slate, "ucl", new Map(), { showDecision: false })}
+    </section>` : "";
+  return competitionPositions(data, "ucl", "Champions League", "ucl-forecasts", forecast);
+}
 
 const ledgerMarkets = [
   ["one_x_two", "1X2"],
