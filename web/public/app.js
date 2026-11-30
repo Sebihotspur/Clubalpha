@@ -576,7 +576,8 @@ async function start() {
       if (defender && snapshotTeam(data.style_matchup, away)) defender.value = away;
       bindMatchups(data.style_matchup, data.round_robin, data.slate);
     }
-    document.title = `${route === "overview" ? "Clubalpha" : route === "ucl" ? "UCL" : route[0].toUpperCase() + route.slice(1)} — Clubalpha`;
+    const titles = { overview: "Clubalpha", predictions: "Premier League", ucl: "UCL" };
+    document.title = `${titles[route] ?? (route[0].toUpperCase() + route.slice(1))} — Clubalpha`;
   } catch (error) {
     app.innerHTML = `<div class="error">Clubalpha could not load its frozen artifact: ${esc(error.message)}</div>`;
   }

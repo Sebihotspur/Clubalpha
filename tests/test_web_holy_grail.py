@@ -338,7 +338,13 @@ class WebHolyGrailTests(unittest.TestCase):
         index_html = (ROOT / "web/public/index.html").read_text(encoding="utf-8")
         self.assertNotIn('data-route="methodology"', index_html)
         self.assertNotIn('data-route="holy-grail"', index_html)
-        self.assertIn('/app.js?v=0.22.7-chart-only', index_html)
+        self.assertIn('/app.js?v=0.22.8-premier-league', index_html)
+
+    def test_premier_league_nav_keeps_existing_predictions_url(self):
+        expected = '<a data-route="predictions" href="/predictions/">Premier League</a>'
+        for route in ("index.html", "predictions/index.html", "ucl/index.html"):
+            html = (ROOT / "web/public" / route).read_text(encoding="utf-8")
+            self.assertIn(expected, html)
 
     def test_ucl_uses_shared_alpha_with_separate_calibration(self):
         cycle = self.data["ucl_alpha_cycle"]
