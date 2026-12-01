@@ -45,6 +45,20 @@ existing settlement task. Do not merge, promote the champion or place trades
 as part of the research pass. After committing verified public data, use the
 publisher documented in `web/README.md` to update the existing Vercel site.
 
+For UCL market benchmarks, capture the public order books after a slate is
+frozen and before kickoff:
+
+```bash
+python3 scripts/pull_ucl_market_observation.py \
+  --forecast reports/ucl-alpha-cycle-DATE.json \
+  --output artifacts/market_observations/DATE-ucl-mdN/quotes.json
+```
+
+These timestamped observations are not closing prices or paper positions.
+At settlement, compare the frozen model, historical baseline and each venue
+on identical covered fixtures. Never fill a missing leg with a displayed
+price or an after-kickoff quote.
+
 ## Match Learning Card
 
 Each card stores:
