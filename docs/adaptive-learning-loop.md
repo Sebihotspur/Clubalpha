@@ -35,6 +35,13 @@ short-rest context, but UCL outcomes never enter the Premier League
 calibration or accuracy ledger. Fixtures without an archived pre-kickoff
 forecast are observational only.
 
+If the FotMob league endpoint is unavailable but a specific finished match is
+accessible on FotMob, pass its canonical public match URL to
+`scripts/collect_contextual_results.py --public-match-page URL`. The collector
+still requires the league, teams, kickoff and match ID to match the frozen
+fixture, and requires final status and both xG values. A targeted result
+fallback does not certify a full foundation refresh.
+
 Freeze the next PL and UCL forecast before kickoff in a dated archive. Capture
 timestamped public price snapshots separately, without inferring missing
 quotes. Score 1X2 and O/U 2.5 by competition against historical or naive

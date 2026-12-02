@@ -6,10 +6,13 @@ from __future__ import annotations
 import argparse
 import fcntl
 import json
+import re
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlsplit
+from urllib.request import Request, urlopen
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -69,6 +72,10 @@ def parse_args() -> argparse.Namespace:
         help="Do not refresh FotMob league and match-detail responses.",
     )
     parser.add_argument(
+        "--public-match-page", action="append", default=[], metavar="URL",
+        help="Read specific frozen matches from their public FotMob pages instead of the league API.",
+    )
+    parser.add_argument(
         "--result-stream",
         choices=("contextual", "official"),
         default="contextual",
@@ -99,6 +106,47 @@ def _lineup(payload: dict[str, Any], side: str) -> dict[str, Any]:
 
 def _team_stats(row: dict[str, Any]) -> dict[str, float | None]:
     return {field: row.get(f"{field}_for") for field in TEAM_STAT_FIELDS}
+
+
+def _public_match_url(url: str) -> bool:
+    parts = urlsplit(url)
+    return (parts.scheme == "https" and parts.netloc == "www.fotmob.com"
+            and parts.path.startswith("/matches/") and not parts.query and not parts.fragment)
+
+
+def _public_match_page(url: str) -> dict[str, Any]:
+    if not _public_match_url(url):
+        raise ValueError("expected a canonical public FotMob match URL")
+    request = Request(url, headers={"Accept": "text/html"})
+    with urlopen(request, timeout=20) as response:
+        if not _public_match_url(response.geturl()):
+            raise ValueError("public FotMob page redirected outside the match pages")
+        html = response.read().decode("utf-8")
+    match = re.search(r'<script\b[^>]*\bid="__NEXT_DATA__"[^>]*>(.*?)</script>', html, re.S)
+    if not match:
+        raise ValueError("public FotMob page has no structured match data")
+    return json.loads(match.group(1))["props"]["pageProps"]
+
+
+def _verified_public_fixture(
+    payload: dict[str, Any], predictions: dict[int, dict[str, Any]], league_id: int,
+) -> dict[str, Any]:
+    general = payload["general"]
+    match_id = int(general["matchId"])
+    if match_id not in predictions:
+        raise ValueError(f"public FotMob match {match_id} is not in the frozen slate")
+    fixture = predictions[match_id]["fixture"]
+    status = payload["header"]["status"]
+    kickoff = datetime.fromisoformat(status["utcTime"].replace("Z", "+00:00"))
+    frozen = datetime.fromisoformat(fixture["kickoff_utc"].replace("Z", "+00:00"))
+    if not (int(general["leagueId"]) == league_id and kickoff == frozen
+            and int(general["homeTeam"]["id"]) == int(fixture["home_team_id"])
+            and int(general["awayTeam"]["id"]) == int(fixture["away_team_id"])):
+        raise ValueError(f"public FotMob match {match_id} does not match the frozen fixture")
+    finished = (general.get("finished") and status.get("finished")
+                and not status.get("cancelled") and not status.get("awarded")
+                and frozen < datetime.now(timezone.utc))
+    return {**fixture, "finished": bool(finished)}
 
 
 def _result(
@@ -177,18 +225,28 @@ def main() -> int:
         refresh=not args.use_cache,
         request_interval=0.25,
     )
-    league = client.league(args.league_id, args.season)
-    fixtures = {
-        int(fixture["match_id"]): {**fixture, "season": args.season}
-        for fixture in (
-            normalize_fixture(row, source_scope="premier_league_current")
-            for row in league_matches(league)
-        )
-        if int(fixture["match_id"]) in prediction_by_id
-    }
-    missing = sorted(set(prediction_by_id) - set(fixtures))
-    if missing:
-        raise ValueError(f"FotMob league feed is missing frozen matches: {missing}")
+    public_pages = {}
+    if args.public_match_page:
+        fixtures = {}
+        for url in args.public_match_page:
+            payload = _public_match_page(url)
+            fixture = _verified_public_fixture(payload, prediction_by_id, args.league_id)
+            match_id = int(fixture["match_id"])
+            fixtures[match_id] = fixture
+            public_pages[match_id] = (url, payload)
+    else:
+        league = client.league(args.league_id, args.season)
+        fixtures = {
+            int(fixture["match_id"]): {**fixture, "season": args.season}
+            for fixture in (
+                normalize_fixture(row, source_scope="premier_league_current")
+                for row in league_matches(league)
+            )
+            if int(fixture["match_id"]) in prediction_by_id
+        }
+        missing = sorted(set(prediction_by_id) - set(fixtures))
+        if missing:
+            raise ValueError(f"FotMob league feed is missing frozen matches: {missing}")
 
     recorded_at = datetime.now(timezone.utc).isoformat()
     with results_path.open("a+", encoding="utf-8") as handle:
@@ -203,13 +261,13 @@ def main() -> int:
         validator(predictions, existing)
         existing_ids = {int(row["match_id"]) for row in existing}
         additions = []
-        for match_id, prediction in prediction_by_id.items():
-            fixture = fixtures[match_id]
+        for match_id, fixture in fixtures.items():
             if match_id in existing_ids or not fixture["finished"]:
                 continue
-            payload = client.match(match_id)
+            public = public_pages.get(match_id)
+            payload = public[1] if public else client.match(match_id)
             result = _result(
-                prediction,
+                prediction_by_id[match_id],
                 fixture,
                 payload,
                 season=args.season,
@@ -217,6 +275,13 @@ def main() -> int:
             )
             if args.result_stream == "official":
                 result["result_version"] = "official_shadow_result_v1"
+            if public:
+                result["source_url"] = public[0]
+                cache = args.cache_dir / f"match_{match_id}.json"
+                # Do not replace an existing API response.
+                if not cache.exists():
+                    with cache.open("x", encoding="utf-8") as out:
+                        json.dump(payload, out, ensure_ascii=False, separators=(",", ":"))
             additions.append(result)
         additions.sort(key=lambda row: (row["kickoff_utc"], row["match_id"]))
         validator(predictions, [*existing, *additions])
@@ -228,11 +293,11 @@ def main() -> int:
         handle.flush()
         fcntl.flock(handle.fileno(), fcntl.LOCK_UN)
 
-    pending = sum(not fixtures[match_id]["finished"] for match_id in prediction_by_id)
+    pending = len(predictions) - len(existing) - len(additions)
     print(
         f"Appended {len(additions)} completed results; "
         f"ledger now has {len(existing) + len(additions)}/"
-        f"{len(predictions)} fixtures ({pending} not finished)."
+        f"{len(predictions)} fixtures ({pending} not yet recorded)."
     )
     return 0
 
