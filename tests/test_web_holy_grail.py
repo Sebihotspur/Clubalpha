@@ -30,7 +30,13 @@ class WebHolyGrailTests(unittest.TestCase):
         cls.matchups = json.loads(SITE_DATA.with_name("matchups.json").read_text())
         paper_dir = ROOT / "artifacts/paper_performance"
         cls.standardized = json.loads(max(paper_dir.glob("*/bankroll.json")).read_text())["simulation"]
-        cls.paper_ledger = json.loads(max(paper_dir.glob("*/ledger.json")).read_text())
+        cls.official_paper = {}
+        for snapshot in sorted(paper_dir.glob("*/ledger.json")):
+            ledger = json.loads(snapshot.read_text())
+            for row in ledger["books"]["official_paper"]:
+                previous = cls.official_paper.get(row["selection_id"])
+                if previous is None or row["settled"]:
+                    cls.official_paper[row["selection_id"]] = row
 
     def test_contextual_slate_reconciles_with_locked_baseline(self):
         baseline = {row["match_id"]: row for row in self.data["predictions"]}
@@ -333,7 +339,8 @@ class WebHolyGrailTests(unittest.TestCase):
         self.assertEqual(week_eleven["settled"], 10)
         display, = self.dashboard["paper"]["positions"]
         self.assertEqual((display["outcome"], display["risk_reference"]), ("over_2_5", 234.18))
-        self.assertEqual(display["settled"], self.paper_ledger["books"]["official_paper"][0]["settled"])
+        saved = self.official_paper["5795527:over_under_2_5:over_2_5:official_paper"]
+        self.assertEqual(display["settled"], saved["settled"])
         self.assertAlmostEqual(
             self.dashboard["paper"]["standardized_bankroll"], self.standardized["ending_bankroll"]
         )
@@ -470,11 +477,13 @@ class WebHolyGrailTests(unittest.TestCase):
     def test_pnl_chart_keeps_pending_paper_positions_out_of_the_simulation(self):
         timeline = self.dashboard["paper"]["pnl"]
         self.assertEqual(timeline["moving_average_days"], 5)
-        official = self.paper_ledger["summary"]["official_paper"]
-        self.assertEqual(timeline["official"]["settled_positions"], official["settled"])
-        self.assertEqual(timeline["official"]["pending_positions"], official["pending"])
-        self.assertAlmostEqual(timeline["official"]["current_pnl"], official["gross_pnl_units"])
-        if not official["settled"]:
+        official = list(self.official_paper.values())
+        settled = [row for row in official if row["settled"]]
+        self.assertEqual(timeline["official"]["settled_positions"], len(settled))
+        self.assertEqual(timeline["official"]["pending_positions"], len(official) - len(settled))
+        self.assertAlmostEqual(timeline["official"]["current_pnl"],
+                               sum(row["official_gross_pnl_units"] for row in settled))
+        if not settled:
             self.assertEqual(timeline["official"]["points"], [])
         simulation = timeline["simulation"]
         self.assertEqual(simulation["settled_positions"], self.standardized["settled_positions"])

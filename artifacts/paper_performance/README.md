@@ -77,3 +77,21 @@ Under the separately locked simulation rules, Forest qualified at the same
 The simulated $941.47 stake generated $1,603.05 gross profit, bringing the
 standardized balance to $95,750.25 before fees. The one other Matchweek 12
 simulation candidate is still pending and does not affect that balance.
+
+## Matchweek 13 — Coventry 2–0 Ipswich
+
+The December 2 morning snapshots add the first covered Matchweek 13 result.
+Both venues' quotes and the provisional forecast were saved on November 29,
+before kickoff. No Matchweek 13 paper position was approved; the official
+record remains +0.195439u gross from prior rounds.
+
+The separately locked simulation used Kalshi's 31¢ executable Ipswich ask.
+The available depth capped the stake at $878.974 (below the 1% cap); the loss
+reduced the simulated balance to $93,913.78 gross before fees and slippage.
+The standardized track's early history remains a reconstruction.
+
+Counterfactual only: the raw-price Ipswich direction lost 1 equal-stake unit.
+The unapproved discretionary Over 2.5 review direction also lost 1 unit.
+The post-result ledger replays structural reviewability solely from the
+saved pre-match decisions; it does not record a discretionary approval or
+an official position.
