@@ -1,11 +1,12 @@
 import unittest
 from copy import deepcopy
 
-from research.favorite_conviction import assess, freeze_packet, settle_packets, stamp
+from research.favorite_conviction import football_case, freeze_entry, freeze_thesis, settle_packets, stamp
 
 
 class FavoriteConvictionTests(unittest.TestCase):
     def setUp(self):
+        self.thesis_at = stamp("2026-12-05T19:40:00Z")
         self.freeze = stamp("2026-12-05T19:55:00Z")
         self.fixture = {
             "match_id": 100, "home_team": "Home", "away_team": "Away",
@@ -41,51 +42,81 @@ class FavoriteConvictionTests(unittest.TestCase):
             "match_id": 100, "decision": "pick",
             "reason": "Top striker and midfield available against a rotated away defense",
             "pass_if": "Starting striker missing or fee-inclusive price outside the band",
+            "football_evidence": [
+                {"factor": "lineup", "observation": "First-choice striker is in the actual XI",
+                 "source_url": "https://www.fotmob.com/matches/test"},
+                {"factor": "matchup", "observation": "Home wide players face a rotated away defense",
+                 "source_url": "https://www.premierleague.com/fixtures"},
+            ],
             "lineup": {
                 **self.fixture, "confirmed_at_utc": "2026-12-05T19:00:00Z",
                 "source_url": "https://www.fotmob.com/matches/test",
                 "home_starter_ids": list(range(1, 12)), "away_starter_ids": list(range(12, 23)),
             },
-            "quotes": {"kalshi": quote, "polymarket": poly},
         }
+        self.quotes = {"kalshi": quote, "polymarket": poly}
+        self.thesis = freeze_thesis(self.forecast, [self.review], self.thesis_at)
 
-    def test_market_agreement_can_qualify_without_positive_price_edge(self):
-        pick = freeze_packet(self.forecast, [self.review], self.freeze)["fixtures"][0]
+    def priced(self, quotes):
+        return freeze_entry(self.thesis, [{"match_id": 100, "quotes": quotes}], self.freeze)
+
+    def test_paper_case_can_qualify_without_positive_price_edge_or_two_venues(self):
+        pick = self.priced({"kalshi": self.quotes["kalshi"]})["fixtures"][0]
         self.assertEqual(pick["status"], "eligible")
         self.assertEqual(pick["execution"]["venue"], "kalshi")
         self.assertEqual(pick["execution"]["all_in_cost_usd"], 8.60)
         self.assertLess(pick["model_probability"], pick["execution"]["ask"])
 
-    def test_missing_stale_or_mismatched_evidence_fails_closed(self):
+    def test_market_disagreement_is_logged_but_does_not_veto_the_case(self):
+        quotes = deepcopy(self.quotes)
+        quotes["polymarket"]["outcomes"]["draw"] = {"bid": 0.24, "ask": 0.25, "ask_contracts": 50}
+        priced = self.priced(quotes)["fixtures"][0]
+        self.assertLess(priced["no_vig_probability"]["polymarket"], 0.78)
+        self.assertEqual(priced["status"], "eligible")
+        self.assertEqual(priced["model_probability"], self.probs["home_win"])
+        self.assertEqual(priced["decision"], "pick")
+
+    def test_thesis_cannot_receive_prices_or_skip_football_proof(self):
         review = deepcopy(self.review)
-        review["quotes"].pop("polymarket")
-        with self.assertRaisesRegex(ValueError, "paper pick refused"):
-            assess(self.fixture, self.probs, review, self.freeze)
-        review["decision"] = "pass"
-        self.assertEqual(assess(self.fixture, self.probs, review, self.freeze)["status"], "not_comparable")
+        with self.assertRaisesRegex(ValueError, "must not include quote inputs"):
+            football_case(self.fixture, self.probs, {**review, "quotes": self.quotes}, self.thesis_at)
+        review["football_evidence"].pop()
+        with self.assertRaisesRegex(ValueError, "two different football factors"):
+            football_case(self.fixture, self.probs, review, self.thesis_at)
         review = deepcopy(self.review)
-        review["quotes"]["kalshi"]["captured_at_utc"] = "2026-12-05T19:10:00Z"
-        with self.assertRaisesRegex(ValueError, "stale quote"):
-            assess(self.fixture, self.probs, review, self.freeze)
-        review = deepcopy(self.review)
-        review["quotes"]["kalshi"]["away_team"] = "Wrong"
-        with self.assertRaisesRegex(ValueError, "quote does not match"):
-            assess(self.fixture, self.probs, review, self.freeze)
         with self.assertRaisesRegex(ValueError, "backfill"):
-            assess(self.fixture, self.probs, self.review, stamp(self.fixture["kickoff_utc"]))
+            football_case(self.fixture, self.probs, review, stamp(self.fixture["kickoff_utc"]))
         with self.assertRaisesRegex(ValueError, "not a heavy team favorite"):
-            assess(self.fixture, {"home_win": 0.69, "draw": 0.2, "away_win": 0.11},
-                   self.review, self.freeze)
+            football_case(self.fixture, {"home_win": 0.69, "draw": 0.2, "away_win": 0.11},
+                          review, self.thesis_at)
+
+    def test_quote_before_thesis_or_wrong_fixture_cannot_be_used(self):
+        quotes = deepcopy(self.quotes)
+        quotes["kalshi"]["captured_at_utc"] = "2026-12-05T19:39:59Z"
+        quotes["polymarket"]["away_team"] = "Wrong"
+        priced = self.priced(quotes)["fixtures"][0]
+        self.assertEqual(priced["status"], "not_comparable")
+        self.assertIn("must follow the frozen football thesis", priced["quote_rejections"]["kalshi"])
+        self.assertIn("does not match the fixture", priced["quote_rejections"]["polymarket"])
+
+    def test_disagreeing_price_can_fail_execution_but_does_not_change_thesis(self):
+        quote = deepcopy(self.quotes["kalshi"])
+        quote["outcomes"]["home_win"].update({"bid": 0.90, "ask": 0.91})
+        quote["favorite_taker_fee"]["ask"] = 0.91
+        priced = self.priced({"kalshi": quote})["fixtures"][0]
+        self.assertEqual(priced["status"], "not_comparable")
+        self.assertEqual(priced["model_probability"], self.probs["home_win"])
+        self.assertIn("price exceeds our football-based limit", priced["quote_rejections"]["kalshi"])
 
     def test_no_imputed_fees_or_inadequate_fill(self):
-        review = deepcopy(self.review)
-        review["quotes"]["polymarket"].pop("favorite_taker_fee")
-        review["quotes"]["kalshi"]["outcomes"]["home_win"]["ask_contracts"] = 9
-        with self.assertRaisesRegex(ValueError, "no executable, fee-verified offer"):
-            assess(self.fixture, self.probs, review, self.freeze)
+        quotes = deepcopy(self.quotes)
+        quotes["polymarket"].pop("favorite_taker_fee")
+        quotes["kalshi"]["outcomes"]["home_win"]["ask_contracts"] = 9
+        priced = self.priced(quotes)["fixtures"][0]
+        self.assertIn("no executable, fee-verified offer", priced["ineligible_reason"])
 
     def test_settlement_keeps_picks_and_similar_priced_passes_separate(self):
-        packet = freeze_packet(self.forecast, [self.review], self.freeze)
+        packet = self.priced(self.quotes)
         pick = packet["fixtures"][0]
         packet["fixtures"].append({**pick, "match_id": 101, "decision": "pass"})
         result = {

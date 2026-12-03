@@ -10,18 +10,19 @@ import json
 from pathlib import Path
 from urllib.parse import urlsplit
 
-VERSION = "clubalpha_favorite_conviction_v1"
+VERSION = "clubalpha_favorite_conviction_v2_football_first"
 SIDES = ("home_win", "draw", "away_win")
 VENUES = {"kalshi": ("kalshi.com",), "polymarket": ("polymarket.com",)}
+FOOTBALL_FACTORS = {"form", "matchup", "lineup", "availability", "rest"}
 RULES = {
     "contracts_per_pick": 10,
     "minimum_favorite_probability": 0.70,
-    "maximum_probability_disagreement": 0.03,
     "maximum_all_in_price_premium": 0.03,
     "maximum_favorite_spread": 0.03,
     "maximum_quote_age_minutes": 15,
     "maximum_lineup_age_minutes": 120,
     "requires_positive_estimated_edge": False,
+    "market_agreement_required": False,
     "real_capital_authorized": False,
 }
 
@@ -60,7 +61,7 @@ def frozen_fixtures(doc):
     return "Premier League", doc["fixtures"], "calibrated_probabilities"
 
 
-def quote_evidence(venue, quote, fixture, confirmed, freeze, kickoff):
+def quote_evidence(venue, quote, fixture, thesis_at, freeze, kickoff):
     captured = stamp(quote["captured_at_utc"])
     if any(quote[key] != fixture[key] for key in ("match_id", "home_team", "away_team")):
         raise ValueError("quote does not match the fixture")
@@ -69,24 +70,26 @@ def quote_evidence(venue, quote, fixture, confirmed, freeze, kickoff):
     public_url(quote["source_url"], venue)
     if not str(quote["market_id"]).strip():
         raise ValueError("missing venue market ID")
-    if not (confirmed <= captured <= freeze < kickoff):
-        raise ValueError("quotes must follow lineup confirmation and precede kickoff")
+    if not (thesis_at < captured <= freeze < kickoff):
+        raise ValueError("quotes must follow the frozen football thesis and precede kickoff")
     if freeze - captured > timedelta(minutes=RULES["maximum_quote_age_minutes"]):
         raise ValueError("stale quote")
     books = quote["outcomes"]
-    if set(books) != set(SIDES):
-        raise ValueError("complete three-outcome books are required")
+    if fixture["favorite"] not in books or not set(books) <= set(SIDES):
+        raise ValueError("missing favorite book or unknown outcome")
     midpoints = {}
     for side, book in books.items():
         bid, ask = number(book["bid"]), number(book["ask"])
         if not (0 < bid <= ask < 1):
             raise ValueError("missing, crossed or invalid two-sided book")
         midpoints[side] = (bid + ask) / 2
-    total = sum(midpoints.values())
-    return {key: value / total for key, value in midpoints.items()}
+    # Incomplete books can still show an executable ask, but not a no-vig probability.
+    if set(midpoints) == set(SIDES):
+        return float(midpoints[fixture["favorite"]] / sum(midpoints.values()))
+    return None
 
 
-def assess(fixture, probabilities, review, freeze):
+def football_case(fixture, probabilities, review, freeze):
     kickoff = stamp(fixture["kickoff_utc"])
     if kickoff <= freeze:
         raise ValueError("refusing to backfill after kickoff")
@@ -96,22 +99,40 @@ def assess(fixture, probabilities, review, freeze):
         raise ValueError("record a pre-kickoff pick or pass with a reason")
     if decision == "pick" and not review.get("pass_if", "").strip():
         raise ValueError("a pick needs an explicit reason to pass if conditions change")
+    if set(review) - {"match_id", "decision", "reason", "pass_if", "football_evidence", "lineup"}:
+        raise ValueError("the football thesis must not include quote inputs")
+    model = {side: number(probabilities[side]) for side in SIDES}
+    if any(not 0 < value < 1 for value in model.values()) or abs(sum(model.values()) - 1) > Decimal("0.0001"):
+        raise ValueError("invalid frozen model probabilities")
+    favorite = max(SIDES, key=model.get)
+    evidence = review.get("football_evidence") or []
+    factors = set()
+    for item in evidence:
+        url = public_url(item["source_url"])
+        host = urlsplit(url).hostname
+        if (item["factor"] not in FOOTBALL_FACTORS or not item["observation"].strip()
+                or any(host == base or host.endswith("." + base) for bases in VENUES.values() for base in bases)):
+            raise ValueError("the thesis needs verifiable football observations, not market signals")
+        factors.add(item["factor"])
     output = {
         **{key: fixture[key] for key in ("match_id", "kickoff_utc", "home_team", "away_team")},
         "decision": decision, "reason": reason, "pass_if": review.get("pass_if"),
-        "evidence": {"lineup": review.get("lineup"), "quotes": review.get("quotes")},
-        "favorite": None, "execution": None, "status": "not_comparable",
+        "football_evidence": evidence, "lineup": review.get("lineup"),
+        "favorite": favorite, "model_probability": float(model[favorite]),
     }
 
     def ineligible(reason):
         if decision == "pick":
             raise ValueError(f"paper pick refused: {reason}")
-        return {**output, "ineligible_reason": reason}
+        return {**output, "football_eligible": False, "ineligible_reason": reason}
 
+    if favorite == "draw" or model[favorite] < number(RULES["minimum_favorite_probability"]):
+        return ineligible("not a heavy team favorite in the frozen model")
+    if decision == "pick" and len(factors) < 2:
+        raise ValueError("a pick needs at least two different football factors")
     lineup = review.get("lineup")
-    quotes = review.get("quotes") or {}
-    if not lineup or set(quotes) != set(VENUES):
-        return ineligible("missing confirmed lineups or one of the two venues")
+    if not lineup:
+        return ineligible("missing confirmed lineups")
     public_url(lineup["source_url"])
     if any(lineup[key] != fixture[key] for key in ("match_id", "home_team", "away_team")):
         raise ValueError("lineups do not match the fixture")
@@ -123,43 +144,47 @@ def assess(fixture, probabilities, review, freeze):
     if not (len(home) == len(away) == len(set(home)) == len(set(away)) == 11
             and not set(home) & set(away)):
         raise ValueError("both confirmed starting elevens are required")
+    return {**output, "football_eligible": True}
 
-    model = {side: number(probabilities[side]) for side in SIDES}
-    if any(not 0 < value < 1 for value in model.values()) or abs(sum(model.values()) - 1) > Decimal("0.0001"):
-        raise ValueError("invalid frozen model probabilities")
-    market = {v: quote_evidence(v, q, fixture, confirmed, freeze, kickoff) for v, q in quotes.items()}
-    favorite = max(SIDES, key=model.get)
-    values = [model[favorite], *(p[favorite] for p in market.values())]
-    output.update({
-        "favorite": favorite, "model_probability": float(values[0]),
-        "no_vig_probability": {v: float(p[favorite]) for v, p in market.items()},
-    })
-    if favorite == "draw" or min(values) < number(RULES["minimum_favorite_probability"]):
-        return ineligible("not a heavy team favorite on the model and both venues")
-    if max(values) - min(values) > number(RULES["maximum_probability_disagreement"]):
-        return ineligible("model and market probabilities disagree")
 
+def price_case(case, quotes, thesis_at, freeze):
+    kickoff = stamp(case["kickoff_utc"])
+    if not thesis_at <= freeze < kickoff:
+        raise ValueError("refusing to price outside the pre-kickoff window")
+    if not set(quotes) <= set(VENUES):
+        raise ValueError("unrecognized quote venue")
+    output = {**case, "quotes": quotes, "execution": None, "status": "not_comparable",
+              "no_vig_probability": {}, "quote_rejections": {}}
+    if not case["football_eligible"]:
+        return output
+    if freeze - stamp(case["lineup"]["confirmed_at_utc"]) > timedelta(minutes=RULES["maximum_lineup_age_minutes"]):
+        return {**output, "ineligible_reason": "confirmed lineups too old"}
     offers = []
     contracts = RULES["contracts_per_pick"]
+    favorite = case["favorite"]
     for venue, quote in quotes.items():
-        book = quote["outcomes"][favorite]
-        ask, bid = (number(book[key]) for key in ("ask", "bid"))
-        if (ask - bid > number(RULES["maximum_favorite_spread"])
-                or number(book["ask_contracts"]) < contracts
-                or number(quote["minimum_order_contracts"]) > contracts):
-            continue
-        fees = quote.get("favorite_taker_fee")
-        if fees is None:
-            continue
-        public_url(fees["source_url"], venue)
-        fee = number(fees["usd"])
-        if fees["outcome"] != favorite or fees["contracts"] != contracts or number(fees["ask"]) != ask or fee < 0:
-            raise ValueError("fee evidence must match the exact entry and contract count")
-        all_in = contracts * ask + fee
-        if all_in < contracts and all_in / contracts <= min(values) + number(RULES["maximum_all_in_price_premium"]):
+        try:
+            output["no_vig_probability"][venue] = quote_evidence(venue, quote, case, thesis_at, freeze, kickoff)
+            book = quote["outcomes"][favorite]
+            ask, bid = (number(book[key]) for key in ("ask", "bid"))
+            if (ask - bid > number(RULES["maximum_favorite_spread"])
+                    or number(book["ask_contracts"]) < contracts
+                    or not 0 < number(quote["minimum_order_contracts"]) <= contracts):
+                raise ValueError("spread, available size or minimum order does not qualify")
+            fees = quote["favorite_taker_fee"]
+            public_url(fees["source_url"], venue)
+            fee = number(fees["usd"])
+            if fees["outcome"] != favorite or fees["contracts"] != contracts or number(fees["ask"]) != ask or fee < 0:
+                raise ValueError("fee evidence must match the exact entry and contract count")
+            all_in = contracts * ask + fee
+            ceiling = number(case["model_probability"]) + number(RULES["maximum_all_in_price_premium"])
+            if all_in >= contracts or all_in / contracts > ceiling:
+                raise ValueError("all-in price exceeds our football-based limit")
             offers.append((all_in, venue, ask, fee))
+        except (ValueError, KeyError, TypeError, ArithmeticError) as exc:
+            output["quote_rejections"][venue] = str(exc)
     if not offers:
-        return ineligible("no executable, fee-verified offer inside the fair-price band")
+        return {**output, "ineligible_reason": "no executable, fee-verified offer inside our price limit"}
     cost, venue, ask, fee = min(offers)
     return {**output, "status": "eligible", "execution": {
         "venue": venue, "contracts": contracts, "ask": float(ask),
@@ -169,7 +194,7 @@ def assess(fixture, probabilities, review, freeze):
     }}
 
 
-def freeze_packet(forecast, reviews, frozen_at):
+def freeze_thesis(forecast, reviews, frozen_at):
     competition, fixtures, key = frozen_fixtures(forecast)
     issued = stamp(forecast["generated_at_utc"])
     if issued > frozen_at:
@@ -183,18 +208,37 @@ def freeze_packet(forecast, reviews, frozen_at):
             raise ValueError("review must match one unique frozen fixture")
         visited.add(mid)
         fixture = indexed[mid]
-        output.append(assess(fixture, fixture[key], review, frozen_at))
+        output.append(football_case(fixture, fixture[key], review, frozen_at))
     if not output:
         raise ValueError("no reviewed fixtures")
-    return {"version": VERSION, "competition": competition, "frozen_at_utc": frozen_at.isoformat(),
+    return {"version": VERSION, "kind": "football_thesis", "competition": competition, "frozen_at_utc": frozen_at.isoformat(),
             "rules": RULES, "fixtures": output}
+
+
+def freeze_entry(thesis, quote_rows, frozen_at):
+    if thesis["kind"] != "football_thesis" or thesis["version"] != VERSION or thesis["rules"] != RULES:
+        raise ValueError("expected a frozen football thesis under the current protocol")
+    fixtures = {row["match_id"]: row for row in thesis["fixtures"]}
+    seen = set()
+    rows = []
+    for record in quote_rows:
+        mid = record["match_id"]
+        if mid not in fixtures or mid in seen or set(record) != {"match_id", "quotes"}:
+            raise ValueError("quote input may not add fixtures or change a frozen decision")
+        seen.add(mid)
+        rows.append(price_case(fixtures[mid], record["quotes"], stamp(thesis["frozen_at_utc"]), frozen_at))
+    if not rows:
+        raise ValueError("no fixtures to price")
+    return {"version": VERSION, "kind": "priced_review", "competition": thesis["competition"],
+            "frozen_at_utc": frozen_at.isoformat(), "thesis_frozen_at_utc": thesis["frozen_at_utc"],
+            "rules": RULES, "fixtures": rows}
 
 
 def settle_packets(packets, results):
     cohorts = defaultdict(lambda: {"pick": [], "pass": []})
     rows, seen = [], set()
     for packet in packets:
-        if packet["version"] != VERSION or packet["rules"] != RULES:
+        if packet["version"] != VERSION or packet["rules"] != RULES or packet["kind"] != "priced_review":
             raise ValueError("incompatible experiment protocol")
         for row in packet["fixtures"]:
             mid = row["match_id"]
@@ -248,13 +292,16 @@ def main():
     commands = parser.add_subparsers(dest="command", required=True)
     screen = commands.add_parser("screen")
     screen.add_argument("--forecast", type=Path, required=True)
+    thesis = commands.add_parser("thesis")
+    thesis.add_argument("--forecast", type=Path, required=True)
+    thesis.add_argument("--reviews", type=Path, required=True)
     freeze = commands.add_parser("freeze")
-    freeze.add_argument("--forecast", type=Path, required=True)
-    freeze.add_argument("--reviews", type=Path, required=True)
+    freeze.add_argument("--thesis", type=Path, required=True)
+    freeze.add_argument("--quotes", type=Path, required=True)
     settle = commands.add_parser("settle")
     settle.add_argument("--packet", type=Path, action="append", required=True)
     settle.add_argument("--results", type=Path, action="append", required=True)
-    for sub in (freeze, settle):
+    for sub in (thesis, freeze, settle):
         sub.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     if args.command == "screen":
@@ -272,13 +319,19 @@ def main():
         print(json.dumps({"status": "model_screen_only_no_positions", "competition": competition,
                           "candidates": rows}, indent=2))
         return
-    if args.command == "freeze":
+    if args.command == "thesis":
         forecast_raw = args.forecast.read_bytes()
         reviews_raw = args.reviews.read_bytes()
         as_of = datetime.now(timezone.utc)
-        payload = freeze_packet(json.loads(forecast_raw), json.loads(reviews_raw), as_of)
+        payload = freeze_thesis(json.loads(forecast_raw), json.loads(reviews_raw), as_of)
         payload["forecast_sha256"] = sha256(forecast_raw).hexdigest()
         payload["reviews_sha256"] = sha256(reviews_raw).hexdigest()
+    elif args.command == "freeze":
+        thesis_raw = args.thesis.read_bytes()
+        quotes_raw = args.quotes.read_bytes()
+        payload = freeze_entry(json.loads(thesis_raw), json.loads(quotes_raw), datetime.now(timezone.utc))
+        payload["thesis_sha256"] = sha256(thesis_raw).hexdigest()
+        payload["quotes_sha256"] = sha256(quotes_raw).hexdigest()
     else:
         results = {}
         hashes = {}
@@ -296,7 +349,7 @@ def main():
         }}
     if args.output.suffix != ".json" or "favorite_conviction" not in args.output.resolve().parts:
         raise ValueError("use a new JSON output under the separate favorite_conviction directory")
-    if args.command == "freeze" and any(
+    if args.command in ("thesis", "freeze") and any(
         stamp(row["kickoff_utc"]) <= datetime.now(timezone.utc) for row in payload["fixtures"]
     ):
         raise ValueError("kickoff passed before the packet could be written")
