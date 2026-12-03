@@ -129,6 +129,46 @@ The checkpoint writes `state.json`, `report.md`, and
 checkpoint files are immutable: rerunning the same path must reproduce the
 same bytes or fail.
 
+## Favorite Conviction experiment
+
+This is a separate forward-only, paper experiment. A fair price can qualify
+without a positive model-minus-price edge. Do not copy its entries to the
+official paper ledger, the $100k simulation or the public dashboard.
+
+1. Run `python3 research/favorite_conviction.py screen --forecast PATH` to
+   shortlist from a frozen PL decisions packet or UCL cycle. A shortlist is
+   not an entry.
+2. Before kickoff, record every reviewed candidate in a JSON array. For each
+   review use `match_id`, `decision` (`pick` or `pass`), a football `reason`,
+   and for a pick a specific `pass_if` condition. Do not silently drop eligible
+   passes; they are the control group.
+3. Add independently checked `lineup` evidence: the fixture ID, both team
+   names, `confirmed_at_utc`, public `source_url`, and both sets of starting
+   player IDs (`home_starter_ids`, `away_starter_ids`). Use `quotes.kalshi` and
+   `quotes.polymarket` with the same fixture ID, names and `kickoff_utc`,
+   public `source_url`, `market_id`, `settlement_scope: regulation_1x2`,
+   `captured_at_utc`, and `minimum_order_contracts`. For each outcome
+   (`home_win`, `draw`, `away_win`) save `bid`, `ask`, and `ask_contracts` at
+   the best ask. Use a `favorite_taker_fee` record with `outcome`, the quoted
+   `ask`, `contracts: 10`, `usd` and a public fee `source_url`. Check the
+   applicable [Kalshi](https://kalshi.com/fee-schedule) or
+   [Polymarket](https://docs.polymarket.com/trading/fees) fee for the exact
+   market and size; never assume zero without evidence. This is a manual
+   proof capture, not an account connection or order path.
+4. Run `python3 research/favorite_conviction.py freeze --forecast PATH --reviews PATH --output artifacts/favorite_conviction/DATE-entry.json`
+   before kickoff. The initial protocol is fixed: next-to-kickoff verified
+   books (no older than 15 minutes), a 70% minimum in the model and both no-vig
+   markets, probabilities within 3 points, and at most a 3¢ fee-inclusive
+   premium over the most conservative probability. Simulate 10 contracts at
+   the cheapest eligible all-in offer, at less than $10 total risk. No valid
+   proof, no simulated position.
+5. Run `python3 research/favorite_conviction.py settle --packet PATH --results VERIFIED_JSONL --output artifacts/favorite_conviction/DATE-score.json`.
+   Inputs may be repeated; each match must be unique. Compare net P&L and ROI
+   against the passed favorites and the blind-all baseline within competition
+   and all-in price band. Use verified regulation-time scores from the existing
+   collectors. Missing results stay pending. Do not backfill entries or select
+   the controls after results.
+
 ## Archetype matchup memory
 
 Run:
