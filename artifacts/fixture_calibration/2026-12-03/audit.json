@@ -1,0 +1,80 @@
+{
+  "version": "clubalpha_fixture_calibration_audit_v1",
+  "generated_at_utc": "2026-12-03T00:00:00+00:00",
+  "as_of": "2026-12-03",
+  "cycle_ids": [
+    "2026-08-26-matchweek-2",
+    "2026-08-31-matchweek-3-official",
+    "2026-09-08-matchweek-4-official",
+    "2026-09-17-matchweek-5-contextual",
+    "2026-10-06-matchweek-6-contextual",
+    "2026-10-15-matchweek-7-contextual",
+    "2026-10-21-matchweek-8-published-provisional",
+    "2026-10-26-matchweek-9-published-provisional",
+    "2026-11-02-matchweek-10-published-provisional",
+    "2026-11-09-matchweek-11-published-provisional",
+    "2026-11-23-matchweek-12-published-provisional",
+    "2026-11-29-matchweek-13-published-provisional"
+  ],
+  "training_matches": 119,
+  "same_sample_sensitivity": {
+    "interpretation": "same-sample sensitivity only; not validation",
+    "baseline": {
+      "matches": 119,
+      "one_x_two_brier": 0.623971,
+      "one_x_two_log_loss": 1.038683,
+      "top_pick_accuracy": 0.453782,
+      "home_probability_leader_rate": 0.731092,
+      "mean_draw_probability": 0.249578,
+      "total_xg_mae": 0.843875,
+      "over_2_5_brier": 0.252555
+    },
+    "calibrated": {
+      "matches": 119,
+      "one_x_two_brier": 0.622304,
+      "one_x_two_log_loss": 1.034487,
+      "top_pick_accuracy": 0.495798,
+      "home_probability_leader_rate": 0.680672,
+      "mean_draw_probability": 0.27978,
+      "total_xg_mae": 0.844225,
+      "over_2_5_brier": 0.248764
+    },
+    "draw_zone": {
+      "flagged": 0,
+      "actual_draws_flagged": 0,
+      "rows": []
+    }
+  },
+  "chronological_audit": {
+    "interpretation": "cycle-forward; each calibration uses only earlier cycles",
+    "evaluated_cycles": 11,
+    "baseline": {
+      "matches": 109,
+      "one_x_two_brier": 0.622229,
+      "one_x_two_log_loss": 1.036019,
+      "top_pick_accuracy": 0.458716,
+      "home_probability_leader_rate": 0.733945,
+      "mean_draw_probability": 0.250704,
+      "total_xg_mae": 0.815918,
+      "over_2_5_brier": 0.252542
+    },
+    "calibrated": {
+      "matches": 109,
+      "one_x_two_brier": 0.633386,
+      "one_x_two_log_loss": 1.049307,
+      "top_pick_accuracy": 0.46789,
+      "home_probability_leader_rate": 0.642202,
+      "mean_draw_probability": 0.29868,
+      "total_xg_mae": 0.820457,
+      "over_2_5_brier": 0.247892
+    }
+  },
+  "decision_boundaries": {
+    "same_sample_metrics_are_validation": false,
+    "core_architecture_changed": false,
+    "player_alpha_changed": false,
+    "base_weights_changed": false,
+    "market_ready": false,
+    "capital_deployment_ready": false
+  }
+}

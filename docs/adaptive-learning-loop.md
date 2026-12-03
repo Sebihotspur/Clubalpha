@@ -107,6 +107,17 @@ review. Until every gate passes, the champion remains untouched.
 
 ## Current checkpoint
 
+The separate 1X2 venue-agreement shadow uses
+`research/freeze_venue_agreement_shadow.py` with dated `--decisions`,
+one `--snapshot` per saved venue, and a new `--output` path. It hashes
+the frozen inputs, skips any already started fixture, and retains a
+reference candidate only when both versions agree and the lower
+probability clears the same raw edge threshold at the saved ask.
+At settlement, log wins and losses prevented separately on the reference
+candidates it blocks. A fixture with no reference candidate is still a
+forecast comparison, not a filtered position. This is not a promotion or
+a change to the official or standardized paper tracks.
+
 Run:
 
 ```bash

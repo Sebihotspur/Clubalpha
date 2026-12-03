@@ -1,0 +1,5662 @@
+{
+  "research_state_version": "clubalpha_research_state_v1",
+  "research_loop_version": "clubalpha_research_loop_v1",
+  "status": "research_state_only",
+  "as_of": "2026-12-03",
+  "learned_through_kickoff_utc": "2026-12-02T20:15:00Z",
+  "input_fingerprint_sha256": "728e21a3a40ce64512e3b90408aca7536afc1a2b755dbcb5919965d59edea7f9",
+  "input_match_ids": [
+    5795425,
+    5795426,
+    5795427,
+    5795428,
+    5795429,
+    5795430,
+    5795431,
+    5795432,
+    5795433,
+    5795434,
+    5795435,
+    5795436,
+    5795437,
+    5795438,
+    5795439,
+    5795440,
+    5795441,
+    5795442,
+    5795443,
+    5795444,
+    5795445,
+    5795446,
+    5795447,
+    5795448,
+    5795449,
+    5795450,
+    5795451,
+    5795452,
+    5795453,
+    5795454,
+    5795455,
+    5795456,
+    5795457,
+    5795458,
+    5795459,
+    5795460,
+    5795461,
+    5795462,
+    5795463,
+    5795464,
+    5795465,
+    5795466,
+    5795467,
+    5795468,
+    5795469,
+    5795470,
+    5795471,
+    5795472,
+    5795473,
+    5795474,
+    5795475,
+    5795476,
+    5795477,
+    5795478,
+    5795479,
+    5795480,
+    5795481,
+    5795482,
+    5795483,
+    5795484,
+    5795485,
+    5795486,
+    5795487,
+    5795488,
+    5795489,
+    5795490,
+    5795491,
+    5795492,
+    5795493,
+    5795494,
+    5795495,
+    5795496,
+    5795497,
+    5795498,
+    5795499,
+    5795500,
+    5795501,
+    5795502,
+    5795503,
+    5795504,
+    5795505,
+    5795506,
+    5795507,
+    5795508,
+    5795509,
+    5795510,
+    5795511,
+    5795512,
+    5795513,
+    5795514,
+    5795515,
+    5795516,
+    5795517,
+    5795518,
+    5795519,
+    5795520,
+    5795521,
+    5795522,
+    5795523,
+    5795524,
+    5795525,
+    5795526,
+    5795527,
+    5795528,
+    5795529,
+    5795530,
+    5795531,
+    5795532,
+    5795533,
+    5795534,
+    5795535,
+    5795536,
+    5795537,
+    5795538,
+    5795539,
+    5795540,
+    5795541,
+    5795542,
+    5795543
+  ],
+  "method": {
+    "target": "observed_fotmob_xg_residual_against_locked_base_forecast",
+    "update": "zero-centered shrinkage posterior over recency-and-lineup-reliability weighted log-xG residuals",
+    "recency_half_life_days": 45.0,
+    "prior_match_equivalents": 3.0,
+    "scoreline_finishing_separated_from_xg_strength": true,
+    "recomputed_from_full_append_only_ledger": true
+  },
+  "coverage": {
+    "frozen_fixtures": 120,
+    "completed_results": 119,
+    "pending_results": 1,
+    "unique_match_ids": 119,
+    "complete": false
+  },
+  "league_learning": {
+    "base_vs_context_metrics": {
+      "baseline": {
+        "xg_side_mae": 0.597253,
+        "xg_side_rmse": 0.765856,
+        "xg_total_mae": 0.838698,
+        "goal_side_mae": 0.937901,
+        "one_x_two_brier": 0.631044,
+        "one_x_two_log_loss": 1.049539,
+        "one_x_two_top_pick_accuracy": 0.453782,
+        "over_2_5_brier": 0.251892,
+        "over_2_5_log_loss": 0.696897,
+        "btts_brier": 0.253887,
+        "btts_log_loss": 0.70124
+      },
+      "contextual": {
+        "xg_side_mae": 0.59703,
+        "xg_side_rmse": 0.764202,
+        "xg_total_mae": 0.843875,
+        "goal_side_mae": 0.933551,
+        "one_x_two_brier": 0.623971,
+        "one_x_two_log_loss": 1.038683,
+        "one_x_two_top_pick_accuracy": 0.453782,
+        "over_2_5_brier": 0.252555,
+        "over_2_5_log_loss": 0.698225,
+        "btts_brier": 0.254726,
+        "btts_log_loss": 0.703021
+      },
+      "holy_grail_improvement_positive_is_better": {
+        "xg_side_mae": 0.000223,
+        "xg_side_rmse": 0.001654,
+        "xg_total_mae": -0.005177,
+        "goal_side_mae": 0.00435,
+        "one_x_two_brier": 0.007073,
+        "one_x_two_log_loss": 0.010856,
+        "over_2_5_brier": -0.000663,
+        "over_2_5_log_loss": -0.001328,
+        "btts_brier": -0.000839,
+        "btts_log_loss": -0.001781,
+        "one_x_two_top_pick_accuracy": 0.0
+      }
+    },
+    "diagnostics": {
+      "outcome_hits": 54,
+      "process_supported_outcome_variance": 29,
+      "structural_misses": 36,
+      "context_improved_actual_outcome_probability": 63,
+      "context_improved_side_xg_mae": 60,
+      "goal_environment_dispersion": {
+        "observed_xg_total": {
+          "minimum": 1.06,
+          "maximum": 6.83,
+          "mean": 2.972185,
+          "population_sd": 1.104901
+        },
+        "baseline_predicted_xg_total": {
+          "minimum": 2.44363,
+          "maximum": 3.435874,
+          "mean": 2.914169,
+          "population_sd": 0.199201
+        },
+        "contextual_predicted_xg_total": {
+          "minimum": 2.46785,
+          "maximum": 3.475948,
+          "mean": 2.912326,
+          "population_sd": 0.201497
+        }
+      },
+      "context_adjustment_scale": {
+        "mean_absolute_side_xg_shift": 0.021735,
+        "maximum_absolute_side_xg_shift": 0.096021
+      },
+      "preferred_route_coverage": {
+        "observed": [
+          "box_pressure",
+          "high_press",
+          "set_pieces",
+          "wide_delivery"
+        ],
+        "missing": [
+          "direct_transition"
+        ],
+        "covered_routes": 4,
+        "known_routes": 5
+      },
+      "route_diagnostics": [
+        {
+          "preferred_route": "box_pressure",
+          "attack_directions": 110,
+          "movement_alignment_rate": 0.554545,
+          "mean_xg_mae_improvement": 0.000594
+        },
+        {
+          "preferred_route": "high_press",
+          "attack_directions": 26,
+          "movement_alignment_rate": 0.384615,
+          "mean_xg_mae_improvement": -0.006215
+        },
+        {
+          "preferred_route": "set_pieces",
+          "attack_directions": 100,
+          "movement_alignment_rate": 0.54,
+          "mean_xg_mae_improvement": 0.001622
+        },
+        {
+          "preferred_route": "wide_delivery",
+          "attack_directions": 2,
+          "movement_alignment_rate": 0.5,
+          "mean_xg_mae_improvement": -0.006476
+        }
+      ]
+    },
+    "pre_match_goal_coefficient_ablation": {
+      "goal_model_version": "clubalpha_goal_model_2026-08-24_v0",
+      "goal_model_trained_through": "2026-08-24",
+      "outcomes_used_to_choose_candidates": false,
+      "reconstruction_assumes_frozen_xg_was_not_clipped": true,
+      "best_side_xg_mae_candidate": "applied_conservative",
+      "candidates": [
+        {
+          "candidate": "zero_coefficient",
+          "coefficient": 0.0,
+          "side_xg_mae": 0.622216,
+          "side_xg_rmse": 0.791963,
+          "total_xg_mae": 0.819224,
+          "predicted_total_xg_distribution": {
+            "minimum": 2.892799,
+            "maximum": 2.903801,
+            "mean": 2.898985,
+            "population_sd": 0.003756
+          },
+          "reconstructed_competition_baseline": {
+            "home": 1.589013,
+            "away": 1.309971
+          }
+        },
+        {
+          "candidate": "applied_conservative",
+          "coefficient": 0.146445877,
+          "side_xg_mae": 0.597253,
+          "side_xg_rmse": 0.765856,
+          "total_xg_mae": 0.838698,
+          "predicted_total_xg_distribution": {
+            "minimum": 2.44363,
+            "maximum": 3.435874,
+            "mean": 2.914169,
+            "population_sd": 0.199201
+          },
+          "reconstructed_competition_baseline": {
+            "home": 1.589013,
+            "away": 1.309971
+          }
+        },
+        {
+          "candidate": "frozen_point_estimate",
+          "coefficient": 0.445695839,
+          "side_xg_mae": 0.696419,
+          "side_xg_rmse": 0.899295,
+          "total_xg_mae": 0.988097,
+          "predicted_total_xg_distribution": {
+            "minimum": 1.794889,
+            "maximum": 5.552758,
+            "mean": 3.122325,
+            "population_sd": 0.678914
+          },
+          "reconstructed_competition_baseline": {
+            "home": 1.589013,
+            "away": 1.309971
+          }
+        },
+        {
+          "candidate": "frozen_raw_estimate",
+          "coefficient": 0.513116594,
+          "side_xg_mae": 0.743278,
+          "side_xg_rmse": 0.975711,
+          "total_xg_mae": 1.054755,
+          "predicted_total_xg_distribution": {
+            "minimum": 1.685568,
+            "maximum": 6.318345,
+            "mean": 3.204064,
+            "population_sd": 0.820916
+          },
+          "reconstructed_competition_baseline": {
+            "home": 1.589013,
+            "away": 1.309971
+          }
+        }
+      ]
+    },
+    "league_route_beliefs": [
+      {
+        "route": "box_pressure",
+        "observations": 110,
+        "effective_evidence": 28.948204,
+        "raw_weighted_mean_log_residual": -0.044492,
+        "posterior_log_residual": -0.040314,
+        "posterior_multiplier": 0.960488,
+        "evidence_confidence": 0.906098,
+        "direction_consistency": 0.536765,
+        "direction": "within_noise",
+        "promotion_candidate": false,
+        "applied_to_forecast": false
+      },
+      {
+        "route": "high_press",
+        "observations": 26,
+        "effective_evidence": 6.366089,
+        "raw_weighted_mean_log_residual": 0.105805,
+        "posterior_log_residual": 0.071915,
+        "posterior_multiplier": 1.074564,
+        "evidence_confidence": 0.679696,
+        "direction_consistency": 0.506355,
+        "direction": "above_expected",
+        "promotion_candidate": false,
+        "applied_to_forecast": false
+      },
+      {
+        "route": "set_pieces",
+        "observations": 100,
+        "effective_evidence": 24.623605,
+        "raw_weighted_mean_log_residual": -0.178132,
+        "posterior_log_residual": -0.158786,
+        "posterior_multiplier": 0.853179,
+        "evidence_confidence": 0.891397,
+        "direction_consistency": 0.579098,
+        "direction": "below_expected",
+        "promotion_candidate": false,
+        "applied_to_forecast": false
+      },
+      {
+        "route": "wide_delivery",
+        "observations": 2,
+        "effective_evidence": 0.649462,
+        "raw_weighted_mean_log_residual": 0.18971,
+        "posterior_log_residual": 0.033761,
+        "posterior_multiplier": 1.034337,
+        "evidence_confidence": 0.177961,
+        "direction_consistency": 0.546526,
+        "direction": "within_noise",
+        "promotion_candidate": false,
+        "applied_to_forecast": false
+      }
+    ]
+  },
+  "teams": [
+    {
+      "team_id": 8678,
+      "team": "AFC Bournemouth",
+      "completed_matches": 12,
+      "beliefs": {
+        "attack_creation": {
+          "observations": 12,
+          "effective_evidence": 6.345847,
+          "raw_weighted_mean_log_residual": 0.197262,
+          "posterior_log_residual": 0.133941,
+          "posterior_multiplier": 1.143326,
+          "evidence_confidence": 0.679002,
+          "direction_consistency": 0.616674,
+          "direction": "above_expected",
+          "promotion_candidate": true,
+          "applied_to_forecast": false
+        },
+        "defensive_exposure": {
+          "observations": 12,
+          "effective_evidence": 6.345847,
+          "raw_weighted_mean_log_residual": -0.18328,
+          "posterior_log_residual": -0.124447,
+          "posterior_multiplier": 0.882985,
+          "evidence_confidence": 0.679002,
+          "direction_consistency": 0.643545,
+          "direction": "below_expected",
+          "promotion_candidate": true,
+          "applied_to_forecast": false
+        },
+        "goal_environment": {
+          "observations": 12,
+          "effective_evidence": 6.345847,
+          "raw_weighted_mean_log_residual": 0.089875,
+          "posterior_log_residual": 0.061025,
+          "posterior_multiplier": 1.062925,
+          "evidence_confidence": 0.679002,
+          "direction_consistency": 0.572112,
+          "direction": "above_expected",
+          "promotion_candidate": false,
+          "applied_to_forecast": false
+        }
+      },
+      "lineup_projection": {
+        "team_lineups": 12,
+        "mean_xi_hits_of_11": 10.178,
+        "observed_xi_hit_rate": 0.925238,
+        "posterior_xi_reliability": 0.885037,
+        "formation_accuracy": 1.0,
+        "review_required": false,
+        "review_reasons": []
+      },
+      "route_hypotheses": [
+        {
+          "route": "box_pressure",
+          "observations": 1,
+          "effective_evidence": 0.219723,
+          "raw_weighted_mean_log_residual": 0.29918,
+          "posterior_log_residual": 0.020417,
+          "posterior_multiplier": 1.020627,
+          "evidence_confidence": 0.068243,
+          "direction_consistency": 1.0,
+          "direction": "within_noise",
+          "promotion_candidate": false,
+          "applied_to_forecast": false
+        },
+        {
+          "route": "high_press",
+          "observations": 11,
+          "effective_evidence": 3.046927,
+          "raw_weighted_mean_log_residual": 0.211078,
+          "posterior_log_residual": 0.106358,
+          "posterior_multiplier": 1.11222,
+          "evidence_confidence": 0.50388,
+          "direction_consistency": 0.60638,
+          "direction": "above_expected",
+          "promotion_candidate": true,
+          "applied_to_forecast": false
+        }
+      ],
+      "finishing_variance": {
+        "goals_minus_xg_per_match": -0.445299,
+        "goals_allowed_minus_xg_allowed_per_match": -0.398617,
+        "changes_strength_beliefs": false
+      },
+      "research_flags": [],
+      "observation_match_ids": [
+        5795425,
+        5795443,
+        5795445,
+        5795455,
+        5795467,
+        5795475,
+        5795493,
+        5795495,
+        5795510,
+        5795515,
+        5795529,
+        5795535
+      ]
+    },
+    {
+      "team_id": 9825,
+      "team": "Arsenal",
+      "completed_matches": 12,
+      "beliefs": {
+        "attack_creation": {
+          "observations": 12,
+          "effective_evidence": 5.866811,
+          "raw_weighted_mean_log_residual": 0.075962,
+          "posterior_log_residual": 0.050261,
+          "posterior_multiplier": 1.051546,
+          "evidence_confidence": 0.66166,
+          "direction_consistency": 0.688984,
+          "direction": "above_expected",
+          "promotion_candidate": false,
+          "applied_to_forecast": false
+        },
+        "defensive_exposure": {
+          "observations": 12,
+          "effective_evidence": 5.866811,
+          "raw_weighted_mean_log_residual": -0.159951,
+          "posterior_log_residual": -0.105833,
+          "posterior_multiplier": 0.899575,
+          "evidence_confidence": 0.66166,
+          "direction_consistency": 0.686856,
+          "direction": "below_expected",
+          "promotion_candidate": true,
+          "applied_to_forecast": false
+        },
+        "goal_environment": {
+          "observations": 12,
+          "effective_evidence": 5.866811,
+          "raw_weighted_mean_log_residual": -0.000528,
+          "posterior_log_residual": -0.000349,
+          "posterior_multiplier": 0.999651,
+          "evidence_confidence": 0.66166,
+          "direction_consistency": 0.571723,
+          "direction": "within_noise",
+          "promotion_candidate": false,
+          "applied_to_forecast": false
+        }
+      },
+      "lineup_projection": {
+        "team_lineups": 12,
+        "mean_xi_hits_of_11": 8.737,
+        "observed_xi_hit_rate": 0.79427,
+        "posterior_xi_reliability": 0.796209,
+        "formation_accuracy": 0.917985,
+        "review_required": false,
+        "review_reasons": []
+      },
+      "route_hypotheses": [
+        {
+          "route": "box_pressure",
+          "observations": 7,
+          "effective_evidence": 2.146272,
+          "raw_weighted_mean_log_residual": 0.094451,
+          "posterior_log_residual": 0.039391,
+          "posterior_multiplier": 1.040177,
+          "evidence_confidence": 0.417054,
+          "direction_consistency": 0.629108,
+          "direction": "within_noise",
+          "promotion_candidate": false,
+          "applied_to_forecast": false
+        },
+        {
+          "route": "high_press",
+          "observations": 5,
+          "effective_evidence": 1.241276,
+          "raw_weighted_mean_log_residual": 0.129031,
+          "posterior_log_residual": 0.037763,
+          "posterior_multiplier": 1.038485,
+          "evidence_confidence": 0.292666,
+          "direction_consistency": 0.875668,
+          "direction": "within_noise",
+          "promotion_candidate": false,
+          "applied_to_forecast": false
+        }
+      ],
+      "finishing_variance": {
+        "goals_minus_xg_per_match": -0.300567,
+        "goals_allowed_minus_xg_allowed_per_match": -0.091291,
+        "changes_strength_beliefs": false
+      },
+      "research_flags": [],
+      "observation_match_ids": [
+        5795426,
+        5795435,
+        5795453,
+        5795457,
+        5795465,
+        5795483,
+        5795485,
+        5795501,
+        5795505,
+        5795523,
+        5795525,
+        5795537
+      ]
+    },
+    {
+      "team_id": 10252,
+      "team": "Aston Villa",
+      "completed_matches": 12,
+      "beliefs": {
+        "attack_creation": {
+          "observations": 12,
+          "effective_evidence": 6.050162,
+          "raw_weighted_mean_log_residual": 0.005073,
+          "posterior_log_residual": 0.003391,
+          "posterior_multiplier": 1.003397,
+          "evidence_confidence": 0.668514,
+          "direction_consistency": 0.716144,
+          "direction": "within_noise",
+          "promotion_candidate": false,
+          "applied_to_forecast": false
+        },
+        "defensive_exposure": {
+          "observations": 12,
+          "effective_evidence": 6.050162,
+          "raw_weighted_mean_log_residual": -0.102849,
+          "posterior_log_residual": -0.068756,
+          "posterior_multiplier": 0.933554,
+          "evidence_confidence": 0.668514,
+          "direction_consistency": 0.554938,
+          "direction": "below_expected",
+          "promotion_candidate": false,
+          "applied_to_forecast": false
+        },
+        "goal_environment": {
+          "observations": 12,
+          "effective_evidence": 6.050162,
+          "raw_weighted_mean_log_residual": -0.000351,
+          "posterior_log_residual": -0.000235,
+          "posterior_multiplier": 0.999765,
+          "evidence_confidence": 0.668514,
+          "direction_consistency": 0.645901,
+          "direction": "within_noise",
+          "promotion_candidate": false,
+          "applied_to_forecast": false
+        }
+      },
+      "lineup_projection": {
+        "team_lineups": 12,
+        "mean_xi_hits_of_11": 9.289,
+        "observed_xi_hit_rate": 0.844492,
+        "posterior_xi_reliability": 0.829743,
+        "formation_accuracy": 1.0,
+        "review_required": false,
+        "review_reasons": []
+      },
+      "route_hypotheses": [
+        {
+          "route": "box_pressure",
+          "observations": 4,
+          "effective_evidence": 1.062159,
+          "raw_weighted_mean_log_residual": 0.050421,
+          "posterior_log_residual": 0.013184,
+          "posterior_multiplier": 1.013271,
+          "evidence_confidence": 0.261476,
+          "direction_consistency": 0.70803,
+          "direction": "within_noise",
+          "promotion_candidate": false,
+          "applied_to_forecast": false
+        },
+        {
+          "route": "set_pieces",
+          "observations": 8,
+          "effective_evidence": 1.92742,
+          "raw_weighted_mean_log_residual": -0.094886,
+          "posterior_log_residual": -0.037116,
+          "posterior_multiplier": 0.963565,
+          "evidence_confidence": 0.391162,
+          "direction_consistency": 0.655988,
+          "direction": "within_noise",
+          "promotion_candidate": false,
+          "applied_to_forecast": false
+        }
+      ],
+      "finishing_variance": {
+        "goals_minus_xg_per_match": -0.006639,
+        "goals_allowed_minus_xg_allowed_per_match": -0.179718,
+        "changes_strength_beliefs": false
+      },
+      "research_flags": [],
+      "observation_match_ids": [
+        5795426,
+        5795440,
+        5795446,
+        5795464,
+        5795466,
+        5795482,
+        5795486,
+        5795496,
+        5795512,
+        5795516,
+        5795530,
+        5795536
+      ]
+    },
+    {
+      "team_id": 9937,
+      "team": "Brentford",
+      "completed_matches": 12,
+      "beliefs": {
+        "attack_creation": {
+          "observations": 12,
+          "effective_evidence": 6.035562,
+          "raw_weighted_mean_log_residual": -0.092944,
+          "posterior_log_residual": -0.062085,
+          "posterior_multiplier": 0.939803,
+          "evidence_confidence": 0.667979,
+          "direction_consistency": 0.57843,
+          "direction": "below_expected",
+          "promotion_candidate": false,
+          "applied_to_forecast": false
+        },
+        "defensive_exposure": {
+          "observations": 12,
+          "effective_evidence": 6.035562,
+          "raw_weighted_mean_log_residual": 0.036132,
+          "posterior_log_residual": 0.024135,
+          "posterior_multiplier": 1.024429,
+          "evidence_confidence": 0.667979,
+          "direction_consistency": 0.707078,
+          "direction": "within_noise",
+          "promotion_candidate": false,
+          "applied_to_forecast": false
+        },
+        "goal_environment": {
+          "observations": 12,
+          "effective_evidence": 6.035562,
+          "raw_weighted_mean_log_residual": 0.0686,
+          "posterior_log_residual": 0.045823,
+          "posterior_multiplier": 1.046889,
+          "evidence_confidence": 0.667979,
+          "direction_consistency": 0.64727,
+          "direction": "within_noise",
+          "promotion_candidate": false,
+          "applied_to_forecast": false
+        }
+      },
+      "lineup_projection": {
+        "team_lineups": 12,
+        "mean_xi_hits_of_11": 9.193,
+        "observed_xi_hit_rate": 0.835743,
+        "posterior_xi_reliability": 0.823875,
+        "formation_accuracy": 0.844264,
+        "review_required": false,
+        "review_reasons": []
+      },
+      "route_hypotheses": [
+        {
+          "route": "set_pieces",
+          "observations": 12,
+          "effective_evidence": 4.009583,
+          "raw_weighted_mean_log_residual": -0.080195,
+          "posterior_log_residual": -0.045873,
+          "posterior_multiplier": 0.955163,
+          "evidence_confidence": 0.572014,
+          "direction_consistency": 0.597207,
+          "direction": "within_noise",
+          "promotion_candidate": false,
+          "applied_to_forecast": false
+        }
+      ],
+      "finishing_variance": {
+        "goals_minus_xg_per_match": 0.450208,
+        "goals_allowed_minus_xg_allowed_per_match": -0.901501,
+        "changes_strength_beliefs": false
+      },
+      "research_flags": [],
+      "observation_match_ids": [
+        5795430,
+        5795436,
+        5795445,
+        5795456,
+        5795466,
+        5795476,
+        5795490,
+        5795497,
+        5795506,
+        5795517,
+        5795532,
+        5795537
+      ]
+    },
+    {
+      "team_id": 10204,
+      "team": "Brighton & Hove Albion",
+      "completed_matches": 12,
+      "beliefs": {
+        "attack_creation": {
+          "observations": 12,
+          "effective_evidence": 6.154907,
+          "raw_weighted_mean_log_residual": 0.011946,
+          "posterior_log_residual": 0.008032,
+          "posterior_multiplier": 1.008064,
+          "evidence_confidence": 0.672307,
+          "direction_consistency": 0.711882,
+          "direction": "within_noise",
+          "promotion_candidate": false,
+          "applied_to_forecast": false
+        },
+        "defensive_exposure": {
+          "observations": 12,
+          "effective_evidence": 6.154907,
+          "raw_weighted_mean_log_residual": -0.083901,
+          "posterior_log_residual": -0.056407,
+          "posterior_multiplier": 0.945154,
+          "evidence_confidence": 0.672307,
+          "direction_consistency": 0.754459,
+          "direction": "below_expected",
+          "promotion_candidate": false,
+          "applied_to_forecast": false
+        },
+        "goal_environment": {
+          "observations": 12,
+          "effective_evidence": 6.154907,
+          "raw_weighted_mean_log_residual": -0.010154,
+          "posterior_log_residual": -0.006827,
+          "posterior_multiplier": 0.993197,
+          "evidence_confidence": 0.672307,
+          "direction_consistency": 0.707801,
+          "direction": "within_noise",
+          "promotion_candidate": false,
+          "applied_to_forecast": false
+        }
+      },
+      "lineup_projection": {
+        "team_lineups": 12,
+        "mean_xi_hits_of_11": 9.565,
+        "observed_xi_hit_rate": 0.869585,
+        "posterior_xi_reliability": 0.846783,
+        "formation_accuracy": 1.0,
+        "review_required": false,
+        "review_reasons": []
+      },
+      "route_hypotheses": [
+        {
+          "route": "box_pressure",
+          "observations": 2,
+          "effective_evidence": 0.201483,
+          "raw_weighted_mean_log_residual": 0.372364,
+          "posterior_log_residual": 0.023434,
+          "posterior_multiplier": 1.023711,
+          "evidence_confidence": 0.062934,
+          "direction_consistency": 1.0,
+          "direction": "within_noise",
+          "promotion_candidate": false,
+          "applied_to_forecast": false
+        },
+        {
+          "route": "high_press",
+          "observations": 10,
+          "effective_evidence": 2.077886,
+          "raw_weighted_mean_log_residual": -0.062437,
+          "posterior_log_residual": -0.02555,
+          "posterior_multiplier": 0.974774,
+          "evidence_confidence": 0.409203,
+          "direction_consistency": 0.860936,
+          "direction": "within_noise",
+          "promotion_candidate": false,
+          "applied_to_forecast": false
+        }
+      ],
+      "finishing_variance": {
+        "goals_minus_xg_per_match": -0.34774,
+        "goals_allowed_minus_xg_allowed_per_match": -0.593993,
+        "changes_strength_beliefs": false
+      },
+      "research_flags": [],
+      "observation_match_ids": [
+        5795427,
+        5795437,
+        5795448,
+        5795457,
+        5795474,
+        5795477,
+        5795492,
+        5795502,
+        5795506,
+        5795520,
+        5795526,
+        5795535
+      ]
+    },
+    {
+      "team_id": 8455,
+      "team": "Chelsea",
+      "completed_matches": 12,
+      "beliefs": {
+        "attack_creation": {
+          "observations": 12,
+          "effective_evidence": 5.75055,
+          "raw_weighted_mean_log_residual": -0.314333,
+          "posterior_log_residual": -0.206569,
+          "posterior_multiplier": 0.813371,
+          "evidence_confidence": 0.657164,
+          "direction_consistency": 0.799176,
+          "direction": "below_expected",
+          "promotion_candidate": true,
+          "applied_to_forecast": false
+        },
+        "defensive_exposure": {
+          "observations": 12,
+          "effective_evidence": 5.75055,
+          "raw_weighted_mean_log_residual": -0.022815,
+          "posterior_log_residual": -0.014993,
+          "posterior_multiplier": 0.985118,
+          "evidence_confidence": 0.657164,
+          "direction_consistency": 0.644163,
+          "direction": "within_noise",
+          "promotion_candidate": false,
+          "applied_to_forecast": false
+        },
+        "goal_environment": {
+          "observations": 12,
+          "effective_evidence": 5.75055,
+          "raw_weighted_mean_log_residual": -0.0879,
+          "posterior_log_residual": -0.057764,
+          "posterior_multiplier": 0.943872,
+          "evidence_confidence": 0.657164,
+          "direction_consistency": 0.607243,
+          "direction": "below_expected",
+          "promotion_candidate": false,
+          "applied_to_forecast": false
+        }
+      },
+      "lineup_projection": {
+        "team_lineups": 12,
+        "mean_xi_hits_of_11": 8.35,
+        "observed_xi_hit_rate": 0.759129,
+        "posterior_xi_reliability": 0.773141,
+        "formation_accuracy": 0.563405,
+        "review_required": true,
+        "review_reasons": [
+          "formation_accuracy"
+        ]
+      },
+      "route_hypotheses": [
+        {
+          "route": "box_pressure",
+          "observations": 12,
+          "effective_evidence": 3.003907,
+          "raw_weighted_mean_log_residual": -0.290809,
+          "posterior_log_residual": -0.145499,
+          "posterior_multiplier": 0.864591,
+          "evidence_confidence": 0.500325,
+          "direction_consistency": 0.769863,
+          "direction": "below_expected",
+          "promotion_candidate": true,
+          "applied_to_forecast": false
+        }
+      ],
+      "finishing_variance": {
+        "goals_minus_xg_per_match": 0.361647,
+        "goals_allowed_minus_xg_allowed_per_match": 0.197401,
+        "changes_strength_beliefs": false
+      },
+      "research_flags": [
+        "lineup_projection_review"
+      ],
+      "observation_match_ids": [
+        5795427,
+        5795435,
+        5795447,
+        5795456,
+        5795467,
+        5795478,
+        5795487,
+        5795498,
+        5795514,
+        5795518,
+        5795533,
+        5795538
+      ]
+    },
+    {
+      "team_id": 8669,
+      "team": "Coventry City",
+      "completed_matches": 12,
+      "beliefs": {
+        "attack_creation": {
+          "observations": 12,
+          "effective_evidence": 5.7809,
+          "raw_weighted_mean_log_residual": -0.187537,
+          "posterior_log_residual": -0.123465,
+          "posterior_multiplier": 0.883853,
+          "evidence_confidence": 0.658349,
+          "direction_consistency": 0.592359,
+          "direction": "below_expected",
+          "promotion_candidate": false,
+          "applied_to_forecast": false
+        },
+        "defensive_exposure": {
+          "observations": 12,
+          "effective_evidence": 5.7809,
+          "raw_weighted_mean_log_residual": -0.017277,
+          "posterior_log_residual": -0.011374,
+          "posterior_multiplier": 0.98869,
+          "evidence_confidence": 0.658349,
+          "direction_consistency": 0.530075,
+          "direction": "within_noise",
+          "promotion_candidate": false,
+          "applied_to_forecast": false
+        },
+        "goal_environment": {
+          "observations": 12,
+          "effective_evidence": 5.7809,
+          "raw_weighted_mean_log_residual": -0.061982,
+          "posterior_log_residual": -0.040806,
+          "posterior_multiplier": 0.960016,
+          "evidence_confidence": 0.658349,
+          "direction_consistency": 0.557962,
+          "direction": "within_noise",
+          "promotion_candidate": false,
+          "applied_to_forecast": false
+        }
+      },
+      "lineup_projection": {
+        "team_lineups": 12,
+        "mean_xi_hits_of_11": 8.451,
+        "observed_xi_hit_rate": 0.768254,
+        "posterior_xi_reliability": 0.7791,
+        "formation_accuracy": 0.721103,
+        "review_required": false,
+        "review_reasons": []
+      },
+      "route_hypotheses": [
+        {
+          "route": "box_pressure",
+          "observations": 1,
+          "effective_evidence": 0.282912,
+          "raw_weighted_mean_log_residual": 0.208434,
+          "posterior_log_residual": 0.017962,
+          "posterior_multiplier": 1.018125,
+          "evidence_confidence": 0.086177,
+          "direction_consistency": 1.0,
+          "direction": "within_noise",
+          "promotion_candidate": false,
+          "applied_to_forecast": false
+        },
+        {
+          "route": "set_pieces",
+          "observations": 11,
+          "effective_evidence": 2.022334,
+          "raw_weighted_mean_log_residual": -0.255984,
+          "posterior_log_residual": -0.103077,
+          "posterior_multiplier": 0.902058,
+          "evidence_confidence": 0.402668,
+          "direction_consistency": 0.695332,
+          "direction": "below_expected",
+          "promotion_candidate": false,
+          "applied_to_forecast": false
+        }
+      ],
+      "finishing_variance": {
+        "goals_minus_xg_per_match": 0.217433,
+        "goals_allowed_minus_xg_allowed_per_match": 0.181179,
+        "changes_strength_beliefs": false
+      },
+      "research_flags": [],
+      "observation_match_ids": [
+        5795428,
+        5795442,
+        5795448,
+        5795463,
+        5795468,
+        5795484,
+        5795488,
+        5795499,
+        5795508,
+        5795519,
+        5795531,
+        5795539
+      ]
+    },
+    {
+      "team_id": 9826,
+      "team": "Crystal Palace",
+      "completed_matches": 12,
+      "beliefs": {
+        "attack_creation": {
+          "observations": 12,
+          "effective_evidence": 5.730478,
+          "raw_weighted_mean_log_residual": -0.19198,
+          "posterior_log_residual": -0.126011,
+          "posterior_multiplier": 0.881605,
+          "evidence_confidence": 0.656376,
+          "direction_consistency": 0.662723,
+          "direction": "below_expected",
+          "promotion_candidate": true,
+          "applied_to_forecast": false
+        },
+        "defensive_exposure": {
+          "observations": 12,
+          "effective_evidence": 5.730478,
+          "raw_weighted_mean_log_residual": 0.151243,
+          "posterior_log_residual": 0.099272,
+          "posterior_multiplier": 1.104367,
+          "evidence_confidence": 0.656376,
+          "direction_consistency": 0.507366,
+          "direction": "above_expected",
+          "promotion_candidate": false,
+          "applied_to_forecast": false
+        },
+        "goal_environment": {
+          "observations": 12,
+          "effective_evidence": 5.730478,
+          "raw_weighted_mean_log_residual": 0.052949,
+          "posterior_log_residual": 0.034754,
+          "posterior_multiplier": 1.035365,
+          "evidence_confidence": 0.656376,
+          "direction_consistency": 0.567298,
+          "direction": "within_noise",
+          "promotion_candidate": false,
+          "applied_to_forecast": false
+        }
+      },
+      "lineup_projection": {
+        "team_lineups": 12,
+        "mean_xi_hits_of_11": 8.137,
+        "observed_xi_hit_rate": 0.739706,
+        "posterior_xi_reliability": 0.760424,
+        "formation_accuracy": 0.540162,
+        "review_required": true,
+        "review_reasons": [
+          "starting_xi_accuracy",
+          "formation_accuracy"
+        ]
+      },
+      "route_hypotheses": [
+        {
+          "route": "set_pieces",
+          "observations": 12,
+          "effective_evidence": 3.010298,
+          "raw_weighted_mean_log_residual": -0.223292,
+          "posterior_log_residual": -0.111838,
+          "posterior_multiplier": 0.89419,
+          "evidence_confidence": 0.500857,
+          "direction_consistency": 0.661898,
+          "direction": "below_expected",
+          "promotion_candidate": true,
+          "applied_to_forecast": false
+        }
+      ],
+      "finishing_variance": {
+        "goals_minus_xg_per_match": -0.14189,
+        "goals_allowed_minus_xg_allowed_per_match": 0.477397,
+        "changes_strength_beliefs": false
+      },
+      "research_flags": [
+        "lineup_projection_review"
+      ],
+      "observation_match_ids": [
+        5795429,
+        5795439,
+        5795449,
+        5795460,
+        5795469,
+        5795477,
+        5795489,
+        5795504,
+        5795507,
+        5795519,
+        5795527,
+        5795538
+      ]
+    },
+    {
+      "team_id": 8668,
+      "team": "Everton",
+      "completed_matches": 12,
+      "beliefs": {
+        "attack_creation": {
+          "observations": 12,
+          "effective_evidence": 6.056299,
+          "raw_weighted_mean_log_residual": -0.240997,
+          "posterior_log_residual": -0.161164,
+          "posterior_multiplier": 0.851152,
+          "evidence_confidence": 0.668739,
+          "direction_consistency": 0.599177,
+          "direction": "below_expected",
+          "promotion_candidate": false,
+          "applied_to_forecast": false
+        },
+        "defensive_exposure": {
+          "observations": 12,
+          "effective_evidence": 6.056299,
+          "raw_weighted_mean_log_residual": 0.054046,
+          "posterior_log_residual": 0.036142,
+          "posterior_multiplier": 1.036803,
+          "evidence_confidence": 0.668739,
+          "direction_consistency": 0.818957,
+          "direction": "within_noise",
+          "promotion_candidate": false,
+          "applied_to_forecast": false
+        },
+        "goal_environment": {
+          "observations": 12,
+          "effective_evidence": 6.056299,
+          "raw_weighted_mean_log_residual": -0.008936,
+          "posterior_log_residual": -0.005976,
+          "posterior_multiplier": 0.994042,
+          "evidence_confidence": 0.668739,
+          "direction_consistency": 0.535935,
+          "direction": "within_noise",
+          "promotion_candidate": false,
+          "applied_to_forecast": false
+        }
+      },
+      "lineup_projection": {
+        "team_lineups": 12,
+        "mean_xi_hits_of_11": 9.206,
+        "observed_xi_hit_rate": 0.836875,
+        "posterior_xi_reliability": 0.82466,
+        "formation_accuracy": 0.95543,
+        "review_required": false,
+        "review_reasons": []
+      },
+      "route_hypotheses": [
+        {
+          "route": "box_pressure",
+          "observations": 7,
+          "effective_evidence": 1.255838,
+          "raw_weighted_mean_log_residual": -0.061983,
+          "posterior_log_residual": -0.01829,
+          "posterior_multiplier": 0.981876,
+          "evidence_confidence": 0.295086,
+          "direction_consistency": 0.552563,
+          "direction": "within_noise",
+          "promotion_candidate": false,
+          "applied_to_forecast": false
+        },
+        {
+          "route": "set_pieces",
+          "observations": 5,
+          "effective_evidence": 2.024274,
+          "raw_weighted_mean_log_residual": -0.48066,
+          "posterior_log_residual": -0.193657,
+          "posterior_multiplier": 0.82394,
+          "evidence_confidence": 0.402899,
+          "direction_consistency": 0.782136,
+          "direction": "below_expected",
+          "promotion_candidate": false,
+          "applied_to_forecast": false
+        }
+      ],
+      "finishing_variance": {
+        "goals_minus_xg_per_match": -0.279088,
+        "goals_allowed_minus_xg_allowed_per_match": 0.001354,
+        "changes_strength_beliefs": false
+      },
+      "research_flags": [],
+      "observation_match_ids": [
+        5795425,
+        5795438,
+        5795454,
+        5795458,
+        5795470,
+        5795478,
+        5795485,
+        5795503,
+        5795508,
+        5795517,
+        5795528,
+        5795536
+      ]
+    },
+    {
+      "team_id": 9879,
+      "team": "Fulham",
+      "completed_matches": 11,
+      "beliefs": {
+        "attack_creation": {
+          "observations": 11,
+          "effective_evidence": 5.195725,
+          "raw_weighted_mean_log_residual": -0.11873,
+          "posterior_log_residual": -0.075269,
+          "posterior_multiplier": 0.927494,
+          "evidence_confidence": 0.633956,
+          "direction_consistency": 0.543167,
+          "direction": "below_expected",
+          "promotion_candidate": false,
+          "applied_to_forecast": false
+        },
+        "defensive_exposure": {
+          "observations": 11,
+          "effective_evidence": 5.195725,
+          "raw_weighted_mean_log_residual": -0.164855,
+          "posterior_log_residual": -0.104511,
+          "posterior_multiplier": 0.900765,
+          "evidence_confidence": 0.633956,
+          "direction_consistency": 0.632769,
+          "direction": "below_expected",
+          "promotion_candidate": true,
+          "applied_to_forecast": false
+        },
+        "goal_environment": {
+          "observations": 11,
+          "effective_evidence": 5.195725,
+          "raw_weighted_mean_log_residual": -0.1062,
+          "posterior_log_residual": -0.067326,
+          "posterior_multiplier": 0.93489,
+          "evidence_confidence": 0.633956,
+          "direction_consistency": 0.576802,
+          "direction": "below_expected",
+          "promotion_candidate": false,
+          "applied_to_forecast": false
+        }
+      },
+      "lineup_projection": {
+        "team_lineups": 11,
+        "mean_xi_hits_of_11": 9.493,
+        "observed_xi_hit_rate": 0.863001,
+        "posterior_xi_reliability": 0.83994,
+        "formation_accuracy": 0.861831,
+        "review_required": false,
+        "review_reasons": []
+      },
+      "route_hypotheses": [
+        {
+          "route": "box_pressure",
+          "observations": 9,
+          "effective_evidence": 2.37493,
+          "raw_weighted_mean_log_residual": -0.155763,
+          "posterior_log_residual": -0.068824,
+          "posterior_multiplier": 0.933491,
+          "evidence_confidence": 0.441853,
+          "direction_consistency": 0.544746,
+          "direction": "below_expected",
+          "promotion_candidate": false,
+          "applied_to_forecast": false
+        },
+        {
+          "route": "set_pieces",
+          "observations": 2,
+          "effective_evidence": 0.326399,
+          "raw_weighted_mean_log_residual": 0.124127,
+          "posterior_log_residual": 0.01218,
+          "posterior_multiplier": 1.012254,
+          "evidence_confidence": 0.098124,
+          "direction_consistency": 0.525032,
+          "direction": "within_noise",
+          "promotion_candidate": false,
+          "applied_to_forecast": false
+        }
+      ],
+      "finishing_variance": {
+        "goals_minus_xg_per_match": -0.377358,
+        "goals_allowed_minus_xg_allowed_per_match": -0.296221,
+        "changes_strength_beliefs": false
+      },
+      "research_flags": [],
+      "observation_match_ids": [
+        5795433,
+        5795439,
+        5795451,
+        5795459,
+        5795471,
+        5795479,
+        5795488,
+        5795496,
+        5795509,
+        5795522,
+        5795529
+      ]
+    },
+    {
+      "team_id": 8667,
+      "team": "Hull City",
+      "completed_matches": 12,
+      "beliefs": {
+        "attack_creation": {
+          "observations": 12,
+          "effective_evidence": 5.924382,
+          "raw_weighted_mean_log_residual": -0.130304,
+          "posterior_log_residual": -0.086502,
+          "posterior_multiplier": 0.917134,
+          "evidence_confidence": 0.663842,
+          "direction_consistency": 0.5149,
+          "direction": "below_expected",
+          "promotion_candidate": false,
+          "applied_to_forecast": false
+        },
+        "defensive_exposure": {
+          "observations": 12,
+          "effective_evidence": 5.924382,
+          "raw_weighted_mean_log_residual": -0.142193,
+          "posterior_log_residual": -0.094394,
+          "posterior_multiplier": 0.909924,
+          "evidence_confidence": 0.663842,
+          "direction_consistency": 0.684055,
+          "direction": "below_expected",
+          "promotion_candidate": true,
+          "applied_to_forecast": false
+        },
+        "goal_environment": {
+          "observations": 12,
+          "effective_evidence": 5.924382,
+          "raw_weighted_mean_log_residual": -0.103497,
+          "posterior_log_residual": -0.068706,
+          "posterior_multiplier": 0.933601,
+          "evidence_confidence": 0.663842,
+          "direction_consistency": 0.530663,
+          "direction": "below_expected",
+          "promotion_candidate": false,
+          "applied_to_forecast": false
+        }
+      },
+      "lineup_projection": {
+        "team_lineups": 12,
+        "mean_xi_hits_of_11": 8.797,
+        "observed_xi_hit_rate": 0.799683,
+        "posterior_xi_reliability": 0.79979,
+        "formation_accuracy": 0.360482,
+        "review_required": true,
+        "review_reasons": [
+          "formation_accuracy"
+        ]
+      },
+      "route_hypotheses": [
+        {
+          "route": "box_pressure",
+          "observations": 1,
+          "effective_evidence": 0.17118,
+          "raw_weighted_mean_log_residual": -0.576644,
+          "posterior_log_residual": -0.031127,
+          "posterior_multiplier": 0.969352,
+          "evidence_confidence": 0.05398,
+          "direction_consistency": 1.0,
+          "direction": "within_noise",
+          "promotion_candidate": false,
+          "applied_to_forecast": false
+        },
+        {
+          "route": "set_pieces",
+          "observations": 9,
+          "effective_evidence": 1.33867,
+          "raw_weighted_mean_log_residual": -0.21354,
+          "posterior_log_residual": -0.065886,
+          "posterior_multiplier": 0.936237,
+          "evidence_confidence": 0.308544,
+          "direction_consistency": 0.574927,
+          "direction": "below_expected",
+          "promotion_candidate": false,
+          "applied_to_forecast": false
+        },
+        {
+          "route": "wide_delivery",
+          "observations": 2,
+          "effective_evidence": 0.649462,
+          "raw_weighted_mean_log_residual": 0.18971,
+          "posterior_log_residual": 0.033761,
+          "posterior_multiplier": 1.034337,
+          "evidence_confidence": 0.177961,
+          "direction_consistency": 0.546526,
+          "direction": "within_noise",
+          "promotion_candidate": false,
+          "applied_to_forecast": false
+        }
+      ],
+      "finishing_variance": {
+        "goals_minus_xg_per_match": 0.166524,
+        "goals_allowed_minus_xg_allowed_per_match": -0.21984,
+        "changes_strength_beliefs": false
+      },
+      "research_flags": [
+        "lineup_projection_review"
+      ],
+      "observation_match_ids": [
+        5795428,
+        5795440,
+        5795447,
+        5795462,
+        5795470,
+        5795479,
+        5795490,
+        5795500,
+        5795505,
+        5795520,
+        5795527,
+        5795540
+      ]
+    },
+    {
+      "team_id": 9902,
+      "team": "Ipswich Town",
+      "completed_matches": 12,
+      "beliefs": {
+        "attack_creation": {
+          "observations": 12,
+          "effective_evidence": 5.964162,
+          "raw_weighted_mean_log_residual": -0.261753,
+          "posterior_log_residual": -0.174153,
+          "posterior_multiplier": 0.840168,
+          "evidence_confidence": 0.665334,
+          "direction_consistency": 0.79642,
+          "direction": "below_expected",
+          "promotion_candidate": true,
+          "applied_to_forecast": false
+        },
+        "defensive_exposure": {
+          "observations": 12,
+          "effective_evidence": 5.964162,
+          "raw_weighted_mean_log_residual": 0.153299,
+          "posterior_log_residual": 0.101995,
+          "posterior_multiplier": 1.107378,
+          "evidence_confidence": 0.665334,
+          "direction_consistency": 0.813875,
+          "direction": "above_expected",
+          "promotion_candidate": true,
+          "applied_to_forecast": false
+        },
+        "goal_environment": {
+          "observations": 12,
+          "effective_evidence": 5.964162,
+          "raw_weighted_mean_log_residual": 0.018782,
+          "posterior_log_residual": 0.012496,
+          "posterior_multiplier": 1.012575,
+          "evidence_confidence": 0.665334,
+          "direction_consistency": 0.669789,
+          "direction": "within_noise",
+          "promotion_candidate": false,
+          "applied_to_forecast": false
+        }
+      },
+      "lineup_projection": {
+        "team_lineups": 12,
+        "mean_xi_hits_of_11": 9.146,
+        "observed_xi_hit_rate": 0.831423,
+        "posterior_xi_reliability": 0.820907,
+        "formation_accuracy": 0.926099,
+        "review_required": false,
+        "review_reasons": []
+      },
+      "route_hypotheses": [
+        {
+          "route": "box_pressure",
+          "observations": 12,
+          "effective_evidence": 2.21427,
+          "raw_weighted_mean_log_residual": -0.257684,
+          "posterior_log_residual": -0.109427,
+          "posterior_multiplier": 0.896348,
+          "evidence_confidence": 0.424656,
+          "direction_consistency": 0.773404,
+          "direction": "below_expected",
+          "promotion_candidate": false,
+          "applied_to_forecast": false
+        }
+      ],
+      "finishing_variance": {
+        "goals_minus_xg_per_match": 0.047335,
+        "goals_allowed_minus_xg_allowed_per_match": -0.142388,
+        "changes_strength_beliefs": false
+      },
+      "research_flags": [],
+      "observation_match_ids": [
+        5795432,
+        5795441,
+        5795449,
+        5795458,
+        5795471,
+        5795481,
+        5795491,
+        5795500,
+        5795510,
+        5795524,
+        5795530,
+        5795539
+      ]
+    },
+    {
+      "team_id": 8463,
+      "team": "Leeds United",
+      "completed_matches": 12,
+      "beliefs": {
+        "attack_creation": {
+          "observations": 12,
+          "effective_evidence": 6.156733,
+          "raw_weighted_mean_log_residual": 0.003208,
+          "posterior_log_residual": 0.002157,
+          "posterior_multiplier": 1.002159,
+          "evidence_confidence": 0.672372,
+          "direction_consistency": 0.542856,
+          "direction": "within_noise",
+          "promotion_candidate": false,
+          "applied_to_forecast": false
+        },
+        "defensive_exposure": {
+          "observations": 12,
+          "effective_evidence": 6.156733,
+          "raw_weighted_mean_log_residual": -0.363491,
+          "posterior_log_residual": -0.244401,
+          "posterior_multiplier": 0.783174,
+          "evidence_confidence": 0.672372,
+          "direction_consistency": 0.893414,
+          "direction": "below_expected",
+          "promotion_candidate": true,
+          "applied_to_forecast": false
+        },
+        "goal_environment": {
+          "observations": 12,
+          "effective_evidence": 6.156733,
+          "raw_weighted_mean_log_residual": -0.098744,
+          "posterior_log_residual": -0.066393,
+          "posterior_multiplier": 0.935763,
+          "evidence_confidence": 0.672372,
+          "direction_consistency": 0.56373,
+          "direction": "below_expected",
+          "promotion_candidate": false,
+          "applied_to_forecast": false
+        }
+      },
+      "lineup_projection": {
+        "team_lineups": 12,
+        "mean_xi_hits_of_11": 9.633,
+        "observed_xi_hit_rate": 0.875718,
+        "posterior_xi_reliability": 0.850911,
+        "formation_accuracy": 0.72826,
+        "review_required": false,
+        "review_reasons": []
+      },
+      "route_hypotheses": [
+        {
+          "route": "set_pieces",
+          "observations": 12,
+          "effective_evidence": 2.658058,
+          "raw_weighted_mean_log_residual": -0.048258,
+          "posterior_log_residual": -0.022671,
+          "posterior_multiplier": 0.977584,
+          "evidence_confidence": 0.469783,
+          "direction_consistency": 0.601636,
+          "direction": "within_noise",
+          "promotion_candidate": false,
+          "applied_to_forecast": false
+        }
+      ],
+      "finishing_variance": {
+        "goals_minus_xg_per_match": -0.160425,
+        "goals_allowed_minus_xg_allowed_per_match": -0.089735,
+        "changes_strength_beliefs": false
+      },
+      "research_flags": [],
+      "observation_match_ids": [
+        5795430,
+        5795437,
+        5795450,
+        5795460,
+        5795465,
+        5795480,
+        5795494,
+        5795495,
+        5795511,
+        5795518,
+        5795531,
+        5795542
+      ]
+    },
+    {
+      "team_id": 8650,
+      "team": "Liverpool",
+      "completed_matches": 12,
+      "beliefs": {
+        "attack_creation": {
+          "observations": 12,
+          "effective_evidence": 6.033301,
+          "raw_weighted_mean_log_residual": 0.144169,
+          "posterior_log_residual": 0.09629,
+          "posterior_multiplier": 1.101078,
+          "evidence_confidence": 0.667895,
+          "direction_consistency": 0.677851,
+          "direction": "above_expected",
+          "promotion_candidate": true,
+          "applied_to_forecast": false
+        },
+        "defensive_exposure": {
+          "observations": 12,
+          "effective_evidence": 6.033301,
+          "raw_weighted_mean_log_residual": -0.271438,
+          "posterior_log_residual": -0.181292,
+          "posterior_multiplier": 0.834192,
+          "evidence_confidence": 0.667895,
+          "direction_consistency": 0.858008,
+          "direction": "below_expected",
+          "promotion_candidate": true,
+          "applied_to_forecast": false
+        },
+        "goal_environment": {
+          "observations": 12,
+          "effective_evidence": 6.033301,
+          "raw_weighted_mean_log_residual": 0.010148,
+          "posterior_log_residual": 0.006778,
+          "posterior_multiplier": 1.006801,
+          "evidence_confidence": 0.667895,
+          "direction_consistency": 0.590916,
+          "direction": "within_noise",
+          "promotion_candidate": false,
+          "applied_to_forecast": false
+        }
+      },
+      "lineup_projection": {
+        "team_lineups": 12,
+        "mean_xi_hits_of_11": 9.124,
+        "observed_xi_hit_rate": 0.829497,
+        "posterior_xi_reliability": 0.819701,
+        "formation_accuracy": 1.0,
+        "review_required": false,
+        "review_reasons": []
+      },
+      "route_hypotheses": [
+        {
+          "route": "box_pressure",
+          "observations": 12,
+          "effective_evidence": 3.482282,
+          "raw_weighted_mean_log_residual": 0.158391,
+          "posterior_log_residual": 0.085088,
+          "posterior_multiplier": 1.088813,
+          "evidence_confidence": 0.5372,
+          "direction_consistency": 0.695055,
+          "direction": "above_expected",
+          "promotion_candidate": true,
+          "applied_to_forecast": false
+        }
+      ],
+      "finishing_variance": {
+        "goals_minus_xg_per_match": -0.267855,
+        "goals_allowed_minus_xg_allowed_per_match": -0.267918,
+        "changes_strength_beliefs": false
+      },
+      "research_flags": [],
+      "observation_match_ids": [
+        5795431,
+        5795441,
+        5795451,
+        5795455,
+        5795472,
+        5795476,
+        5795492,
+        5795501,
+        5795507,
+        5795521,
+        5795528,
+        5795541
+      ]
+    },
+    {
+      "team_id": 8456,
+      "team": "Manchester City",
+      "completed_matches": 12,
+      "beliefs": {
+        "attack_creation": {
+          "observations": 12,
+          "effective_evidence": 5.943433,
+          "raw_weighted_mean_log_residual": -0.075852,
+          "posterior_log_residual": -0.050408,
+          "posterior_multiplier": 0.950841,
+          "evidence_confidence": 0.664558,
+          "direction_consistency": 0.749511,
+          "direction": "below_expected",
+          "promotion_candidate": false,
+          "applied_to_forecast": false
+        },
+        "defensive_exposure": {
+          "observations": 12,
+          "effective_evidence": 5.943433,
+          "raw_weighted_mean_log_residual": -0.212305,
+          "posterior_log_residual": -0.141089,
+          "posterior_multiplier": 0.868412,
+          "evidence_confidence": 0.664558,
+          "direction_consistency": 0.714521,
+          "direction": "below_expected",
+          "promotion_candidate": true,
+          "applied_to_forecast": false
+        },
+        "goal_environment": {
+          "observations": 12,
+          "effective_evidence": 5.943433,
+          "raw_weighted_mean_log_residual": -0.117933,
+          "posterior_log_residual": -0.078374,
+          "posterior_multiplier": 0.924619,
+          "evidence_confidence": 0.664558,
+          "direction_consistency": 0.61204,
+          "direction": "below_expected",
+          "promotion_candidate": false,
+          "applied_to_forecast": false
+        }
+      },
+      "lineup_projection": {
+        "team_lineups": 12,
+        "mean_xi_hits_of_11": 8.955,
+        "observed_xi_hit_rate": 0.814091,
+        "posterior_xi_reliability": 0.809364,
+        "formation_accuracy": 0.848191,
+        "review_required": false,
+        "review_reasons": []
+      },
+      "route_hypotheses": [
+        {
+          "route": "box_pressure",
+          "observations": 12,
+          "effective_evidence": 3.252952,
+          "raw_weighted_mean_log_residual": -0.081147,
+          "posterior_log_residual": -0.042215,
+          "posterior_multiplier": 0.958664,
+          "evidence_confidence": 0.520227,
+          "direction_consistency": 0.761246,
+          "direction": "within_noise",
+          "promotion_candidate": false,
+          "applied_to_forecast": false
+        }
+      ],
+      "finishing_variance": {
+        "goals_minus_xg_per_match": 0.139407,
+        "goals_allowed_minus_xg_allowed_per_match": 0.11028,
+        "changes_strength_beliefs": false
+      },
+      "research_flags": [],
+      "observation_match_ids": [
+        5795429,
+        5795442,
+        5795452,
+        5795461,
+        5795472,
+        5795481,
+        5795486,
+        5795502,
+        5795513,
+        5795522,
+        5795525,
+        5795542
+      ]
+    },
+    {
+      "team_id": 10260,
+      "team": "Manchester United",
+      "completed_matches": 12,
+      "beliefs": {
+        "attack_creation": {
+          "observations": 12,
+          "effective_evidence": 5.917052,
+          "raw_weighted_mean_log_residual": -0.07497,
+          "posterior_log_residual": -0.049748,
+          "posterior_multiplier": 0.95147,
+          "evidence_confidence": 0.663566,
+          "direction_consistency": 0.575144,
+          "direction": "within_noise",
+          "promotion_candidate": false,
+          "applied_to_forecast": false
+        },
+        "defensive_exposure": {
+          "observations": 12,
+          "effective_evidence": 5.917052,
+          "raw_weighted_mean_log_residual": 0.383169,
+          "posterior_log_residual": 0.254258,
+          "posterior_multiplier": 1.289505,
+          "evidence_confidence": 0.663566,
+          "direction_consistency": 0.838595,
+          "direction": "above_expected",
+          "promotion_candidate": true,
+          "applied_to_forecast": false
+        },
+        "goal_environment": {
+          "observations": 12,
+          "effective_evidence": 5.917052,
+          "raw_weighted_mean_log_residual": 0.209672,
+          "posterior_log_residual": 0.139131,
+          "posterior_multiplier": 1.149275,
+          "evidence_confidence": 0.663566,
+          "direction_consistency": 0.771719,
+          "direction": "above_expected",
+          "promotion_candidate": true,
+          "applied_to_forecast": false
+        }
+      },
+      "lineup_projection": {
+        "team_lineups": 12,
+        "mean_xi_hits_of_11": 8.732,
+        "observed_xi_hit_rate": 0.793794,
+        "posterior_xi_reliability": 0.795882,
+        "formation_accuracy": 0.876792,
+        "review_required": false,
+        "review_reasons": []
+      },
+      "route_hypotheses": [
+        {
+          "route": "box_pressure",
+          "observations": 12,
+          "effective_evidence": 3.924118,
+          "raw_weighted_mean_log_residual": -0.098225,
+          "posterior_log_residual": -0.055667,
+          "posterior_multiplier": 0.945854,
+          "evidence_confidence": 0.566732,
+          "direction_consistency": 0.586763,
+          "direction": "below_expected",
+          "promotion_candidate": false,
+          "applied_to_forecast": false
+        }
+      ],
+      "finishing_variance": {
+        "goals_minus_xg_per_match": -0.646835,
+        "goals_allowed_minus_xg_allowed_per_match": 0.20164,
+        "changes_strength_beliefs": false
+      },
+      "research_flags": [],
+      "observation_match_ids": [
+        5795432,
+        5795438,
+        5795452,
+        5795459,
+        5795473,
+        5795480,
+        5795493,
+        5795498,
+        5795512,
+        5795521,
+        5795532,
+        5795543
+      ]
+    },
+    {
+      "team_id": 10261,
+      "team": "Newcastle United",
+      "completed_matches": 12,
+      "beliefs": {
+        "attack_creation": {
+          "observations": 12,
+          "effective_evidence": 5.861164,
+          "raw_weighted_mean_log_residual": -0.080067,
+          "posterior_log_residual": -0.05296,
+          "posterior_multiplier": 0.948418,
+          "evidence_confidence": 0.661444,
+          "direction_consistency": 0.641076,
+          "direction": "below_expected",
+          "promotion_candidate": false,
+          "applied_to_forecast": false
+        },
+        "defensive_exposure": {
+          "observations": 12,
+          "effective_evidence": 5.861164,
+          "raw_weighted_mean_log_residual": -0.02113,
+          "posterior_log_residual": -0.013976,
+          "posterior_multiplier": 0.986121,
+          "evidence_confidence": 0.661444,
+          "direction_consistency": 0.558562,
+          "direction": "within_noise",
+          "promotion_candidate": false,
+          "applied_to_forecast": false
+        },
+        "goal_environment": {
+          "observations": 12,
+          "effective_evidence": 5.861164,
+          "raw_weighted_mean_log_residual": -0.036205,
+          "posterior_log_residual": -0.023948,
+          "posterior_multiplier": 0.976337,
+          "evidence_confidence": 0.661444,
+          "direction_consistency": 0.549228,
+          "direction": "within_noise",
+          "promotion_candidate": false,
+          "applied_to_forecast": false
+        }
+      },
+      "lineup_projection": {
+        "team_lineups": 12,
+        "mean_xi_hits_of_11": 8.573,
+        "observed_xi_hit_rate": 0.779352,
+        "posterior_xi_reliability": 0.786342,
+        "formation_accuracy": 0.951145,
+        "review_required": false,
+        "review_reasons": []
+      },
+      "route_hypotheses": [
+        {
+          "route": "box_pressure",
+          "observations": 9,
+          "effective_evidence": 2.638091,
+          "raw_weighted_mean_log_residual": -0.089723,
+          "posterior_log_residual": -0.041982,
+          "posterior_multiplier": 0.958887,
+          "evidence_confidence": 0.467905,
+          "direction_consistency": 0.606055,
+          "direction": "within_noise",
+          "promotion_candidate": false,
+          "applied_to_forecast": false
+        },
+        {
+          "route": "set_pieces",
+          "observations": 3,
+          "effective_evidence": 0.378283,
+          "raw_weighted_mean_log_residual": 0.013196,
+          "posterior_log_residual": 0.001478,
+          "posterior_multiplier": 1.001479,
+          "evidence_confidence": 0.111975,
+          "direction_consistency": 0.594095,
+          "direction": "within_noise",
+          "promotion_candidate": false,
+          "applied_to_forecast": false
+        }
+      ],
+      "finishing_variance": {
+        "goals_minus_xg_per_match": -0.026914,
+        "goals_allowed_minus_xg_allowed_per_match": -0.266911,
+        "changes_strength_beliefs": false
+      },
+      "research_flags": [],
+      "observation_match_ids": [
+        5795434,
+        5795443,
+        5795450,
+        5795462,
+        5795468,
+        5795482,
+        5795489,
+        5795503,
+        5795509,
+        5795523,
+        5795526,
+        5795543
+      ]
+    },
+    {
+      "team_id": 10203,
+      "team": "Nottingham Forest",
+      "completed_matches": 12,
+      "beliefs": {
+        "attack_creation": {
+          "observations": 12,
+          "effective_evidence": 6.114453,
+          "raw_weighted_mean_log_residual": 0.028261,
+          "posterior_log_residual": 0.018959,
+          "posterior_multiplier": 1.01914,
+          "evidence_confidence": 0.670852,
+          "direction_consistency": 0.640582,
+          "direction": "within_noise",
+          "promotion_candidate": false,
+          "applied_to_forecast": false
+        },
+        "defensive_exposure": {
+          "observations": 12,
+          "effective_evidence": 6.114453,
+          "raw_weighted_mean_log_residual": -0.048634,
+          "posterior_log_residual": -0.032627,
+          "posterior_multiplier": 0.9679,
+          "evidence_confidence": 0.670852,
+          "direction_consistency": 0.523105,
+          "direction": "within_noise",
+          "promotion_candidate": false,
+          "applied_to_forecast": false
+        },
+        "goal_environment": {
+          "observations": 12,
+          "effective_evidence": 6.114453,
+          "raw_weighted_mean_log_residual": 0.024747,
+          "posterior_log_residual": 0.016601,
+          "posterior_multiplier": 1.01674,
+          "evidence_confidence": 0.670852,
+          "direction_consistency": 0.527402,
+          "direction": "within_noise",
+          "promotion_candidate": false,
+          "applied_to_forecast": false
+        }
+      },
+      "lineup_projection": {
+        "team_lineups": 12,
+        "mean_xi_hits_of_11": 9.565,
+        "observed_xi_hit_rate": 0.86955,
+        "posterior_xi_reliability": 0.846658,
+        "formation_accuracy": 1.0,
+        "review_required": false,
+        "review_reasons": []
+      },
+      "route_hypotheses": [
+        {
+          "route": "box_pressure",
+          "observations": 2,
+          "effective_evidence": 0.573092,
+          "raw_weighted_mean_log_residual": 0.275516,
+          "posterior_log_residual": 0.04419,
+          "posterior_multiplier": 1.045181,
+          "evidence_confidence": 0.160391,
+          "direction_consistency": 0.554211,
+          "direction": "within_noise",
+          "promotion_candidate": false,
+          "applied_to_forecast": false
+        },
+        {
+          "route": "set_pieces",
+          "observations": 10,
+          "effective_evidence": 2.946701,
+          "raw_weighted_mean_log_residual": -0.007363,
+          "posterior_log_residual": -0.003648,
+          "posterior_multiplier": 0.996358,
+          "evidence_confidence": 0.495519,
+          "direction_consistency": 0.640385,
+          "direction": "within_noise",
+          "promotion_candidate": false,
+          "applied_to_forecast": false
+        }
+      ],
+      "finishing_variance": {
+        "goals_minus_xg_per_match": -0.359535,
+        "goals_allowed_minus_xg_allowed_per_match": -0.036468,
+        "changes_strength_beliefs": false
+      },
+      "research_flags": [],
+      "observation_match_ids": [
+        5795431,
+        5795444,
+        5795446,
+        5795463,
+        5795469,
+        5795483,
+        5795491,
+        5795497,
+        5795513,
+        5795515,
+        5795533,
+        5795540
+      ]
+    },
+    {
+      "team_id": 8472,
+      "team": "Sunderland",
+      "completed_matches": 12,
+      "beliefs": {
+        "attack_creation": {
+          "observations": 12,
+          "effective_evidence": 6.05992,
+          "raw_weighted_mean_log_residual": -0.297462,
+          "posterior_log_residual": -0.198964,
+          "posterior_multiplier": 0.81958,
+          "evidence_confidence": 0.668871,
+          "direction_consistency": 0.641207,
+          "direction": "below_expected",
+          "promotion_candidate": true,
+          "applied_to_forecast": false
+        },
+        "defensive_exposure": {
+          "observations": 12,
+          "effective_evidence": 6.05992,
+          "raw_weighted_mean_log_residual": -0.123887,
+          "posterior_log_residual": -0.082865,
+          "posterior_multiplier": 0.920476,
+          "evidence_confidence": 0.668871,
+          "direction_consistency": 0.534419,
+          "direction": "below_expected",
+          "promotion_candidate": false,
+          "applied_to_forecast": false
+        },
+        "goal_environment": {
+          "observations": 12,
+          "effective_evidence": 6.05992,
+          "raw_weighted_mean_log_residual": -0.078128,
+          "posterior_log_residual": -0.052258,
+          "posterior_multiplier": 0.949084,
+          "evidence_confidence": 0.668871,
+          "direction_consistency": 0.55615,
+          "direction": "below_expected",
+          "promotion_candidate": false,
+          "applied_to_forecast": false
+        }
+      },
+      "lineup_projection": {
+        "team_lineups": 12,
+        "mean_xi_hits_of_11": 9.241,
+        "observed_xi_hit_rate": 0.840071,
+        "posterior_xi_reliability": 0.826802,
+        "formation_accuracy": 1.0,
+        "review_required": false,
+        "review_reasons": []
+      },
+      "route_hypotheses": [
+        {
+          "route": "box_pressure",
+          "observations": 2,
+          "effective_evidence": 0.359469,
+          "raw_weighted_mean_log_residual": 0.814259,
+          "posterior_log_residual": 0.087127,
+          "posterior_multiplier": 1.091035,
+          "evidence_confidence": 0.107002,
+          "direction_consistency": 1.0,
+          "direction": "above_expected",
+          "promotion_candidate": false,
+          "applied_to_forecast": false
+        },
+        {
+          "route": "set_pieces",
+          "observations": 10,
+          "effective_evidence": 2.984625,
+          "raw_weighted_mean_log_residual": -0.412193,
+          "posterior_log_residual": -0.205567,
+          "posterior_multiplier": 0.814185,
+          "evidence_confidence": 0.498715,
+          "direction_consistency": 0.698976,
+          "direction": "below_expected",
+          "promotion_candidate": false,
+          "applied_to_forecast": false
+        }
+      ],
+      "finishing_variance": {
+        "goals_minus_xg_per_match": -0.62186,
+        "goals_allowed_minus_xg_allowed_per_match": -0.080256,
+        "changes_strength_beliefs": false
+      },
+      "research_flags": [],
+      "observation_match_ids": [
+        5795433,
+        5795436,
+        5795453,
+        5795461,
+        5795474,
+        5795475,
+        5795494,
+        5795499,
+        5795514,
+        5795516,
+        5795534,
+        5795541
+      ]
+    },
+    {
+      "team_id": 8586,
+      "team": "Tottenham Hotspur",
+      "completed_matches": 11,
+      "beliefs": {
+        "attack_creation": {
+          "observations": 11,
+          "effective_evidence": 4.655128,
+          "raw_weighted_mean_log_residual": -0.004527,
+          "posterior_log_residual": -0.002753,
+          "posterior_multiplier": 0.997251,
+          "evidence_confidence": 0.608106,
+          "direction_consistency": 0.591892,
+          "direction": "within_noise",
+          "promotion_candidate": false,
+          "applied_to_forecast": false
+        },
+        "defensive_exposure": {
+          "observations": 11,
+          "effective_evidence": 4.655128,
+          "raw_weighted_mean_log_residual": -0.546307,
+          "posterior_log_residual": -0.332213,
+          "posterior_multiplier": 0.717335,
+          "evidence_confidence": 0.608106,
+          "direction_consistency": 0.801104,
+          "direction": "below_expected",
+          "promotion_candidate": true,
+          "applied_to_forecast": false
+        },
+        "goal_environment": {
+          "observations": 11,
+          "effective_evidence": 4.655128,
+          "raw_weighted_mean_log_residual": -0.142143,
+          "posterior_log_residual": -0.086438,
+          "posterior_multiplier": 0.917193,
+          "evidence_confidence": 0.608106,
+          "direction_consistency": 0.547898,
+          "direction": "below_expected",
+          "promotion_candidate": false,
+          "applied_to_forecast": false
+        }
+      },
+      "lineup_projection": {
+        "team_lineups": 11,
+        "mean_xi_hits_of_11": 7.473,
+        "observed_xi_hit_rate": 0.679386,
+        "posterior_xi_reliability": 0.726654,
+        "formation_accuracy": 0.779618,
+        "review_required": true,
+        "review_reasons": [
+          "starting_xi_accuracy"
+        ]
+      },
+      "route_hypotheses": [
+        {
+          "route": "box_pressure",
+          "observations": 5,
+          "effective_evidence": 1.785526,
+          "raw_weighted_mean_log_residual": 0.073151,
+          "posterior_log_residual": 0.027294,
+          "posterior_multiplier": 1.027669,
+          "evidence_confidence": 0.37311,
+          "direction_consistency": 0.651013,
+          "direction": "within_noise",
+          "promotion_candidate": false,
+          "applied_to_forecast": false
+        },
+        {
+          "route": "set_pieces",
+          "observations": 6,
+          "effective_evidence": 0.99696,
+          "raw_weighted_mean_log_residual": -0.098699,
+          "posterior_log_residual": -0.024618,
+          "posterior_multiplier": 0.975682,
+          "evidence_confidence": 0.24943,
+          "direction_consistency": 0.536677,
+          "direction": "within_noise",
+          "promotion_candidate": false,
+          "applied_to_forecast": false
+        }
+      ],
+      "finishing_variance": {
+        "goals_minus_xg_per_match": -0.118308,
+        "goals_allowed_minus_xg_allowed_per_match": -0.260414,
+        "changes_strength_beliefs": false
+      },
+      "research_flags": [
+        "lineup_projection_review"
+      ],
+      "observation_match_ids": [
+        5795434,
+        5795444,
+        5795454,
+        5795464,
+        5795473,
+        5795484,
+        5795487,
+        5795504,
+        5795511,
+        5795524,
+        5795534
+      ]
+    }
+  ],
+  "research_queue": {
+    "structural_fixture_reviews": [
+      "Liverpool vs Nottingham Forest",
+      "Chelsea vs Brighton & Hove Albion",
+      "Leeds United vs Brentford",
+      "Ipswich Town vs Liverpool",
+      "Newcastle United vs AFC Bournemouth",
+      "Brentford vs Sunderland",
+      "Brighton & Hove Albion vs Leeds United",
+      "Nottingham Forest vs Tottenham Hotspur",
+      "Hull City vs Aston Villa",
+      "Everton vs Manchester United",
+      "Aston Villa vs Nottingham Forest",
+      "Chelsea vs Hull City",
+      "Crystal Palace vs Ipswich Town",
+      "Coventry City vs Brighton & Hove Albion",
+      "AFC Bournemouth vs Liverpool",
+      "Fulham vs Manchester United",
+      "Manchester United vs Tottenham Hotspur",
+      "Everton vs Chelsea",
+      "Brentford vs Liverpool",
+      "Newcastle United vs Aston Villa",
+      "Coventry City vs Fulham",
+      "Chelsea vs Tottenham Hotspur",
+      "Hull City vs Brentford",
+      "Liverpool vs Brighton & Hove Albion",
+      "Manchester United vs AFC Bournemouth",
+      "Sunderland vs Leeds United",
+      "Hull City vs Ipswich Town",
+      "Aston Villa vs Fulham",
+      "Newcastle United vs Everton",
+      "Fulham vs Newcastle United",
+      "Chelsea vs Leeds United",
+      "Newcastle United vs Arsenal",
+      "Manchester United vs Brentford",
+      "Crystal Palace vs Hull City",
+      "Fulham vs AFC Bournemouth",
+      "Hull City vs Nottingham Forest"
+    ],
+    "lineup_projection_reviews": [
+      {
+        "team": "Tottenham Hotspur",
+        "mean_xi_hits_of_11": 7.473,
+        "formation_accuracy": 0.779618,
+        "reasons": [
+          "starting_xi_accuracy"
+        ]
+      },
+      {
+        "team": "Crystal Palace",
+        "mean_xi_hits_of_11": 8.137,
+        "formation_accuracy": 0.540162,
+        "reasons": [
+          "starting_xi_accuracy",
+          "formation_accuracy"
+        ]
+      },
+      {
+        "team": "Chelsea",
+        "mean_xi_hits_of_11": 8.35,
+        "formation_accuracy": 0.563405,
+        "reasons": [
+          "formation_accuracy"
+        ]
+      },
+      {
+        "team": "Hull City",
+        "mean_xi_hits_of_11": 8.797,
+        "formation_accuracy": 0.360482,
+        "reasons": [
+          "formation_accuracy"
+        ]
+      }
+    ],
+    "missing_preferred_routes": [
+      "direct_transition"
+    ]
+  },
+  "promotion_candidates": [
+    {
+      "team_id": 8678,
+      "team": "AFC Bournemouth",
+      "dimension": "attack_creation",
+      "posterior_log_residual": 0.133941,
+      "posterior_multiplier": 1.143326,
+      "applied_to_forecast": false
+    },
+    {
+      "team_id": 8678,
+      "team": "AFC Bournemouth",
+      "dimension": "defensive_exposure",
+      "posterior_log_residual": -0.124447,
+      "posterior_multiplier": 0.882985,
+      "applied_to_forecast": false
+    },
+    {
+      "team_id": 9825,
+      "team": "Arsenal",
+      "dimension": "defensive_exposure",
+      "posterior_log_residual": -0.105833,
+      "posterior_multiplier": 0.899575,
+      "applied_to_forecast": false
+    },
+    {
+      "team_id": 8455,
+      "team": "Chelsea",
+      "dimension": "attack_creation",
+      "posterior_log_residual": -0.206569,
+      "posterior_multiplier": 0.813371,
+      "applied_to_forecast": false
+    },
+    {
+      "team_id": 9826,
+      "team": "Crystal Palace",
+      "dimension": "attack_creation",
+      "posterior_log_residual": -0.126011,
+      "posterior_multiplier": 0.881605,
+      "applied_to_forecast": false
+    },
+    {
+      "team_id": 9879,
+      "team": "Fulham",
+      "dimension": "defensive_exposure",
+      "posterior_log_residual": -0.104511,
+      "posterior_multiplier": 0.900765,
+      "applied_to_forecast": false
+    },
+    {
+      "team_id": 8667,
+      "team": "Hull City",
+      "dimension": "defensive_exposure",
+      "posterior_log_residual": -0.094394,
+      "posterior_multiplier": 0.909924,
+      "applied_to_forecast": false
+    },
+    {
+      "team_id": 9902,
+      "team": "Ipswich Town",
+      "dimension": "attack_creation",
+      "posterior_log_residual": -0.174153,
+      "posterior_multiplier": 0.840168,
+      "applied_to_forecast": false
+    },
+    {
+      "team_id": 9902,
+      "team": "Ipswich Town",
+      "dimension": "defensive_exposure",
+      "posterior_log_residual": 0.101995,
+      "posterior_multiplier": 1.107378,
+      "applied_to_forecast": false
+    },
+    {
+      "team_id": 8463,
+      "team": "Leeds United",
+      "dimension": "defensive_exposure",
+      "posterior_log_residual": -0.244401,
+      "posterior_multiplier": 0.783174,
+      "applied_to_forecast": false
+    },
+    {
+      "team_id": 8650,
+      "team": "Liverpool",
+      "dimension": "attack_creation",
+      "posterior_log_residual": 0.09629,
+      "posterior_multiplier": 1.101078,
+      "applied_to_forecast": false
+    },
+    {
+      "team_id": 8650,
+      "team": "Liverpool",
+      "dimension": "defensive_exposure",
+      "posterior_log_residual": -0.181292,
+      "posterior_multiplier": 0.834192,
+      "applied_to_forecast": false
+    },
+    {
+      "team_id": 8456,
+      "team": "Manchester City",
+      "dimension": "defensive_exposure",
+      "posterior_log_residual": -0.141089,
+      "posterior_multiplier": 0.868412,
+      "applied_to_forecast": false
+    },
+    {
+      "team_id": 10260,
+      "team": "Manchester United",
+      "dimension": "defensive_exposure",
+      "posterior_log_residual": 0.254258,
+      "posterior_multiplier": 1.289505,
+      "applied_to_forecast": false
+    },
+    {
+      "team_id": 10260,
+      "team": "Manchester United",
+      "dimension": "goal_environment",
+      "posterior_log_residual": 0.139131,
+      "posterior_multiplier": 1.149275,
+      "applied_to_forecast": false
+    },
+    {
+      "team_id": 8472,
+      "team": "Sunderland",
+      "dimension": "attack_creation",
+      "posterior_log_residual": -0.198964,
+      "posterior_multiplier": 0.81958,
+      "applied_to_forecast": false
+    },
+    {
+      "team_id": 8586,
+      "team": "Tottenham Hotspur",
+      "dimension": "defensive_exposure",
+      "posterior_log_residual": -0.332213,
+      "posterior_multiplier": 0.717335,
+      "applied_to_forecast": false
+    }
+  ],
+  "forecast_handoff": {
+    "mode": "propose_only",
+    "eligible_candidates": 17,
+    "automatically_applied": 0,
+    "research_state_available_for_next_cycle": true
+  },
+  "locked_boundaries": {
+    "player_alpha_formulas_mutable": false,
+    "base_60_30_10_weights_mutable": false,
+    "historical_residual_cap_mutable": false,
+    "frozen_predictions_mutable": false,
+    "automatic_code_rewrite_allowed": false,
+    "automatic_capital_authorization_allowed": false,
+    "research_state_can_update_automatically": true
+  },
+  "decision_boundaries": {
+    "core_architecture_changed": false,
+    "base_weights_changed": false,
+    "player_alpha_changed": false,
+    "frozen_predictions_changed": false,
+    "research_state_updated": true,
+    "capital_deployment_ready": false
+  },
+  "adaptive_learning": {
+    "adaptive_learning_version": "clubalpha_adaptive_learning_v1",
+    "status": "challenger_research_only",
+    "as_of": "2026-12-03",
+    "completed_match_cards": 119,
+    "error_attribution_summary": {
+      "club_form_or_team_strength": 10,
+      "draw_calibration_review": 5,
+      "lineup_projection": 31,
+      "model_supported": 19,
+      "outcome_variance": 54
+    },
+    "memory": {
+      "policy": {
+        "fast": "lineups, formations and short-lived availability state",
+        "medium": "attack, defence, tempo and matchup execution",
+        "slow": "structural quality review; never an automatic Player Alpha rewrite"
+      },
+      "teams": {
+        "fast": [
+          {
+            "team_id": 8678,
+            "team": "AFC Bournemouth",
+            "observations": 12,
+            "projected_xi_reliability": 0.844234,
+            "formation_accuracy": 1.0,
+            "eligible": true,
+            "applied_to_champion": false
+          },
+          {
+            "team_id": 9825,
+            "team": "Arsenal",
+            "observations": 12,
+            "projected_xi_reliability": 0.780902,
+            "formation_accuracy": 0.833333,
+            "eligible": true,
+            "applied_to_champion": false
+          },
+          {
+            "team_id": 10252,
+            "team": "Aston Villa",
+            "observations": 12,
+            "projected_xi_reliability": 0.824258,
+            "formation_accuracy": 1.0,
+            "eligible": true,
+            "applied_to_champion": false
+          },
+          {
+            "team_id": 9937,
+            "team": "Brentford",
+            "observations": 12,
+            "projected_xi_reliability": 0.825858,
+            "formation_accuracy": 0.916667,
+            "eligible": true,
+            "applied_to_champion": false
+          },
+          {
+            "team_id": 10204,
+            "team": "Brighton & Hove Albion",
+            "observations": 12,
+            "projected_xi_reliability": 0.798024,
+            "formation_accuracy": 1.0,
+            "eligible": true,
+            "applied_to_champion": false
+          },
+          {
+            "team_id": 8455,
+            "team": "Chelsea",
+            "observations": 12,
+            "projected_xi_reliability": 0.784274,
+            "formation_accuracy": 0.583333,
+            "eligible": true,
+            "applied_to_champion": false
+          },
+          {
+            "team_id": 8669,
+            "team": "Coventry City",
+            "observations": 12,
+            "projected_xi_reliability": 0.769823,
+            "formation_accuracy": 0.666667,
+            "eligible": true,
+            "applied_to_champion": false
+          },
+          {
+            "team_id": 9826,
+            "team": "Crystal Palace",
+            "observations": 12,
+            "projected_xi_reliability": 0.767945,
+            "formation_accuracy": 0.666667,
+            "eligible": true,
+            "applied_to_champion": false
+          },
+          {
+            "team_id": 8668,
+            "team": "Everton",
+            "observations": 12,
+            "projected_xi_reliability": 0.797157,
+            "formation_accuracy": 0.916667,
+            "eligible": true,
+            "applied_to_champion": false
+          },
+          {
+            "team_id": 9879,
+            "team": "Fulham",
+            "observations": 11,
+            "projected_xi_reliability": 0.804135,
+            "formation_accuracy": 0.909091,
+            "eligible": true,
+            "applied_to_champion": false
+          },
+          {
+            "team_id": 8667,
+            "team": "Hull City",
+            "observations": 12,
+            "projected_xi_reliability": 0.771844,
+            "formation_accuracy": 0.416667,
+            "eligible": true,
+            "applied_to_champion": false
+          },
+          {
+            "team_id": 9902,
+            "team": "Ipswich Town",
+            "observations": 12,
+            "projected_xi_reliability": 0.802843,
+            "formation_accuracy": 0.916667,
+            "eligible": true,
+            "applied_to_champion": false
+          },
+          {
+            "team_id": 8463,
+            "team": "Leeds United",
+            "observations": 12,
+            "projected_xi_reliability": 0.837923,
+            "formation_accuracy": 0.583333,
+            "eligible": true,
+            "applied_to_champion": false
+          },
+          {
+            "team_id": 8650,
+            "team": "Liverpool",
+            "observations": 12,
+            "projected_xi_reliability": 0.802052,
+            "formation_accuracy": 1.0,
+            "eligible": true,
+            "applied_to_champion": false
+          },
+          {
+            "team_id": 8456,
+            "team": "Manchester City",
+            "observations": 12,
+            "projected_xi_reliability": 0.830423,
+            "formation_accuracy": 0.75,
+            "eligible": true,
+            "applied_to_champion": false
+          },
+          {
+            "team_id": 10260,
+            "team": "Manchester United",
+            "observations": 12,
+            "projected_xi_reliability": 0.79975,
+            "formation_accuracy": 0.916667,
+            "eligible": true,
+            "applied_to_champion": false
+          },
+          {
+            "team_id": 10261,
+            "team": "Newcastle United",
+            "observations": 12,
+            "projected_xi_reliability": 0.80894,
+            "formation_accuracy": 0.916667,
+            "eligible": true,
+            "applied_to_champion": false
+          },
+          {
+            "team_id": 10203,
+            "team": "Nottingham Forest",
+            "observations": 12,
+            "projected_xi_reliability": 0.818466,
+            "formation_accuracy": 1.0,
+            "eligible": true,
+            "applied_to_champion": false
+          },
+          {
+            "team_id": 8472,
+            "team": "Sunderland",
+            "observations": 12,
+            "projected_xi_reliability": 0.825296,
+            "formation_accuracy": 1.0,
+            "eligible": true,
+            "applied_to_champion": false
+          },
+          {
+            "team_id": 8586,
+            "team": "Tottenham Hotspur",
+            "observations": 11,
+            "projected_xi_reliability": 0.764875,
+            "formation_accuracy": 0.818182,
+            "eligible": true,
+            "applied_to_champion": false
+          }
+        ],
+        "medium": [
+          {
+            "team_id": 8678,
+            "team": "AFC Bournemouth",
+            "attack_creation": {
+              "observations": 12,
+              "effective_evidence": 4.076977,
+              "raw_weighted_mean": 0.23523,
+              "posterior_log_residual": 0.135514,
+              "posterior_multiplier": 1.145125,
+              "evidence_confidence": 0.57609,
+              "eligible": true,
+              "applied_to_champion": false
+            },
+            "defensive_exposure": {
+              "observations": 12,
+              "effective_evidence": 4.076977,
+              "raw_weighted_mean": -0.09903,
+              "posterior_log_residual": -0.05705,
+              "posterior_multiplier": 0.944546,
+              "evidence_confidence": 0.57609,
+              "eligible": true,
+              "applied_to_champion": false
+            },
+            "goal_environment": {
+              "observations": 12,
+              "effective_evidence": 4.076977,
+              "raw_weighted_mean": 0.138708,
+              "posterior_log_residual": 0.079908,
+              "posterior_multiplier": 1.083188,
+              "evidence_confidence": 0.57609,
+              "eligible": true,
+              "applied_to_champion": false
+            }
+          },
+          {
+            "team_id": 9825,
+            "team": "Arsenal",
+            "attack_creation": {
+              "observations": 12,
+              "effective_evidence": 3.58245,
+              "raw_weighted_mean": 0.056712,
+              "posterior_log_residual": 0.030865,
+              "posterior_multiplier": 1.031346,
+              "evidence_confidence": 0.544243,
+              "eligible": true,
+              "applied_to_champion": false
+            },
+            "defensive_exposure": {
+              "observations": 12,
+              "effective_evidence": 3.58245,
+              "raw_weighted_mean": -0.115396,
+              "posterior_log_residual": -0.062804,
+              "posterior_multiplier": 0.939128,
+              "evidence_confidence": 0.544243,
+              "eligible": true,
+              "applied_to_champion": false
+            },
+            "goal_environment": {
+              "observations": 12,
+              "effective_evidence": 3.58245,
+              "raw_weighted_mean": 0.004148,
+              "posterior_log_residual": 0.002257,
+              "posterior_multiplier": 1.00226,
+              "evidence_confidence": 0.544243,
+              "eligible": true,
+              "applied_to_champion": false
+            }
+          },
+          {
+            "team_id": 10252,
+            "team": "Aston Villa",
+            "attack_creation": {
+              "observations": 12,
+              "effective_evidence": 3.938346,
+              "raw_weighted_mean": 0.010439,
+              "posterior_log_residual": 0.005925,
+              "posterior_multiplier": 1.005943,
+              "evidence_confidence": 0.56762,
+              "eligible": true,
+              "applied_to_champion": false
+            },
+            "defensive_exposure": {
+              "observations": 12,
+              "effective_evidence": 3.938346,
+              "raw_weighted_mean": -0.072817,
+              "posterior_log_residual": -0.041332,
+              "posterior_multiplier": 0.95951,
+              "evidence_confidence": 0.56762,
+              "eligible": true,
+              "applied_to_champion": false
+            },
+            "goal_environment": {
+              "observations": 12,
+              "effective_evidence": 3.938346,
+              "raw_weighted_mean": 0.01324,
+              "posterior_log_residual": 0.007515,
+              "posterior_multiplier": 1.007543,
+              "evidence_confidence": 0.56762,
+              "eligible": true,
+              "applied_to_champion": false
+            }
+          },
+          {
+            "team_id": 9937,
+            "team": "Brentford",
+            "attack_creation": {
+              "observations": 12,
+              "effective_evidence": 3.701131,
+              "raw_weighted_mean": -0.088803,
+              "posterior_log_residual": -0.049047,
+              "posterior_multiplier": 0.952136,
+              "evidence_confidence": 0.552314,
+              "eligible": true,
+              "applied_to_champion": false
+            },
+            "defensive_exposure": {
+              "observations": 12,
+              "effective_evidence": 3.701131,
+              "raw_weighted_mean": 0.047906,
+              "posterior_log_residual": 0.026459,
+              "posterior_multiplier": 1.026813,
+              "evidence_confidence": 0.552314,
+              "eligible": true,
+              "applied_to_champion": false
+            },
+            "goal_environment": {
+              "observations": 12,
+              "effective_evidence": 3.701131,
+              "raw_weighted_mean": 0.070289,
+              "posterior_log_residual": 0.038821,
+              "posterior_multiplier": 1.039585,
+              "evidence_confidence": 0.552314,
+              "eligible": true,
+              "applied_to_champion": false
+            }
+          },
+          {
+            "team_id": 10204,
+            "team": "Brighton & Hove Albion",
+            "attack_creation": {
+              "observations": 12,
+              "effective_evidence": 3.648774,
+              "raw_weighted_mean": 0.006389,
+              "posterior_log_residual": 0.003506,
+              "posterior_multiplier": 1.003512,
+              "evidence_confidence": 0.548789,
+              "eligible": true,
+              "applied_to_champion": false
+            },
+            "defensive_exposure": {
+              "observations": 12,
+              "effective_evidence": 3.648774,
+              "raw_weighted_mean": -0.109973,
+              "posterior_log_residual": -0.060352,
+              "posterior_multiplier": 0.941433,
+              "evidence_confidence": 0.548789,
+              "eligible": true,
+              "applied_to_champion": false
+            },
+            "goal_environment": {
+              "observations": 12,
+              "effective_evidence": 3.648774,
+              "raw_weighted_mean": -0.025074,
+              "posterior_log_residual": -0.01376,
+              "posterior_multiplier": 0.986334,
+              "evidence_confidence": 0.548789,
+              "eligible": true,
+              "applied_to_champion": false
+            }
+          },
+          {
+            "team_id": 8455,
+            "team": "Chelsea",
+            "attack_creation": {
+              "observations": 12,
+              "effective_evidence": 3.277205,
+              "raw_weighted_mean": -0.325793,
+              "posterior_log_residual": -0.17009,
+              "posterior_multiplier": 0.843589,
+              "evidence_confidence": 0.52208,
+              "eligible": true,
+              "applied_to_champion": false
+            },
+            "defensive_exposure": {
+              "observations": 12,
+              "effective_evidence": 3.277205,
+              "raw_weighted_mean": -0.022403,
+              "posterior_log_residual": -0.011696,
+              "posterior_multiplier": 0.988372,
+              "evidence_confidence": 0.52208,
+              "eligible": true,
+              "applied_to_champion": false
+            },
+            "goal_environment": {
+              "observations": 12,
+              "effective_evidence": 3.277205,
+              "raw_weighted_mean": -0.096717,
+              "posterior_log_residual": -0.050494,
+              "posterior_multiplier": 0.95076,
+              "evidence_confidence": 0.52208,
+              "eligible": true,
+              "applied_to_champion": false
+            }
+          },
+          {
+            "team_id": 8669,
+            "team": "Coventry City",
+            "attack_creation": {
+              "observations": 12,
+              "effective_evidence": 3.614599,
+              "raw_weighted_mean": -0.167605,
+              "posterior_log_residual": -0.091589,
+              "posterior_multiplier": 0.91248,
+              "evidence_confidence": 0.546458,
+              "eligible": true,
+              "applied_to_champion": false
+            },
+            "defensive_exposure": {
+              "observations": 12,
+              "effective_evidence": 3.614599,
+              "raw_weighted_mean": 0.018793,
+              "posterior_log_residual": 0.01027,
+              "posterior_multiplier": 1.010322,
+              "evidence_confidence": 0.546458,
+              "eligible": true,
+              "applied_to_champion": false
+            },
+            "goal_environment": {
+              "observations": 12,
+              "effective_evidence": 3.614599,
+              "raw_weighted_mean": -0.023689,
+              "posterior_log_residual": -0.012945,
+              "posterior_multiplier": 0.987139,
+              "evidence_confidence": 0.546458,
+              "eligible": true,
+              "applied_to_champion": false
+            }
+          },
+          {
+            "team_id": 9826,
+            "team": "Crystal Palace",
+            "attack_creation": {
+              "observations": 12,
+              "effective_evidence": 3.504502,
+              "raw_weighted_mean": -0.181868,
+              "posterior_log_residual": -0.097987,
+              "posterior_multiplier": 0.906661,
+              "evidence_confidence": 0.538781,
+              "eligible": true,
+              "applied_to_champion": false
+            },
+            "defensive_exposure": {
+              "observations": 12,
+              "effective_evidence": 3.504502,
+              "raw_weighted_mean": 0.179875,
+              "posterior_log_residual": 0.096913,
+              "posterior_multiplier": 1.101765,
+              "evidence_confidence": 0.538781,
+              "eligible": true,
+              "applied_to_champion": false
+            },
+            "goal_environment": {
+              "observations": 12,
+              "effective_evidence": 3.504502,
+              "raw_weighted_mean": 0.074624,
+              "posterior_log_residual": 0.040206,
+              "posterior_multiplier": 1.041025,
+              "evidence_confidence": 0.538781,
+              "eligible": true,
+              "applied_to_champion": false
+            }
+          },
+          {
+            "team_id": 8668,
+            "team": "Everton",
+            "attack_creation": {
+              "observations": 12,
+              "effective_evidence": 3.536049,
+              "raw_weighted_mean": -0.154052,
+              "posterior_log_residual": -0.083343,
+              "posterior_multiplier": 0.920035,
+              "evidence_confidence": 0.541007,
+              "eligible": true,
+              "applied_to_champion": false
+            },
+            "defensive_exposure": {
+              "observations": 12,
+              "effective_evidence": 3.536049,
+              "raw_weighted_mean": 0.072815,
+              "posterior_log_residual": 0.039394,
+              "posterior_multiplier": 1.04018,
+              "evidence_confidence": 0.541007,
+              "eligible": true,
+              "applied_to_champion": false
+            },
+            "goal_environment": {
+              "observations": 12,
+              "effective_evidence": 3.536049,
+              "raw_weighted_mean": 0.029593,
+              "posterior_log_residual": 0.01601,
+              "posterior_multiplier": 1.016139,
+              "evidence_confidence": 0.541007,
+              "eligible": true,
+              "applied_to_champion": false
+            }
+          },
+          {
+            "team_id": 9879,
+            "team": "Fulham",
+            "attack_creation": {
+              "observations": 11,
+              "effective_evidence": 3.201214,
+              "raw_weighted_mean": -0.082247,
+              "posterior_log_residual": -0.042458,
+              "posterior_multiplier": 0.958431,
+              "evidence_confidence": 0.516224,
+              "eligible": true,
+              "applied_to_champion": false
+            },
+            "defensive_exposure": {
+              "observations": 11,
+              "effective_evidence": 3.201214,
+              "raw_weighted_mean": -0.130869,
+              "posterior_log_residual": -0.067558,
+              "posterior_multiplier": 0.934674,
+              "evidence_confidence": 0.516224,
+              "eligible": true,
+              "applied_to_champion": false
+            },
+            "goal_environment": {
+              "observations": 11,
+              "effective_evidence": 3.201214,
+              "raw_weighted_mean": -0.074696,
+              "posterior_log_residual": -0.03856,
+              "posterior_multiplier": 0.962174,
+              "evidence_confidence": 0.516224,
+              "eligible": true,
+              "applied_to_champion": false
+            }
+          },
+          {
+            "team_id": 8667,
+            "team": "Hull City",
+            "attack_creation": {
+              "observations": 12,
+              "effective_evidence": 4.117905,
+              "raw_weighted_mean": -0.069941,
+              "posterior_log_residual": -0.040463,
+              "posterior_multiplier": 0.960345,
+              "evidence_confidence": 0.578528,
+              "eligible": true,
+              "applied_to_champion": false
+            },
+            "defensive_exposure": {
+              "observations": 12,
+              "effective_evidence": 4.117905,
+              "raw_weighted_mean": -0.162841,
+              "posterior_log_residual": -0.094208,
+              "posterior_multiplier": 0.910093,
+              "evidence_confidence": 0.578528,
+              "eligible": true,
+              "applied_to_champion": false
+            },
+            "goal_environment": {
+              "observations": 12,
+              "effective_evidence": 4.117905,
+              "raw_weighted_mean": -0.090043,
+              "posterior_log_residual": -0.052092,
+              "posterior_multiplier": 0.949241,
+              "evidence_confidence": 0.578528,
+              "eligible": true,
+              "applied_to_champion": false
+            }
+          },
+          {
+            "team_id": 9902,
+            "team": "Ipswich Town",
+            "attack_creation": {
+              "observations": 12,
+              "effective_evidence": 3.119225,
+              "raw_weighted_mean": -0.279521,
+              "posterior_log_residual": -0.142484,
+              "posterior_multiplier": 0.867202,
+              "evidence_confidence": 0.509742,
+              "eligible": true,
+              "applied_to_champion": false
+            },
+            "defensive_exposure": {
+              "observations": 12,
+              "effective_evidence": 3.119225,
+              "raw_weighted_mean": 0.132494,
+              "posterior_log_residual": 0.067538,
+              "posterior_multiplier": 1.069871,
+              "evidence_confidence": 0.509742,
+              "eligible": true,
+              "applied_to_champion": false
+            },
+            "goal_environment": {
+              "observations": 12,
+              "effective_evidence": 3.119225,
+              "raw_weighted_mean": -0.003662,
+              "posterior_log_residual": -0.001867,
+              "posterior_multiplier": 0.998135,
+              "evidence_confidence": 0.509742,
+              "eligible": true,
+              "applied_to_champion": false
+            }
+          },
+          {
+            "team_id": 8463,
+            "team": "Leeds United",
+            "attack_creation": {
+              "observations": 12,
+              "effective_evidence": 3.978605,
+              "raw_weighted_mean": -0.062594,
+              "posterior_log_residual": -0.035686,
+              "posterior_multiplier": 0.964943,
+              "evidence_confidence": 0.570115,
+              "eligible": true,
+              "applied_to_champion": false
+            },
+            "defensive_exposure": {
+              "observations": 12,
+              "effective_evidence": 3.978605,
+              "raw_weighted_mean": -0.396979,
+              "posterior_log_residual": -0.226324,
+              "posterior_multiplier": 0.79746,
+              "evidence_confidence": 0.570115,
+              "eligible": true,
+              "applied_to_champion": false
+            },
+            "goal_environment": {
+              "observations": 12,
+              "effective_evidence": 3.978605,
+              "raw_weighted_mean": -0.146659,
+              "posterior_log_residual": -0.083613,
+              "posterior_multiplier": 0.919787,
+              "evidence_confidence": 0.570115,
+              "eligible": true,
+              "applied_to_champion": false
+            }
+          },
+          {
+            "team_id": 8650,
+            "team": "Liverpool",
+            "attack_creation": {
+              "observations": 12,
+              "effective_evidence": 3.415296,
+              "raw_weighted_mean": 0.190552,
+              "posterior_log_residual": 0.101444,
+              "posterior_multiplier": 1.106768,
+              "evidence_confidence": 0.532368,
+              "eligible": true,
+              "applied_to_champion": false
+            },
+            "defensive_exposure": {
+              "observations": 12,
+              "effective_evidence": 3.415296,
+              "raw_weighted_mean": -0.259654,
+              "posterior_log_residual": -0.138231,
+              "posterior_multiplier": 0.870897,
+              "evidence_confidence": 0.532368,
+              "eligible": true,
+              "applied_to_champion": false
+            },
+            "goal_environment": {
+              "observations": 12,
+              "effective_evidence": 3.415296,
+              "raw_weighted_mean": 0.052933,
+              "posterior_log_residual": 0.02818,
+              "posterior_multiplier": 1.02858,
+              "evidence_confidence": 0.532368,
+              "eligible": true,
+              "applied_to_champion": false
+            }
+          },
+          {
+            "team_id": 8456,
+            "team": "Manchester City",
+            "attack_creation": {
+              "observations": 12,
+              "effective_evidence": 3.999151,
+              "raw_weighted_mean": -0.144779,
+              "posterior_log_residual": -0.082723,
+              "posterior_multiplier": 0.920606,
+              "evidence_confidence": 0.571377,
+              "eligible": true,
+              "applied_to_champion": false
+            },
+            "defensive_exposure": {
+              "observations": 12,
+              "effective_evidence": 3.999151,
+              "raw_weighted_mean": -0.253186,
+              "posterior_log_residual": -0.144664,
+              "posterior_multiplier": 0.865313,
+              "evidence_confidence": 0.571377,
+              "eligible": true,
+              "applied_to_champion": false
+            },
+            "goal_environment": {
+              "observations": 12,
+              "effective_evidence": 3.999151,
+              "raw_weighted_mean": -0.173511,
+              "posterior_log_residual": -0.09914,
+              "posterior_multiplier": 0.905616,
+              "evidence_confidence": 0.571377,
+              "eligible": true,
+              "applied_to_champion": false
+            }
+          },
+          {
+            "team_id": 10260,
+            "team": "Manchester United",
+            "attack_creation": {
+              "observations": 12,
+              "effective_evidence": 3.974845,
+              "raw_weighted_mean": -0.026001,
+              "posterior_log_residual": -0.014818,
+              "posterior_multiplier": 0.985292,
+              "evidence_confidence": 0.569883,
+              "eligible": true,
+              "applied_to_champion": false
+            },
+            "defensive_exposure": {
+              "observations": 12,
+              "effective_evidence": 3.974845,
+              "raw_weighted_mean": 0.416893,
+              "posterior_log_residual": 0.23758,
+              "posterior_multiplier": 1.268177,
+              "evidence_confidence": 0.569883,
+              "eligible": true,
+              "applied_to_champion": false
+            },
+            "goal_environment": {
+              "observations": 12,
+              "effective_evidence": 3.974845,
+              "raw_weighted_mean": 0.256988,
+              "posterior_log_residual": 0.146453,
+              "posterior_multiplier": 1.15772,
+              "evidence_confidence": 0.569883,
+              "eligible": true,
+              "applied_to_champion": false
+            }
+          },
+          {
+            "team_id": 10261,
+            "team": "Newcastle United",
+            "attack_creation": {
+              "observations": 12,
+              "effective_evidence": 3.650655,
+              "raw_weighted_mean": -0.010682,
+              "posterior_log_residual": -0.005864,
+              "posterior_multiplier": 0.994154,
+              "evidence_confidence": 0.548917,
+              "eligible": true,
+              "applied_to_champion": false
+            },
+            "defensive_exposure": {
+              "observations": 12,
+              "effective_evidence": 3.650655,
+              "raw_weighted_mean": 0.000529,
+              "posterior_log_residual": 0.00029,
+              "posterior_multiplier": 1.00029,
+              "evidence_confidence": 0.548917,
+              "eligible": true,
+              "applied_to_champion": false
+            },
+            "goal_environment": {
+              "observations": 12,
+              "effective_evidence": 3.650655,
+              "raw_weighted_mean": 0.006973,
+              "posterior_log_residual": 0.003828,
+              "posterior_multiplier": 1.003835,
+              "evidence_confidence": 0.548917,
+              "eligible": true,
+              "applied_to_champion": false
+            }
+          },
+          {
+            "team_id": 10203,
+            "team": "Nottingham Forest",
+            "attack_creation": {
+              "observations": 12,
+              "effective_evidence": 4.140955,
+              "raw_weighted_mean": 0.037005,
+              "posterior_log_residual": 0.021459,
+              "posterior_multiplier": 1.021691,
+              "evidence_confidence": 0.579888,
+              "eligible": true,
+              "applied_to_champion": false
+            },
+            "defensive_exposure": {
+              "observations": 12,
+              "effective_evidence": 4.140955,
+              "raw_weighted_mean": -0.00397,
+              "posterior_log_residual": -0.002302,
+              "posterior_multiplier": 0.997701,
+              "evidence_confidence": 0.579888,
+              "eligible": true,
+              "applied_to_champion": false
+            },
+            "goal_environment": {
+              "observations": 12,
+              "effective_evidence": 4.140955,
+              "raw_weighted_mean": 0.04726,
+              "posterior_log_residual": 0.027406,
+              "posterior_multiplier": 1.027785,
+              "evidence_confidence": 0.579888,
+              "eligible": true,
+              "applied_to_champion": false
+            }
+          },
+          {
+            "team_id": 8472,
+            "team": "Sunderland",
+            "attack_creation": {
+              "observations": 12,
+              "effective_evidence": 3.380992,
+              "raw_weighted_mean": -0.375353,
+              "posterior_log_residual": -0.198882,
+              "posterior_multiplier": 0.819646,
+              "evidence_confidence": 0.529854,
+              "eligible": true,
+              "applied_to_champion": false
+            },
+            "defensive_exposure": {
+              "observations": 12,
+              "effective_evidence": 3.380992,
+              "raw_weighted_mean": -0.160387,
+              "posterior_log_residual": -0.084982,
+              "posterior_multiplier": 0.918529,
+              "evidence_confidence": 0.529854,
+              "eligible": true,
+              "applied_to_champion": false
+            },
+            "goal_environment": {
+              "observations": 12,
+              "effective_evidence": 3.380992,
+              "raw_weighted_mean": -0.122611,
+              "posterior_log_residual": -0.064966,
+              "posterior_multiplier": 0.937099,
+              "evidence_confidence": 0.529854,
+              "eligible": true,
+              "applied_to_champion": false
+            }
+          },
+          {
+            "team_id": 8586,
+            "team": "Tottenham Hotspur",
+            "attack_creation": {
+              "observations": 11,
+              "effective_evidence": 2.424812,
+              "raw_weighted_mean": -0.000327,
+              "posterior_log_residual": -0.000146,
+              "posterior_multiplier": 0.999854,
+              "evidence_confidence": 0.446985,
+              "eligible": true,
+              "applied_to_champion": false
+            },
+            "defensive_exposure": {
+              "observations": 11,
+              "effective_evidence": 2.424812,
+              "raw_weighted_mean": -0.543084,
+              "posterior_log_residual": -0.242751,
+              "posterior_multiplier": 0.784467,
+              "evidence_confidence": 0.446985,
+              "eligible": true,
+              "applied_to_champion": false
+            },
+            "goal_environment": {
+              "observations": 11,
+              "effective_evidence": 2.424812,
+              "raw_weighted_mean": -0.116801,
+              "posterior_log_residual": -0.052208,
+              "posterior_multiplier": 0.949131,
+              "evidence_confidence": 0.446985,
+              "eligible": true,
+              "applied_to_champion": false
+            }
+          }
+        ],
+        "slow": [
+          {
+            "team_id": 8678,
+            "team": "AFC Bournemouth",
+            "structural_quality": {
+              "observations": 12,
+              "effective_evidence": 7.818007,
+              "raw_weighted_mean": 0.202159,
+              "posterior_log_residual": 0.099917,
+              "posterior_multiplier": 1.105079,
+              "evidence_confidence": 0.494247,
+              "eligible": true,
+              "applied_to_champion": false
+            },
+            "player_alpha_formula_update_allowed": false
+          },
+          {
+            "team_id": 9825,
+            "team": "Arsenal",
+            "structural_quality": {
+              "observations": 12,
+              "effective_evidence": 6.96269,
+              "raw_weighted_mean": 0.097307,
+              "posterior_log_residual": 0.04528,
+              "posterior_multiplier": 1.046321,
+              "evidence_confidence": 0.465337,
+              "eligible": true,
+              "applied_to_champion": false
+            },
+            "player_alpha_formula_update_allowed": false
+          },
+          {
+            "team_id": 10252,
+            "team": "Aston Villa",
+            "structural_quality": {
+              "observations": 12,
+              "effective_evidence": 7.585577,
+              "raw_weighted_mean": 0.03714,
+              "posterior_log_residual": 0.018076,
+              "posterior_multiplier": 1.01824,
+              "evidence_confidence": 0.486705,
+              "eligible": true,
+              "applied_to_champion": false
+            },
+            "player_alpha_formula_update_allowed": false
+          },
+          {
+            "team_id": 9937,
+            "team": "Brentford",
+            "structural_quality": {
+              "observations": 12,
+              "effective_evidence": 7.248745,
+              "raw_weighted_mean": -0.120617,
+              "posterior_log_residual": -0.057337,
+              "posterior_multiplier": 0.944275,
+              "evidence_confidence": 0.475367,
+              "eligible": true,
+              "applied_to_champion": false
+            },
+            "player_alpha_formula_update_allowed": false
+          },
+          {
+            "team_id": 10204,
+            "team": "Brighton & Hove Albion",
+            "structural_quality": {
+              "observations": 12,
+              "effective_evidence": 7.083989,
+              "raw_weighted_mean": 0.048233,
+              "posterior_log_residual": 0.022652,
+              "posterior_multiplier": 1.022911,
+              "evidence_confidence": 0.469636,
+              "eligible": true,
+              "applied_to_champion": false
+            },
+            "player_alpha_formula_update_allowed": false
+          },
+          {
+            "team_id": 8455,
+            "team": "Chelsea",
+            "structural_quality": {
+              "observations": 12,
+              "effective_evidence": 6.538953,
+              "raw_weighted_mean": -0.145463,
+              "posterior_log_residual": -0.065422,
+              "posterior_multiplier": 0.936672,
+              "evidence_confidence": 0.449754,
+              "eligible": true,
+              "applied_to_champion": false
+            },
+            "player_alpha_formula_update_allowed": false
+          },
+          {
+            "team_id": 8669,
+            "team": "Coventry City",
+            "structural_quality": {
+              "observations": 12,
+              "effective_evidence": 6.793123,
+              "raw_weighted_mean": -0.088094,
+              "posterior_log_residual": -0.040454,
+              "posterior_multiplier": 0.960354,
+              "evidence_confidence": 0.459208,
+              "eligible": true,
+              "applied_to_champion": false
+            },
+            "player_alpha_formula_update_allowed": false
+          },
+          {
+            "team_id": 9826,
+            "team": "Crystal Palace",
+            "structural_quality": {
+              "observations": 12,
+              "effective_evidence": 6.402168,
+              "raw_weighted_mean": -0.209176,
+              "posterior_log_residual": -0.092985,
+              "posterior_multiplier": 0.911208,
+              "evidence_confidence": 0.444528,
+              "eligible": true,
+              "applied_to_champion": false
+            },
+            "player_alpha_formula_update_allowed": false
+          },
+          {
+            "team_id": 8668,
+            "team": "Everton",
+            "structural_quality": {
+              "observations": 12,
+              "effective_evidence": 6.606351,
+              "raw_weighted_mean": -0.077037,
+              "posterior_log_residual": -0.034843,
+              "posterior_multiplier": 0.965757,
+              "evidence_confidence": 0.452293,
+              "eligible": true,
+              "applied_to_champion": false
+            },
+            "player_alpha_formula_update_allowed": false
+          },
+          {
+            "team_id": 9879,
+            "team": "Fulham",
+            "structural_quality": {
+              "observations": 11,
+              "effective_evidence": 6.53364,
+              "raw_weighted_mean": 0.053692,
+              "posterior_log_residual": 0.024137,
+              "posterior_multiplier": 1.024431,
+              "evidence_confidence": 0.449553,
+              "eligible": true,
+              "applied_to_champion": false
+            },
+            "player_alpha_formula_update_allowed": false
+          },
+          {
+            "team_id": 8667,
+            "team": "Hull City",
+            "structural_quality": {
+              "observations": 12,
+              "effective_evidence": 7.716757,
+              "raw_weighted_mean": -0.015606,
+              "posterior_log_residual": -0.007662,
+              "posterior_multiplier": 0.992367,
+              "evidence_confidence": 0.490989,
+              "eligible": true,
+              "applied_to_champion": false
+            },
+            "player_alpha_formula_update_allowed": false
+          },
+          {
+            "team_id": 9902,
+            "team": "Ipswich Town",
+            "structural_quality": {
+              "observations": 12,
+              "effective_evidence": 6.319264,
+              "raw_weighted_mean": -0.145049,
+              "posterior_log_residual": -0.064012,
+              "posterior_multiplier": 0.937994,
+              "evidence_confidence": 0.441312,
+              "eligible": true,
+              "applied_to_champion": false
+            },
+            "player_alpha_formula_update_allowed": false
+          },
+          {
+            "team_id": 8463,
+            "team": "Leeds United",
+            "structural_quality": {
+              "observations": 12,
+              "effective_evidence": 7.211121,
+              "raw_weighted_mean": 0.131012,
+              "posterior_log_residual": 0.062109,
+              "posterior_multiplier": 1.064078,
+              "evidence_confidence": 0.474069,
+              "eligible": true,
+              "applied_to_champion": false
+            },
+            "player_alpha_formula_update_allowed": false
+          },
+          {
+            "team_id": 8650,
+            "team": "Liverpool",
+            "structural_quality": {
+              "observations": 12,
+              "effective_evidence": 6.80231,
+              "raw_weighted_mean": 0.14401,
+              "posterior_log_residual": 0.066179,
+              "posterior_multiplier": 1.068418,
+              "evidence_confidence": 0.459544,
+              "eligible": true,
+              "applied_to_champion": false
+            },
+            "player_alpha_formula_update_allowed": false
+          },
+          {
+            "team_id": 8456,
+            "team": "Manchester City",
+            "structural_quality": {
+              "observations": 12,
+              "effective_evidence": 7.081497,
+              "raw_weighted_mean": 0.045826,
+              "posterior_log_residual": 0.021518,
+              "posterior_multiplier": 1.021751,
+              "evidence_confidence": 0.469549,
+              "eligible": true,
+              "applied_to_champion": false
+            },
+            "player_alpha_formula_update_allowed": false
+          },
+          {
+            "team_id": 10260,
+            "team": "Manchester United",
+            "structural_quality": {
+              "observations": 12,
+              "effective_evidence": 6.981378,
+              "raw_weighted_mean": -0.203018,
+              "posterior_log_residual": -0.094607,
+              "posterior_multiplier": 0.90973,
+              "evidence_confidence": 0.466004,
+              "eligible": true,
+              "applied_to_champion": false
+            },
+            "player_alpha_formula_update_allowed": false
+          },
+          {
+            "team_id": 10261,
+            "team": "Newcastle United",
+            "structural_quality": {
+              "observations": 12,
+              "effective_evidence": 6.81025,
+              "raw_weighted_mean": -0.069736,
+              "posterior_log_residual": -0.032067,
+              "posterior_multiplier": 0.968442,
+              "evidence_confidence": 0.459834,
+              "eligible": true,
+              "applied_to_champion": false
+            },
+            "player_alpha_formula_update_allowed": false
+          },
+          {
+            "team_id": 10203,
+            "team": "Nottingham Forest",
+            "structural_quality": {
+              "observations": 12,
+              "effective_evidence": 7.594464,
+              "raw_weighted_mean": 0.087653,
+              "posterior_log_residual": 0.042687,
+              "posterior_multiplier": 1.043611,
+              "evidence_confidence": 0.486997,
+              "eligible": true,
+              "applied_to_champion": false
+            },
+            "player_alpha_formula_update_allowed": false
+          },
+          {
+            "team_id": 8472,
+            "team": "Sunderland",
+            "structural_quality": {
+              "observations": 12,
+              "effective_evidence": 6.813465,
+              "raw_weighted_mean": -0.025453,
+              "posterior_log_residual": -0.011707,
+              "posterior_multiplier": 0.988361,
+              "evidence_confidence": 0.459951,
+              "eligible": true,
+              "applied_to_champion": false
+            },
+            "player_alpha_formula_update_allowed": false
+          },
+          {
+            "team_id": 8586,
+            "team": "Tottenham Hotspur",
+            "structural_quality": {
+              "observations": 11,
+              "effective_evidence": 4.930225,
+              "raw_weighted_mean": 0.24908,
+              "posterior_log_residual": 0.094973,
+              "posterior_multiplier": 1.099629,
+              "evidence_confidence": 0.381295,
+              "eligible": true,
+              "applied_to_champion": false
+            },
+            "player_alpha_formula_update_allowed": false
+          }
+        ]
+      }
+    },
+    "champion_challenger": {
+      "method": "chronological pre-match-only residual replay",
+      "champion": {
+        "fixtures": 99,
+        "xg_side_mae": 0.580174,
+        "one_x_two_brier": 0.610167,
+        "one_x_two_accuracy": 0.484848,
+        "over_2_5_brier": 0.250711
+      },
+      "challenger": {
+        "fixtures": 99,
+        "xg_side_mae": 0.584715,
+        "one_x_two_brier": 0.609558,
+        "one_x_two_accuracy": 0.484848,
+        "over_2_5_brier": 0.247328
+      },
+      "improvement_positive_is_better": {
+        "xg_side_mae": -0.004541,
+        "one_x_two_brier": 0.000609,
+        "over_2_5_brier": 0.003383
+      },
+      "validation_rows": [
+        {
+          "match_id": 5795445,
+          "kickoff_utc": "2026-09-12T14:00:00Z",
+          "fixture": "AFC Bournemouth vs Brentford",
+          "home_log_xg_adjustment": 0.037186,
+          "away_log_xg_adjustment": -0.066129,
+          "champion": {
+            "xg_side_absolute_error": 1.4685540000000001,
+            "one_x_two_brier": 0.6487671643259998,
+            "one_x_two_hit": false,
+            "over_2_5_brier": 0.18046693459600002
+          },
+          "challenger": {
+            "xg_side_absolute_error": 1.3104754728809482,
+            "one_x_two_brier": 0.894741678872,
+            "one_x_two_hit": false,
+            "over_2_5_brier": 0.15628897155599997
+          }
+        },
+        {
+          "match_id": 5795446,
+          "kickoff_utc": "2026-09-12T14:00:00Z",
+          "fixture": "Aston Villa vs Nottingham Forest",
+          "home_log_xg_adjustment": -0.064436,
+          "away_log_xg_adjustment": -0.12,
+          "champion": {
+            "xg_side_absolute_error": 1.139338,
+            "one_x_two_brier": 0.738181990856,
+            "one_x_two_hit": false,
+            "over_2_5_brier": 0.300133048336
+          },
+          "challenger": {
+            "xg_side_absolute_error": 1.2023858329138228,
+            "one_x_two_brier": 0.6655928615890001,
+            "one_x_two_hit": false,
+            "over_2_5_brier": 0.325990753936
+          }
+        },
+        {
+          "match_id": 5795447,
+          "kickoff_utc": "2026-09-12T14:00:00Z",
+          "fixture": "Chelsea vs Hull City",
+          "home_log_xg_adjustment": -0.018939,
+          "away_log_xg_adjustment": -0.107266,
+          "champion": {
+            "xg_side_absolute_error": 1.271658,
+            "one_x_two_brier": 0.6947129079779999,
+            "one_x_two_hit": false,
+            "over_2_5_brier": 0.209651347129
+          },
+          "challenger": {
+            "xg_side_absolute_error": 1.3561044318646296,
+            "one_x_two_brier": 0.9435339207060001,
+            "one_x_two_hit": false,
+            "over_2_5_brier": 0.207711708516
+          }
+        },
+        {
+          "match_id": 5795449,
+          "kickoff_utc": "2026-09-12T14:00:00Z",
+          "fixture": "Crystal Palace vs Ipswich Town",
+          "home_log_xg_adjustment": -0.018348,
+          "away_log_xg_adjustment": 0.007756,
+          "champion": {
+            "xg_side_absolute_error": 1.322056,
+            "one_x_two_brier": 0.7640810545380001,
+            "one_x_two_hit": false,
+            "over_2_5_brier": 0.136172808256
+          },
+          "challenger": {
+            "xg_side_absolute_error": 1.276665254155849,
+            "one_x_two_brier": 0.675725765835,
+            "one_x_two_hit": false,
+            "over_2_5_brier": 0.11995347364899997
+          }
+        },
+        {
+          "match_id": 5795451,
+          "kickoff_utc": "2026-09-12T14:00:00Z",
+          "fixture": "Liverpool vs Fulham",
+          "home_log_xg_adjustment": -0.01051,
+          "away_log_xg_adjustment": -0.006683,
+          "champion": {
+            "xg_side_absolute_error": 1.379408,
+            "one_x_two_brier": 0.7254049955180001,
+            "one_x_two_hit": false,
+            "over_2_5_brier": 0.349994109609
+          },
+          "challenger": {
+            "xg_side_absolute_error": 1.3505050551566748,
+            "one_x_two_brier": 0.9555266944340001,
+            "one_x_two_hit": false,
+            "over_2_5_brier": 0.38206120832099993
+          }
+        },
+        {
+          "match_id": 5795454,
+          "kickoff_utc": "2026-09-12T16:30:00Z",
+          "fixture": "Tottenham Hotspur vs Everton",
+          "home_log_xg_adjustment": -0.033186,
+          "away_log_xg_adjustment": -0.064684,
+          "champion": {
+            "xg_side_absolute_error": 0.9332579999999999,
+            "one_x_two_brier": 0.595931171766,
+            "one_x_two_hit": true,
+            "over_2_5_brier": 0.227878297956
+          },
+          "challenger": {
+            "xg_side_absolute_error": 0.8051135834333465,
+            "one_x_two_brier": 0.8192046164419999,
+            "one_x_two_hit": false,
+            "over_2_5_brier": 0.23314701960899997
+          }
+        },
+        {
+          "match_id": 5795453,
+          "kickoff_utc": "2026-09-12T19:00:00Z",
+          "fixture": "Sunderland vs Arsenal",
+          "home_log_xg_adjustment": -0.112292,
+          "away_log_xg_adjustment": -0.117666,
+          "champion": {
+            "xg_side_absolute_error": 1.175992,
+            "one_x_two_brier": 0.512271713826,
+            "one_x_two_hit": true,
+            "over_2_5_brier": 0.17555597203599999
+          },
+          "challenger": {
+            "xg_side_absolute_error": 1.4492560021014356,
+            "one_x_two_brier": 0.407652885608,
+            "one_x_two_hit": true,
+            "over_2_5_brier": 0.14862412832400002
+          }
+        },
+        {
+          "match_id": 5795448,
+          "kickoff_utc": "2026-09-13T13:00:00Z",
+          "fixture": "Coventry City vs Brighton & Hove Albion",
+          "home_log_xg_adjustment": 0.088353,
+          "away_log_xg_adjustment": -0.027319,
+          "champion": {
+            "xg_side_absolute_error": 1.4458330000000001,
+            "one_x_two_brier": 0.669597246042,
+            "one_x_two_hit": false,
+            "over_2_5_brier": 0.20866441280400003
+          },
+          "challenger": {
+            "xg_side_absolute_error": 1.6245564864174054,
+            "one_x_two_brier": 0.6489819951859999,
+            "one_x_two_hit": false,
+            "over_2_5_brier": 0.15904064240100002
+          }
+        },
+        {
+          "match_id": 5795452,
+          "kickoff_utc": "2026-09-13T15:30:00Z",
+          "fixture": "Manchester United vs Manchester City",
+          "home_log_xg_adjustment": -0.00738,
+          "away_log_xg_adjustment": 0.019033,
+          "champion": {
+            "xg_side_absolute_error": 1.2746969999999997,
+            "one_x_two_brier": 0.6281439278659999,
+            "one_x_two_hit": true,
+            "over_2_5_brier": 0.385079820304
+          },
+          "challenger": {
+            "xg_side_absolute_error": 1.2961314653468734,
+            "one_x_two_brier": 0.5153074611499999,
+            "one_x_two_hit": true,
+            "over_2_5_brier": 0.434957397169
+          }
+        },
+        {
+          "match_id": 5795450,
+          "kickoff_utc": "2026-09-14T19:00:00Z",
+          "fixture": "Leeds United vs Newcastle United",
+          "home_log_xg_adjustment": 0.004293,
+          "away_log_xg_adjustment": -0.09495,
+          "champion": {
+            "xg_side_absolute_error": 0.8586340000000002,
+            "one_x_two_brier": 0.561747631482,
+            "one_x_two_hit": true,
+            "over_2_5_brier": 0.22871445408100002
+          },
+          "challenger": {
+            "xg_side_absolute_error": 0.7346251842729125,
+            "one_x_two_brier": 0.40265737656200007,
+            "one_x_two_hit": true,
+            "over_2_5_brier": 0.21719141744399995
+          }
+        },
+        {
+          "match_id": 5795456,
+          "kickoff_utc": "2026-09-18T19:00:00Z",
+          "fixture": "Brentford vs Chelsea",
+          "home_log_xg_adjustment": -0.082559,
+          "away_log_xg_adjustment": -0.035215,
+          "champion": {
+            "xg_side_absolute_error": 1.5405889999999998,
+            "one_x_two_brier": 0.4611362312000001,
+            "one_x_two_hit": true,
+            "over_2_5_brier": 0.1276061284
+          },
+          "challenger": {
+            "xg_side_absolute_error": 1.6303231504621891,
+            "one_x_two_brier": 0.5055430656079999,
+            "one_x_two_hit": true,
+            "over_2_5_brier": 0.15866041568399997
+          }
+        },
+        {
+          "match_id": 5795464,
+          "kickoff_utc": "2026-09-19T11:30:00Z",
+          "fixture": "Tottenham Hotspur vs Aston Villa",
+          "home_log_xg_adjustment": -0.12,
+          "away_log_xg_adjustment": -0.12,
+          "champion": {
+            "xg_side_absolute_error": 0.11657899999999999,
+            "one_x_two_brier": 0.7652793271999999,
+            "one_x_two_hit": false,
+            "over_2_5_brier": 0.27329892840000003
+          },
+          "challenger": {
+            "xg_side_absolute_error": 0.4109727097213811,
+            "one_x_two_brier": 0.7688108681210001,
+            "one_x_two_hit": false,
+            "over_2_5_brier": 0.352415573316
+          }
+        },
+        {
+          "match_id": 5795457,
+          "kickoff_utc": "2026-09-19T14:00:00Z",
+          "fixture": "Brighton & Hove Albion vs Arsenal",
+          "home_log_xg_adjustment": -0.001057,
+          "away_log_xg_adjustment": 0.065669,
+          "champion": {
+            "xg_side_absolute_error": 0.2597259999999999,
+            "one_x_two_brier": 0.6240282335999999,
+            "one_x_two_hit": false,
+            "over_2_5_brier": 0.20711600999999996
+          },
+          "challenger": {
+            "xg_side_absolute_error": 0.15878315396751108,
+            "one_x_two_brier": 0.6627216729419999,
+            "one_x_two_hit": false,
+            "over_2_5_brier": 0.18516153241600003
+          }
+        },
+        {
+          "match_id": 5795458,
+          "kickoff_utc": "2026-09-19T14:00:00Z",
+          "fixture": "Everton vs Ipswich Town",
+          "home_log_xg_adjustment": -0.104968,
+          "away_log_xg_adjustment": -0.09473,
+          "champion": {
+            "xg_side_absolute_error": 0.810694,
+            "one_x_two_brier": 0.4255227487999999,
+            "one_x_two_hit": true,
+            "over_2_5_brier": 0.2995591824
+          },
+          "challenger": {
+            "xg_side_absolute_error": 1.0852961589144139,
+            "one_x_two_brier": 0.441650525609,
+            "one_x_two_hit": true,
+            "over_2_5_brier": 0.2306304576
+          }
+        },
+        {
+          "match_id": 5795462,
+          "kickoff_utc": "2026-09-19T14:00:00Z",
+          "fixture": "Newcastle United vs Hull City",
+          "home_log_xg_adjustment": -0.12,
+          "away_log_xg_adjustment": -0.089222,
+          "champion": {
+            "xg_side_absolute_error": 0.5784910000000001,
+            "one_x_two_brier": 0.4099987448000001,
+            "one_x_two_hit": true,
+            "over_2_5_brier": 0.22873262760000002
+          },
+          "challenger": {
+            "xg_side_absolute_error": 0.5505832688997114,
+            "one_x_two_brier": 0.4546404624559999,
+            "one_x_two_hit": true,
+            "over_2_5_brier": 0.301515202816
+          }
+        },
+        {
+          "match_id": 5795463,
+          "kickoff_utc": "2026-09-19T16:30:00Z",
+          "fixture": "Nottingham Forest vs Coventry City",
+          "home_log_xg_adjustment": 0.075774,
+          "away_log_xg_adjustment": -0.028185,
+          "champion": {
+            "xg_side_absolute_error": 0.8665470000000001,
+            "one_x_two_brier": 0.8492031224000001,
+            "one_x_two_hit": false,
+            "over_2_5_brier": 0.2415919104
+          },
+          "challenger": {
+            "xg_side_absolute_error": 0.9597788439688212,
+            "one_x_two_brier": 0.9194219850140001,
+            "one_x_two_hit": false,
+            "over_2_5_brier": 0.26382810416400004
+          }
+        },
+        {
+          "match_id": 5795455,
+          "kickoff_utc": "2026-09-20T13:00:00Z",
+          "fixture": "AFC Bournemouth vs Liverpool",
+          "home_log_xg_adjustment": -0.056817,
+          "away_log_xg_adjustment": -0.12,
+          "champion": {
+            "xg_side_absolute_error": 1.187271,
+            "one_x_two_brier": 0.7444473992,
+            "one_x_two_hit": false,
+            "over_2_5_brier": 0.30900257440000006
+          },
+          "challenger": {
+            "xg_side_absolute_error": 1.2439120706442939,
+            "one_x_two_brier": 0.788943337763,
+            "one_x_two_hit": false,
+            "over_2_5_brier": 0.2502500625
+          }
+        },
+        {
+          "match_id": 5795460,
+          "kickoff_utc": "2026-09-20T13:00:00Z",
+          "fixture": "Leeds United vs Crystal Palace",
+          "home_log_xg_adjustment": 0.082266,
+          "away_log_xg_adjustment": -0.097342,
+          "champion": {
+            "xg_side_absolute_error": 0.743798,
+            "one_x_two_brier": 0.9567781735999998,
+            "one_x_two_hit": false,
+            "over_2_5_brier": 0.36418811040000004
+          },
+          "challenger": {
+            "xg_side_absolute_error": 0.7984960865755513,
+            "one_x_two_brier": 1.033186276514,
+            "one_x_two_hit": false,
+            "over_2_5_brier": 0.376360164324
+          }
+        },
+        {
+          "match_id": 5795461,
+          "kickoff_utc": "2026-09-20T13:00:00Z",
+          "fixture": "Manchester City vs Sunderland",
+          "home_log_xg_adjustment": -0.06183,
+          "away_log_xg_adjustment": 0.03005,
+          "champion": {
+            "xg_side_absolute_error": 3.543011,
+            "one_x_two_brier": 0.2270317784,
+            "one_x_two_hit": true,
+            "over_2_5_brier": 0.20948929
+          },
+          "challenger": {
+            "xg_side_absolute_error": 3.631039286020128,
+            "one_x_two_brier": 0.265644615385,
+            "one_x_two_hit": true,
+            "over_2_5_brier": 0.22972177984899997
+          }
+        },
+        {
+          "match_id": 5795459,
+          "kickoff_utc": "2026-09-20T15:30:00Z",
+          "fixture": "Fulham vs Manchester United",
+          "home_log_xg_adjustment": -0.074727,
+          "away_log_xg_adjustment": -0.051451,
+          "champion": {
+            "xg_side_absolute_error": 0.3761110000000001,
+            "one_x_two_brier": 0.8573055752,
+            "one_x_two_hit": false,
+            "over_2_5_brier": 0.3049911076
+          },
+          "challenger": {
+            "xg_side_absolute_error": 0.5040060982562773,
+            "one_x_two_brier": 0.8524811874050001,
+            "one_x_two_hit": false,
+            "over_2_5_brier": 0.260390781225
+          }
+        },
+        {
+          "match_id": 5795465,
+          "kickoff_utc": "2026-10-10T11:30:00Z",
+          "fixture": "Arsenal vs Leeds United",
+          "home_log_xg_adjustment": -0.021117,
+          "away_log_xg_adjustment": -0.028653,
+          "champion": {
+            "xg_side_absolute_error": 0.8644360000000001,
+            "one_x_two_brier": 0.27203719919999997,
+            "one_x_two_hit": true,
+            "over_2_5_brier": 0.25286817959999996
+          },
+          "challenger": {
+            "xg_side_absolute_error": 0.8754085068124339,
+            "one_x_two_brier": 0.276985369285,
+            "one_x_two_hit": true,
+            "over_2_5_brier": 0.26748653048099996
+          }
+        },
+        {
+          "match_id": 5795466,
+          "kickoff_utc": "2026-10-10T14:00:00Z",
+          "fixture": "Aston Villa vs Brentford",
+          "home_log_xg_adjustment": -0.05717,
+          "away_log_xg_adjustment": -0.087091,
+          "champion": {
+            "xg_side_absolute_error": 1.2001149999999996,
+            "one_x_two_brier": 0.8632791512,
+            "one_x_two_hit": false,
+            "over_2_5_brier": 0.17821906559999998
+          },
+          "challenger": {
+            "xg_side_absolute_error": 1.15958216301349,
+            "one_x_two_brier": 0.838370397038,
+            "one_x_two_hit": false,
+            "over_2_5_brier": 0.21990190996900005
+          }
+        },
+        {
+          "match_id": 5795467,
+          "kickoff_utc": "2026-10-10T14:00:00Z",
+          "fixture": "Chelsea vs AFC Bournemouth",
+          "home_log_xg_adjustment": -0.12,
+          "away_log_xg_adjustment": -0.005903,
+          "champion": {
+            "xg_side_absolute_error": 0.6356170000000001,
+            "one_x_two_brier": 0.5641521223999999,
+            "one_x_two_hit": true,
+            "over_2_5_brier": 0.16104169
+          },
+          "challenger": {
+            "xg_side_absolute_error": 0.448244566930156,
+            "one_x_two_brier": 0.650559329826,
+            "one_x_two_hit": false,
+            "over_2_5_brier": 0.19312245484899998
+          }
+        },
+        {
+          "match_id": 5795471,
+          "kickoff_utc": "2026-10-10T14:00:00Z",
+          "fixture": "Ipswich Town vs Fulham",
+          "home_log_xg_adjustment": -0.013933,
+          "away_log_xg_adjustment": -0.045472,
+          "champion": {
+            "xg_side_absolute_error": 0.9340380000000001,
+            "one_x_two_brier": 0.47412982159999995,
+            "one_x_two_hit": true,
+            "over_2_5_brier": 0.1929669184
+          },
+          "challenger": {
+            "xg_side_absolute_error": 0.9710381055611133,
+            "one_x_two_brier": 0.461585116482,
+            "one_x_two_hit": true,
+            "over_2_5_brier": 0.207870341184
+          }
+        },
+        {
+          "match_id": 5795474,
+          "kickoff_utc": "2026-10-10T14:00:00Z",
+          "fixture": "Sunderland vs Brighton & Hove Albion",
+          "home_log_xg_adjustment": 0.12,
+          "away_log_xg_adjustment": 0.071902,
+          "champion": {
+            "xg_side_absolute_error": 1.035381,
+            "one_x_two_brier": 0.5503445912,
+            "one_x_two_hit": true,
+            "over_2_5_brier": 0.3778315024
+          },
+          "challenger": {
+            "xg_side_absolute_error": 1.3531681873049557,
+            "one_x_two_brier": 0.5752710938419998,
+            "one_x_two_hit": false,
+            "over_2_5_brier": 0.45701385678399997
+          }
+        },
+        {
+          "match_id": 5795473,
+          "kickoff_utc": "2026-10-10T16:30:00Z",
+          "fixture": "Manchester United vs Tottenham Hotspur",
+          "home_log_xg_adjustment": -0.067492,
+          "away_log_xg_adjustment": -0.035749,
+          "champion": {
+            "xg_side_absolute_error": 1.695712,
+            "one_x_two_brier": 0.9785539232,
+            "one_x_two_hit": false,
+            "over_2_5_brier": 0.31310739359999995
+          },
+          "challenger": {
+            "xg_side_absolute_error": 1.6079514049348584,
+            "one_x_two_brier": 0.9430293018739999,
+            "one_x_two_hit": false,
+            "over_2_5_brier": 0.268170693904
+          }
+        },
+        {
+          "match_id": 5795469,
+          "kickoff_utc": "2026-10-11T13:00:00Z",
+          "fixture": "Crystal Palace vs Nottingham Forest",
+          "home_log_xg_adjustment": -0.103907,
+          "away_log_xg_adjustment": -0.001562,
+          "champion": {
+            "xg_side_absolute_error": 3.002905,
+            "one_x_two_brier": 0.5994074072000001,
+            "one_x_two_hit": false,
+            "over_2_5_brier": 0.23203489000000002
+          },
+          "challenger": {
+            "xg_side_absolute_error": 3.1404736674520355,
+            "one_x_two_brier": 0.669048920574,
+            "one_x_two_hit": false,
+            "over_2_5_brier": 0.266298313681
+          }
+        },
+        {
+          "match_id": 5795470,
+          "kickoff_utc": "2026-10-11T13:00:00Z",
+          "fixture": "Hull City vs Everton",
+          "home_log_xg_adjustment": -0.045373,
+          "away_log_xg_adjustment": -0.018235,
+          "champion": {
+            "xg_side_absolute_error": 0.503493,
+            "one_x_two_brier": 0.8006531624,
+            "one_x_two_hit": false,
+            "over_2_5_brier": 0.29743934439999997
+          },
+          "challenger": {
+            "xg_side_absolute_error": 0.5814171345972743,
+            "one_x_two_brier": 0.7897614535999999,
+            "one_x_two_hit": false,
+            "over_2_5_brier": 0.3161351830810001
+          }
+        },
+        {
+          "match_id": 5795472,
+          "kickoff_utc": "2026-10-11T15:30:00Z",
+          "fixture": "Liverpool vs Manchester City",
+          "home_log_xg_adjustment": -0.00515,
+          "away_log_xg_adjustment": -0.075709,
+          "champion": {
+            "xg_side_absolute_error": 0.6677329999999999,
+            "one_x_two_brier": 0.5745711584,
+            "one_x_two_hit": true,
+            "over_2_5_brier": 0.19758025
+          },
+          "challenger": {
+            "xg_side_absolute_error": 0.5536361222060622,
+            "one_x_two_brier": 0.623636152994,
+            "one_x_two_hit": false,
+            "over_2_5_brier": 0.226349480644
+          }
+        },
+        {
+          "match_id": 5795468,
+          "kickoff_utc": "2026-10-12T19:00:00Z",
+          "fixture": "Coventry City vs Newcastle United",
+          "home_log_xg_adjustment": -0.027443,
+          "away_log_xg_adjustment": -0.076941,
+          "champion": {
+            "xg_side_absolute_error": 0.5947070000000003,
+            "one_x_two_brier": 0.4981681751999999,
+            "one_x_two_hit": true,
+            "over_2_5_brier": 0.21851885159999998
+          },
+          "challenger": {
+            "xg_side_absolute_error": 0.6492726011669898,
+            "one_x_two_brier": 0.47839587126700006,
+            "one_x_two_hit": true,
+            "over_2_5_brier": 0.25109219028099994
+          }
+        },
+        {
+          "match_id": 5795478,
+          "kickoff_utc": "2026-10-17T11:30:00Z",
+          "fixture": "Everton vs Chelsea",
+          "home_log_xg_adjustment": 0.047373,
+          "away_log_xg_adjustment": -0.085489,
+          "champion": {
+            "xg_side_absolute_error": 1.4932690000000002,
+            "one_x_two_brier": 0.7955923416,
+            "one_x_two_hit": false,
+            "over_2_5_brier": 0.3542630399999999
+          },
+          "challenger": {
+            "xg_side_absolute_error": 1.6858978873599122,
+            "one_x_two_brier": 0.893873872381,
+            "one_x_two_hit": false,
+            "over_2_5_brier": 0.345056382225
+          }
+        },
+        {
+          "match_id": 5795476,
+          "kickoff_utc": "2026-10-17T14:00:00Z",
+          "fixture": "Brentford vs Liverpool",
+          "home_log_xg_adjustment": -0.12,
+          "away_log_xg_adjustment": -0.046897,
+          "champion": {
+            "xg_side_absolute_error": 0.8521599999999999,
+            "one_x_two_brier": 0.6341797655999999,
+            "one_x_two_hit": false,
+            "over_2_5_brier": 0.1849516036
+          },
+          "challenger": {
+            "xg_side_absolute_error": 0.7448560558445813,
+            "one_x_two_brier": 0.5916427750159999,
+            "one_x_two_hit": true,
+            "over_2_5_brier": 0.23566946976399994
+          }
+        },
+        {
+          "match_id": 5795479,
+          "kickoff_utc": "2026-10-17T14:00:00Z",
+          "fixture": "Fulham vs Hull City",
+          "home_log_xg_adjustment": 0.010329,
+          "away_log_xg_adjustment": -0.033467,
+          "champion": {
+            "xg_side_absolute_error": 1.25792,
+            "one_x_two_brier": 0.37744256,
+            "one_x_two_hit": true,
+            "over_2_5_brier": 0.2798198404
+          },
+          "challenger": {
+            "xg_side_absolute_error": 1.2381499213029805,
+            "one_x_two_brier": 0.3553152772459999,
+            "one_x_two_hit": true,
+            "over_2_5_brier": 0.27596320368399996
+          }
+        },
+        {
+          "match_id": 5795481,
+          "kickoff_utc": "2026-10-17T14:00:00Z",
+          "fixture": "Manchester City vs Ipswich Town",
+          "home_log_xg_adjustment": -0.021839,
+          "away_log_xg_adjustment": -0.02754,
+          "champion": {
+            "xg_side_absolute_error": 1.8290480000000002,
+            "one_x_two_brier": 0.17435394959999997,
+            "one_x_two_hit": true,
+            "over_2_5_brier": 0.11614464
+          },
+          "challenger": {
+            "xg_side_absolute_error": 1.907943050340874,
+            "one_x_two_brier": 0.17869269434599996,
+            "one_x_two_hit": true,
+            "over_2_5_brier": 0.12889105219600003
+          }
+        },
+        {
+          "match_id": 5795482,
+          "kickoff_utc": "2026-10-17T16:30:00Z",
+          "fixture": "Newcastle United vs Aston Villa",
+          "home_log_xg_adjustment": -0.08207,
+          "away_log_xg_adjustment": 0.000661,
+          "champion": {
+            "xg_side_absolute_error": 0.7605489999999999,
+            "one_x_two_brier": 0.6658684343999999,
+            "one_x_two_hit": false,
+            "over_2_5_brier": 0.3628375696
+          },
+          "challenger": {
+            "xg_side_absolute_error": 0.6291758831473213,
+            "one_x_two_brier": 0.6103782394579998,
+            "one_x_two_hit": false,
+            "over_2_5_brier": 0.332699393601
+          }
+        },
+        {
+          "match_id": 5795475,
+          "kickoff_utc": "2026-10-18T13:00:00Z",
+          "fixture": "AFC Bournemouth vs Sunderland",
+          "home_log_xg_adjustment": -0.033698,
+          "away_log_xg_adjustment": -0.011686,
+          "champion": {
+            "xg_side_absolute_error": 3.694709,
+            "one_x_two_brier": 0.40336808,
+            "one_x_two_hit": true,
+            "over_2_5_brier": 0.30704897439999995
+          },
+          "challenger": {
+            "xg_side_absolute_error": 3.7363520245908015,
+            "one_x_two_brier": 0.41814756181300006,
+            "one_x_two_hit": true,
+            "over_2_5_brier": 0.289784115856
+          }
+        },
+        {
+          "match_id": 5795477,
+          "kickoff_utc": "2026-10-18T13:00:00Z",
+          "fixture": "Brighton & Hove Albion vs Crystal Palace",
+          "home_log_xg_adjustment": 0.09634,
+          "away_log_xg_adjustment": 0.002476,
+          "champion": {
+            "xg_side_absolute_error": 0.705948,
+            "one_x_two_brier": 0.20752100880000002,
+            "one_x_two_hit": true,
+            "over_2_5_brier": 0.10919059359999997
+          },
+          "challenger": {
+            "xg_side_absolute_error": 0.9421594383432359,
+            "one_x_two_brier": 0.16327441181600003,
+            "one_x_two_hit": true,
+            "over_2_5_brier": 0.08030535792400001
+          }
+        },
+        {
+          "match_id": 5795480,
+          "kickoff_utc": "2026-10-18T13:00:00Z",
+          "fixture": "Leeds United vs Manchester United",
+          "home_log_xg_adjustment": 0.000593,
+          "away_log_xg_adjustment": -0.041965,
+          "champion": {
+            "xg_side_absolute_error": 0.44267,
+            "one_x_two_brier": 0.8321804855999999,
+            "one_x_two_hit": false,
+            "over_2_5_brier": 0.26733036160000007
+          },
+          "challenger": {
+            "xg_side_absolute_error": 0.3862663204009352,
+            "one_x_two_brier": 0.8271313681940001,
+            "one_x_two_hit": false,
+            "over_2_5_brier": 0.255700126224
+          }
+        },
+        {
+          "match_id": 5795483,
+          "kickoff_utc": "2026-10-18T15:30:00Z",
+          "fixture": "Nottingham Forest vs Arsenal",
+          "home_log_xg_adjustment": 0.027664,
+          "away_log_xg_adjustment": 0.047323,
+          "champion": {
+            "xg_side_absolute_error": 0.5203559999999999,
+            "one_x_two_brier": 0.4189049384,
+            "one_x_two_hit": true,
+            "over_2_5_brier": 0.21967969
+          },
+          "challenger": {
+            "xg_side_absolute_error": 0.6228326580928639,
+            "one_x_two_brier": 0.396203231322,
+            "one_x_two_hit": true,
+            "over_2_5_brier": 0.24723468952899996
+          }
+        },
+        {
+          "match_id": 5795484,
+          "kickoff_utc": "2026-10-19T19:00:00Z",
+          "fixture": "Tottenham Hotspur vs Coventry City",
+          "home_log_xg_adjustment": 0.016378,
+          "away_log_xg_adjustment": -0.094096,
+          "champion": {
+            "xg_side_absolute_error": 0.9455300000000001,
+            "one_x_two_brier": 0.4172806368,
+            "one_x_two_hit": true,
+            "over_2_5_brier": 0.2758770575999999
+          },
+          "challenger": {
+            "xg_side_absolute_error": 0.8742597848521989,
+            "one_x_two_brier": 0.3721935108500001,
+            "one_x_two_hit": true,
+            "over_2_5_brier": 0.294546083841
+          }
+        },
+        {
+          "match_id": 5795491,
+          "kickoff_utc": "2026-10-23T19:00:00Z",
+          "fixture": "Ipswich Town vs Nottingham Forest",
+          "home_log_xg_adjustment": 0.003991,
+          "away_log_xg_adjustment": 0.060771,
+          "champion": {
+            "xg_side_absolute_error": 1.810777,
+            "one_x_two_brier": 0.8523349687999999,
+            "one_x_two_hit": false,
+            "over_2_5_brier": 0.3226467204
+          },
+          "challenger": {
+            "xg_side_absolute_error": 1.7233658689790066,
+            "one_x_two_brier": 0.8674506019339999,
+            "one_x_two_hit": false,
+            "over_2_5_brier": 0.34765764062499993
+          }
+        },
+        {
+          "match_id": 5795486,
+          "kickoff_utc": "2026-10-24T11:30:00Z",
+          "fixture": "Aston Villa vs Manchester City",
+          "home_log_xg_adjustment": 0.017412,
+          "away_log_xg_adjustment": -0.068776,
+          "champion": {
+            "xg_side_absolute_error": 0.9785499999999999,
+            "one_x_two_brier": 0.7559114168000001,
+            "one_x_two_hit": false,
+            "over_2_5_brier": 0.15041986559999998
+          },
+          "challenger": {
+            "xg_side_absolute_error": 0.8861993703783894,
+            "one_x_two_brier": 0.6881090477220001,
+            "one_x_two_hit": false,
+            "over_2_5_brier": 0.168689275524
+          }
+        },
+        {
+          "match_id": 5795485,
+          "kickoff_utc": "2026-10-24T14:00:00Z",
+          "fixture": "Arsenal vs Everton",
+          "home_log_xg_adjustment": -0.017362,
+          "away_log_xg_adjustment": -0.12,
+          "champion": {
+            "xg_side_absolute_error": 0.4560009999999999,
+            "one_x_two_brier": 0.2658439832,
+            "one_x_two_hit": true,
+            "over_2_5_brier": 0.24518342559999998
+          },
+          "challenger": {
+            "xg_side_absolute_error": 0.3857582068139527,
+            "one_x_two_brier": 0.24364040661800002,
+            "one_x_two_hit": true,
+            "over_2_5_brier": 0.21334421966400002
+          }
+        },
+        {
+          "match_id": 5795488,
+          "kickoff_utc": "2026-10-24T14:00:00Z",
+          "fixture": "Coventry City vs Fulham",
+          "home_log_xg_adjustment": -0.12,
+          "away_log_xg_adjustment": -0.022439,
+          "champion": {
+            "xg_side_absolute_error": 1.6023919999999998,
+            "one_x_two_brier": 0.6074043488,
+            "one_x_two_hit": false,
+            "over_2_5_brier": 0.25042017639999997
+          },
+          "challenger": {
+            "xg_side_absolute_error": 1.4213945675744337,
+            "one_x_two_brier": 0.562463598894,
+            "one_x_two_hit": true,
+            "over_2_5_brier": 0.203766474025
+          }
+        },
+        {
+          "match_id": 5795487,
+          "kickoff_utc": "2026-10-24T16:30:00Z",
+          "fixture": "Chelsea vs Tottenham Hotspur",
+          "home_log_xg_adjustment": -0.12,
+          "away_log_xg_adjustment": -0.12,
+          "champion": {
+            "xg_side_absolute_error": 1.6231490000000002,
+            "one_x_two_brier": 0.7569597048,
+            "one_x_two_hit": false,
+            "over_2_5_brier": 0.2894224804
+          },
+          "challenger": {
+            "xg_side_absolute_error": 1.302777748364778,
+            "one_x_two_brier": 0.756356875254,
+            "one_x_two_hit": false,
+            "over_2_5_brier": 0.21110349159999997
+          }
+        },
+        {
+          "match_id": 5795489,
+          "kickoff_utc": "2026-10-25T14:00:00Z",
+          "fixture": "Crystal Palace vs Newcastle United",
+          "home_log_xg_adjustment": -0.014823,
+          "away_log_xg_adjustment": -0.009877,
+          "champion": {
+            "xg_side_absolute_error": 0.6752909999999999,
+            "one_x_two_brier": 0.62960846,
+            "one_x_two_hit": false,
+            "over_2_5_brier": 0.38835331239999993
+          },
+          "challenger": {
+            "xg_side_absolute_error": 0.6355706058773858,
+            "one_x_two_brier": 0.626231092838,
+            "one_x_two_hit": false,
+            "over_2_5_brier": 0.378193020676
+          }
+        },
+        {
+          "match_id": 5795490,
+          "kickoff_utc": "2026-10-25T14:00:00Z",
+          "fixture": "Hull City vs Brentford",
+          "home_log_xg_adjustment": -0.081424,
+          "away_log_xg_adjustment": -0.099942,
+          "champion": {
+            "xg_side_absolute_error": 0.4961039999999999,
+            "one_x_two_brier": 0.8503757912000001,
+            "one_x_two_hit": false,
+            "over_2_5_brier": 0.2807304256
+          },
+          "challenger": {
+            "xg_side_absolute_error": 0.7419146476223621,
+            "one_x_two_brier": 0.815665175432,
+            "one_x_two_hit": false,
+            "over_2_5_brier": 0.224229713841
+          }
+        },
+        {
+          "match_id": 5795492,
+          "kickoff_utc": "2026-10-25T14:00:00Z",
+          "fixture": "Liverpool vs Brighton & Hove Albion",
+          "home_log_xg_adjustment": -0.104629,
+          "away_log_xg_adjustment": -0.10867,
+          "champion": {
+            "xg_side_absolute_error": 0.4762979999999999,
+            "one_x_two_brier": 0.5942068255999999,
+            "one_x_two_hit": false,
+            "over_2_5_brier": 0.33325219840000003
+          },
+          "challenger": {
+            "xg_side_absolute_error": 0.1732018602752916,
+            "one_x_two_brier": 0.5973409081139999,
+            "one_x_two_hit": true,
+            "over_2_5_brier": 0.254731174681
+          }
+        },
+        {
+          "match_id": 5795493,
+          "kickoff_utc": "2026-10-25T14:00:00Z",
+          "fixture": "Manchester United vs AFC Bournemouth",
+          "home_log_xg_adjustment": -0.12,
+          "away_log_xg_adjustment": 0.037087,
+          "champion": {
+            "xg_side_absolute_error": 1.1561000000000001,
+            "one_x_two_brier": 0.6708261368,
+            "one_x_two_hit": false,
+            "over_2_5_brier": 0.20691581439999995
+          },
+          "challenger": {
+            "xg_side_absolute_error": 0.934494349985924,
+            "one_x_two_brier": 0.578026710002,
+            "one_x_two_hit": true,
+            "over_2_5_brier": 0.23664041284900003
+          }
+        },
+        {
+          "match_id": 5795494,
+          "kickoff_utc": "2026-10-25T16:30:00Z",
+          "fixture": "Sunderland vs Leeds United",
+          "home_log_xg_adjustment": -0.081085,
+          "away_log_xg_adjustment": 0.060041,
+          "champion": {
+            "xg_side_absolute_error": 1.1820780000000002,
+            "one_x_two_brier": 0.8334725768,
+            "one_x_two_hit": false,
+            "over_2_5_brier": 0.2743035876
+          },
+          "challenger": {
+            "xg_side_absolute_error": 1.1649045030658023,
+            "one_x_two_brier": 0.8451207952819999,
+            "one_x_two_hit": false,
+            "over_2_5_brier": 0.27011719398399997
+          }
+        },
+        {
+          "match_id": 5795498,
+          "kickoff_utc": "2026-10-31T12:30:00Z",
+          "fixture": "Chelsea vs Manchester United",
+          "home_log_xg_adjustment": -0.103648,
+          "away_log_xg_adjustment": -0.12,
+          "champion": {
+            "xg_side_absolute_error": 1.535051,
+            "one_x_two_brier": 0.4906012104,
+            "one_x_two_hit": true,
+            "over_2_5_brier": 0.31299549159999995
+          },
+          "challenger": {
+            "xg_side_absolute_error": 1.6156820518063144,
+            "one_x_two_brier": 0.499398986114,
+            "one_x_two_hit": true,
+            "over_2_5_brier": 0.240248002801
+          }
+        },
+        {
+          "match_id": 5795495,
+          "kickoff_utc": "2026-10-31T15:00:00Z",
+          "fixture": "AFC Bournemouth vs Leeds United",
+          "home_log_xg_adjustment": 0.005684,
+          "away_log_xg_adjustment": -0.12,
+          "champion": {
+            "xg_side_absolute_error": 0.755763,
+            "one_x_two_brier": 0.3603023288,
+            "one_x_two_hit": true,
+            "over_2_5_brier": 0.2703376036
+          },
+          "challenger": {
+            "xg_side_absolute_error": 0.6412987315963108,
+            "one_x_two_brier": 0.321318840858,
+            "one_x_two_hit": true,
+            "over_2_5_brier": 0.24195380454399998
+          }
+        },
+        {
+          "match_id": 5795497,
+          "kickoff_utc": "2026-10-31T15:00:00Z",
+          "fixture": "Brentford vs Nottingham Forest",
+          "home_log_xg_adjustment": -0.109291,
+          "away_log_xg_adjustment": 0.098088,
+          "champion": {
+            "xg_side_absolute_error": 1.5296320000000003,
+            "one_x_two_brier": 0.5007495368,
+            "one_x_two_hit": true,
+            "over_2_5_brier": 0.292681
+          },
+          "challenger": {
+            "xg_side_absolute_error": 1.5070875684694465,
+            "one_x_two_brier": 0.6326369904499999,
+            "one_x_two_hit": false,
+            "over_2_5_brier": 0.28834537248399994
+          }
+        },
+        {
+          "match_id": 5795499,
+          "kickoff_utc": "2026-10-31T15:00:00Z",
+          "fixture": "Coventry City vs Sunderland",
+          "home_log_xg_adjustment": -0.104362,
+          "away_log_xg_adjustment": -0.12,
+          "champion": {
+            "xg_side_absolute_error": 1.36948,
+            "one_x_two_brier": 0.49554286639999995,
+            "one_x_two_hit": true,
+            "over_2_5_brier": 0.24245775999999994
+          },
+          "challenger": {
+            "xg_side_absolute_error": 1.3628819420095675,
+            "one_x_two_brier": 0.50622486705,
+            "one_x_two_hit": true,
+            "over_2_5_brier": 0.3224422656
+          }
+        },
+        {
+          "match_id": 5795500,
+          "kickoff_utc": "2026-10-31T15:00:00Z",
+          "fixture": "Hull City vs Ipswich Town",
+          "home_log_xg_adjustment": -0.040045,
+          "away_log_xg_adjustment": -0.076306,
+          "champion": {
+            "xg_side_absolute_error": 1.078173,
+            "one_x_two_brier": 0.8529597944,
+            "one_x_two_hit": false,
+            "over_2_5_brier": 0.19333609
+          },
+          "challenger": {
+            "xg_side_absolute_error": 0.9146832609942579,
+            "one_x_two_brier": 0.8341060257139999,
+            "one_x_two_hit": false,
+            "over_2_5_brier": 0.230712105625
+          }
+        },
+        {
+          "match_id": 5795502,
+          "kickoff_utc": "2026-10-31T15:00:00Z",
+          "fixture": "Manchester City vs Brighton & Hove Albion",
+          "home_log_xg_adjustment": -0.06356,
+          "away_log_xg_adjustment": -0.056717,
+          "champion": {
+            "xg_side_absolute_error": 0.6607350000000001,
+            "one_x_two_brier": 0.8608946784,
+            "one_x_two_hit": false,
+            "over_2_5_brier": 0.40983043239999994
+          },
+          "challenger": {
+            "xg_side_absolute_error": 0.4661580929298321,
+            "one_x_two_brier": 0.8454387097849999,
+            "one_x_two_hit": false,
+            "over_2_5_brier": 0.36020162822400004
+          }
+        },
+        {
+          "match_id": 5795504,
+          "kickoff_utc": "2026-10-31T17:30:00Z",
+          "fixture": "Tottenham Hotspur vs Crystal Palace",
+          "home_log_xg_adjustment": -0.060229,
+          "away_log_xg_adjustment": -0.12,
+          "champion": {
+            "xg_side_absolute_error": 2.704378,
+            "one_x_two_brier": 0.3484599656000001,
+            "one_x_two_hit": true,
+            "over_2_5_brier": 0.29008996
+          },
+          "challenger": {
+            "xg_side_absolute_error": 2.6802549291346005,
+            "one_x_two_brier": 0.337589894726,
+            "one_x_two_hit": true,
+            "over_2_5_brier": 0.2368671561
+          }
+        },
+        {
+          "match_id": 5795496,
+          "kickoff_utc": "2026-10-31T20:00:00Z",
+          "fixture": "Aston Villa vs Fulham",
+          "home_log_xg_adjustment": -0.12,
+          "away_log_xg_adjustment": -0.12,
+          "champion": {
+            "xg_side_absolute_error": 1.3386620000000002,
+            "one_x_two_brier": 0.8523642872000001,
+            "one_x_two_hit": false,
+            "over_2_5_brier": 0.2638465956
+          },
+          "challenger": {
+            "xg_side_absolute_error": 1.6475205082178328,
+            "one_x_two_brier": 0.8085463014329999,
+            "one_x_two_hit": false,
+            "over_2_5_brier": 0.190229439409
+          }
+        },
+        {
+          "match_id": 5795501,
+          "kickoff_utc": "2026-11-01T16:30:00Z",
+          "fixture": "Liverpool vs Arsenal",
+          "home_log_xg_adjustment": -0.12,
+          "away_log_xg_adjustment": -0.093578,
+          "champion": {
+            "xg_side_absolute_error": 0.43784899999999993,
+            "one_x_two_brier": 0.5753452632000001,
+            "one_x_two_hit": true,
+            "over_2_5_brier": 0.2007398416
+          },
+          "challenger": {
+            "xg_side_absolute_error": 0.18897823939331504,
+            "one_x_two_brier": 0.5782873849619999,
+            "one_x_two_hit": true,
+            "over_2_5_brier": 0.146207581641
+          }
+        },
+        {
+          "match_id": 5795503,
+          "kickoff_utc": "2026-11-02T20:00:00Z",
+          "fixture": "Newcastle United vs Everton",
+          "home_log_xg_adjustment": -0.070669,
+          "away_log_xg_adjustment": -0.063444,
+          "champion": {
+            "xg_side_absolute_error": 1.1854619999999998,
+            "one_x_two_brier": 0.6604573255999999,
+            "one_x_two_hit": false,
+            "over_2_5_brier": 0.30775865760000004
+          },
+          "challenger": {
+            "xg_side_absolute_error": 1.166896639069029,
+            "one_x_two_brier": 0.6545226623820001,
+            "one_x_two_hit": false,
+            "over_2_5_brier": 0.25814020562500006
+          }
+        },
+        {
+          "match_id": 5795508,
+          "kickoff_utc": "2026-11-06T20:00:00Z",
+          "fixture": "Everton vs Coventry City",
+          "home_log_xg_adjustment": -0.073403,
+          "away_log_xg_adjustment": -0.12,
+          "champion": {
+            "xg_side_absolute_error": 0.4654720000000001,
+            "one_x_two_brier": 0.3276570584,
+            "one_x_two_hit": true,
+            "over_2_5_brier": 0.22997779359999998
+          },
+          "challenger": {
+            "xg_side_absolute_error": 0.46063085178286567,
+            "one_x_two_brier": 0.32731311982899997,
+            "one_x_two_hit": true,
+            "over_2_5_brier": 0.292459232025
+          }
+        },
+        {
+          "match_id": 5795511,
+          "kickoff_utc": "2026-11-07T12:30:00Z",
+          "fixture": "Leeds United vs Tottenham Hotspur",
+          "home_log_xg_adjustment": -0.12,
+          "away_log_xg_adjustment": -0.07863,
+          "champion": {
+            "xg_side_absolute_error": 1.089528,
+            "one_x_two_brier": 0.5381298888,
+            "one_x_two_hit": true,
+            "over_2_5_brier": 0.21780889
+          },
+          "challenger": {
+            "xg_side_absolute_error": 1.1513726334949028,
+            "one_x_two_brier": 0.577553616222,
+            "one_x_two_hit": true,
+            "over_2_5_brier": 0.163399467529
+          }
+        },
+        {
+          "match_id": 5795505,
+          "kickoff_utc": "2026-11-07T15:00:00Z",
+          "fixture": "Arsenal vs Hull City",
+          "home_log_xg_adjustment": -0.055949,
+          "away_log_xg_adjustment": -0.12,
+          "champion": {
+            "xg_side_absolute_error": 1.2132520000000002,
+            "one_x_two_brier": 0.17338883279999995,
+            "one_x_two_hit": true,
+            "over_2_5_brier": 0.29220511360000007
+          },
+          "challenger": {
+            "xg_side_absolute_error": 1.0129956977343788,
+            "one_x_two_brier": 0.169250644841,
+            "one_x_two_hit": true,
+            "over_2_5_brier": 0.239925591684
+          }
+        },
+        {
+          "match_id": 5795509,
+          "kickoff_utc": "2026-11-07T15:00:00Z",
+          "fixture": "Fulham vs Newcastle United",
+          "home_log_xg_adjustment": 0.016958,
+          "away_log_xg_adjustment": -0.12,
+          "champion": {
+            "xg_side_absolute_error": 0.9576690000000001,
+            "one_x_two_brier": 0.8848251384,
+            "one_x_two_hit": false,
+            "over_2_5_brier": 0.2780874756
+          },
+          "challenger": {
+            "xg_side_absolute_error": 1.1081304702797525,
+            "one_x_two_brier": 0.9076934707980001,
+            "one_x_two_hit": false,
+            "over_2_5_brier": 0.255583835809
+          }
+        },
+        {
+          "match_id": 5795513,
+          "kickoff_utc": "2026-11-07T17:30:00Z",
+          "fixture": "Nottingham Forest vs Manchester City",
+          "home_log_xg_adjustment": -0.048661,
+          "away_log_xg_adjustment": -0.12,
+          "champion": {
+            "xg_side_absolute_error": 0.47611800000000004,
+            "one_x_two_brier": 0.6968952704,
+            "one_x_two_hit": false,
+            "over_2_5_brier": 0.21477663359999996
+          },
+          "challenger": {
+            "xg_side_absolute_error": 0.5869802190568469,
+            "one_x_two_brier": 0.658526317958,
+            "one_x_two_hit": false,
+            "over_2_5_brier": 0.26932155744399994
+          }
+        },
+        {
+          "match_id": 5795506,
+          "kickoff_utc": "2026-11-08T14:00:00Z",
+          "fixture": "Brighton & Hove Albion vs Brentford",
+          "home_log_xg_adjustment": -0.055575,
+          "away_log_xg_adjustment": -0.12,
+          "champion": {
+            "xg_side_absolute_error": 0.9474839999999999,
+            "one_x_two_brier": 0.3691317192,
+            "one_x_two_hit": true,
+            "over_2_5_brier": 0.3226694416
+          },
+          "challenger": {
+            "xg_side_absolute_error": 0.9082070623681854,
+            "one_x_two_brier": 0.35042294061600004,
+            "one_x_two_hit": true,
+            "over_2_5_brier": 0.261989398801
+          }
+        },
+        {
+          "match_id": 5795507,
+          "kickoff_utc": "2026-11-08T14:00:00Z",
+          "fixture": "Crystal Palace vs Liverpool",
+          "home_log_xg_adjustment": -0.12,
+          "away_log_xg_adjustment": 0.004944,
+          "champion": {
+            "xg_side_absolute_error": 2.26947,
+            "one_x_two_brier": 0.46624657039999995,
+            "one_x_two_hit": true,
+            "over_2_5_brier": 0.18335524000000003
+          },
+          "challenger": {
+            "xg_side_absolute_error": 2.4137669549183305,
+            "one_x_two_brier": 0.40977610546199994,
+            "one_x_two_hit": true,
+            "over_2_5_brier": 0.212393783044
+          }
+        },
+        {
+          "match_id": 5795510,
+          "kickoff_utc": "2026-11-08T14:00:00Z",
+          "fixture": "Ipswich Town vs AFC Bournemouth",
+          "home_log_xg_adjustment": -0.12,
+          "away_log_xg_adjustment": 0.000882,
+          "champion": {
+            "xg_side_absolute_error": 0.6414760000000002,
+            "one_x_two_brier": 0.4575345608,
+            "one_x_two_hit": true,
+            "over_2_5_brier": 0.20108049640000003
+          },
+          "challenger": {
+            "xg_side_absolute_error": 0.7247149730273892,
+            "one_x_two_brier": 0.39921511680899996,
+            "one_x_two_hit": true,
+            "over_2_5_brier": 0.22826417290000003
+          }
+        },
+        {
+          "match_id": 5795514,
+          "kickoff_utc": "2026-11-08T14:00:00Z",
+          "fixture": "Sunderland vs Chelsea",
+          "home_log_xg_adjustment": -0.12,
+          "away_log_xg_adjustment": -0.103581,
+          "champion": {
+            "xg_side_absolute_error": 1.989285,
+            "one_x_two_brier": 0.5814404696000001,
+            "one_x_two_hit": true,
+            "over_2_5_brier": 0.3056099524
+          },
+          "challenger": {
+            "xg_side_absolute_error": 2.0138298467783744,
+            "one_x_two_brier": 0.6018676084290001,
+            "one_x_two_hit": true,
+            "over_2_5_brier": 0.23045952384399998
+          }
+        },
+        {
+          "match_id": 5795512,
+          "kickoff_utc": "2026-11-08T16:30:00Z",
+          "fixture": "Manchester United vs Aston Villa",
+          "home_log_xg_adjustment": -0.068341,
+          "away_log_xg_adjustment": 0.029265,
+          "champion": {
+            "xg_side_absolute_error": 3.4625179999999993,
+            "one_x_two_brier": 0.8778027224000001,
+            "one_x_two_hit": false,
+            "over_2_5_brier": 0.18728121760000002
+          },
+          "challenger": {
+            "xg_side_absolute_error": 3.5323686670074297,
+            "one_x_two_brier": 0.854532779616,
+            "one_x_two_hit": false,
+            "over_2_5_brier": 0.199372073121
+          }
+        },
+        {
+          "match_id": 5795522,
+          "kickoff_utc": "2026-11-21T12:30:00Z",
+          "fixture": "Manchester City vs Fulham",
+          "home_log_xg_adjustment": -0.108997,
+          "away_log_xg_adjustment": -0.097346,
+          "champion": {
+            "xg_side_absolute_error": 0.39249599999999996,
+            "one_x_two_brier": 0.9903163784,
+            "one_x_two_hit": false,
+            "over_2_5_brier": 0.32901696
+          },
+          "challenger": {
+            "xg_side_absolute_error": 0.35761958494903656,
+            "one_x_two_brier": 0.935152256018,
+            "one_x_two_hit": false,
+            "over_2_5_brier": 0.257315751169
+          }
+        },
+        {
+          "match_id": 5795515,
+          "kickoff_utc": "2026-11-21T15:00:00Z",
+          "fixture": "AFC Bournemouth vs Nottingham Forest",
+          "home_log_xg_adjustment": -0.050495,
+          "away_log_xg_adjustment": -0.107186,
+          "champion": {
+            "xg_side_absolute_error": 2.198555,
+            "one_x_two_brier": 0.40406832960000005,
+            "one_x_two_hit": true,
+            "over_2_5_brier": 0.25250624999999993
+          },
+          "challenger": {
+            "xg_side_absolute_error": 2.3882115905996706,
+            "one_x_two_brier": 0.3872837850089999,
+            "one_x_two_hit": true,
+            "over_2_5_brier": 0.206187738241
+          }
+        },
+        {
+          "match_id": 5795516,
+          "kickoff_utc": "2026-11-21T15:00:00Z",
+          "fixture": "Aston Villa vs Sunderland",
+          "home_log_xg_adjustment": -0.015547,
+          "away_log_xg_adjustment": 0.028586,
+          "champion": {
+            "xg_side_absolute_error": 1.759232,
+            "one_x_two_brier": 0.9130824792000001,
+            "one_x_two_hit": false,
+            "over_2_5_brier": 0.3400289344
+          },
+          "challenger": {
+            "xg_side_absolute_error": 1.7687424191600751,
+            "one_x_two_brier": 0.896349142374,
+            "one_x_two_hit": false,
+            "over_2_5_brier": 0.345321944881
+          }
+        },
+        {
+          "match_id": 5795518,
+          "kickoff_utc": "2026-11-21T15:00:00Z",
+          "fixture": "Chelsea vs Leeds United",
+          "home_log_xg_adjustment": -0.12,
+          "away_log_xg_adjustment": -0.077284,
+          "champion": {
+            "xg_side_absolute_error": 2.405037,
+            "one_x_two_brier": 0.7215353335999999,
+            "one_x_two_hit": false,
+            "over_2_5_brier": 0.21572309159999997
+          },
+          "challenger": {
+            "xg_side_absolute_error": 2.324355474595218,
+            "one_x_two_brier": 0.700539890582,
+            "one_x_two_hit": false,
+            "over_2_5_brier": 0.27780278489999993
+          }
+        },
+        {
+          "match_id": 5795519,
+          "kickoff_utc": "2026-11-21T15:00:00Z",
+          "fixture": "Coventry City vs Crystal Palace",
+          "home_log_xg_adjustment": 0.00412,
+          "away_log_xg_adjustment": -0.084439,
+          "champion": {
+            "xg_side_absolute_error": 0.7694510000000001,
+            "one_x_two_brier": 0.4938514344,
+            "one_x_two_hit": true,
+            "over_2_5_brier": 0.17611451560000002
+          },
+          "challenger": {
+            "xg_side_absolute_error": 0.8752317439683939,
+            "one_x_two_brier": 0.441200600153,
+            "one_x_two_hit": true,
+            "over_2_5_brier": 0.195854042916
+          }
+        },
+        {
+          "match_id": 5795524,
+          "kickoff_utc": "2026-11-21T15:00:00Z",
+          "fixture": "Tottenham Hotspur vs Ipswich Town",
+          "home_log_xg_adjustment": -0.029614,
+          "away_log_xg_adjustment": -0.12,
+          "champion": {
+            "xg_side_absolute_error": 1.43333,
+            "one_x_two_brier": 0.3071961368,
+            "one_x_two_hit": true,
+            "over_2_5_brier": 0.30021632639999996
+          },
+          "challenger": {
+            "xg_side_absolute_error": 1.36611444791551,
+            "one_x_two_brier": 0.28383982335799995,
+            "one_x_two_hit": true,
+            "over_2_5_brier": 0.255329100601
+          }
+        },
+        {
+          "match_id": 5795523,
+          "kickoff_utc": "2026-11-21T17:30:00Z",
+          "fixture": "Newcastle United vs Arsenal",
+          "home_log_xg_adjustment": -0.12,
+          "away_log_xg_adjustment": -0.055003,
+          "champion": {
+            "xg_side_absolute_error": 0.557256,
+            "one_x_two_brier": 0.8380375415999999,
+            "one_x_two_hit": false,
+            "over_2_5_brier": 0.2536733956
+          },
+          "challenger": {
+            "xg_side_absolute_error": 0.7534406008435484,
+            "one_x_two_brier": 0.822815971272,
+            "one_x_two_hit": false,
+            "over_2_5_brier": 0.310909953649
+          }
+        },
+        {
+          "match_id": 5795520,
+          "kickoff_utc": "2026-11-22T14:00:00Z",
+          "fixture": "Hull City vs Brighton & Hove Albion",
+          "home_log_xg_adjustment": -0.12,
+          "away_log_xg_adjustment": -0.089014,
+          "champion": {
+            "xg_side_absolute_error": 1.268748,
+            "one_x_two_brier": 0.8769417656,
+            "one_x_two_hit": false,
+            "over_2_5_brier": 0.2783828644
+          },
+          "challenger": {
+            "xg_side_absolute_error": 1.5375112299573221,
+            "one_x_two_brier": 0.889541142728,
+            "one_x_two_hit": false,
+            "over_2_5_brier": 0.21339041136400003
+          }
+        },
+        {
+          "match_id": 5795521,
+          "kickoff_utc": "2026-11-22T16:30:00Z",
+          "fixture": "Liverpool vs Manchester United",
+          "home_log_xg_adjustment": 0.091293,
+          "away_log_xg_adjustment": 0.002504,
+          "champion": {
+            "xg_side_absolute_error": 3.238435999999999,
+            "one_x_two_brier": 0.3957705271999999,
+            "one_x_two_hit": true,
+            "over_2_5_brier": 0.1640898064
+          },
+          "challenger": {
+            "xg_side_absolute_error": 3.0723107580271556,
+            "one_x_two_brier": 0.345126769742,
+            "one_x_two_hit": true,
+            "over_2_5_brier": 0.1357259281
+          }
+        },
+        {
+          "match_id": 5795517,
+          "kickoff_utc": "2026-11-23T20:00:00Z",
+          "fixture": "Brentford vs Everton",
+          "home_log_xg_adjustment": -0.12,
+          "away_log_xg_adjustment": -0.022041,
+          "champion": {
+            "xg_side_absolute_error": 2.290333,
+            "one_x_two_brier": 0.48784441999999995,
+            "one_x_two_hit": true,
+            "over_2_5_brier": 0.2109013776
+          },
+          "challenger": {
+            "xg_side_absolute_error": 2.436176694279391,
+            "one_x_two_brier": 0.555751842488,
+            "one_x_two_hit": true,
+            "over_2_5_brier": 0.262425675625
+          }
+        },
+        {
+          "match_id": 5795533,
+          "kickoff_utc": "2026-11-27T20:00:00Z",
+          "fixture": "Nottingham Forest vs Chelsea",
+          "home_log_xg_adjustment": 0.042742,
+          "away_log_xg_adjustment": -0.12,
+          "champion": {
+            "xg_side_absolute_error": 0.20835500000000007,
+            "one_x_two_brier": 0.43247598000000004,
+            "one_x_two_hit": true,
+            "over_2_5_brier": 0.20542649759999998
+          },
+          "challenger": {
+            "xg_side_absolute_error": 0.36203062853779966,
+            "one_x_two_brier": 0.357021695814,
+            "one_x_two_hit": true,
+            "over_2_5_brier": 0.21855438000399996
+          }
+        },
+        {
+          "match_id": 5795531,
+          "kickoff_utc": "2026-11-28T15:00:00Z",
+          "fixture": "Leeds United vs Coventry City",
+          "home_log_xg_adjustment": -0.023182,
+          "away_log_xg_adjustment": -0.12,
+          "champion": {
+            "xg_side_absolute_error": 1.411447,
+            "one_x_two_brier": 0.2838778344,
+            "one_x_two_hit": true,
+            "over_2_5_brier": 0.20826444959999998
+          },
+          "challenger": {
+            "xg_side_absolute_error": 1.3387978203766688,
+            "one_x_two_brier": 0.257657384513,
+            "one_x_two_hit": true,
+            "over_2_5_brier": 0.24270106660899995
+          }
+        },
+        {
+          "match_id": 5795532,
+          "kickoff_utc": "2026-11-28T15:00:00Z",
+          "fixture": "Manchester United vs Brentford",
+          "home_log_xg_adjustment": -0.060775,
+          "away_log_xg_adjustment": 0.061209,
+          "champion": {
+            "xg_side_absolute_error": 1.7913730000000003,
+            "one_x_two_brier": 0.6755791607999999,
+            "one_x_two_hit": false,
+            "over_2_5_brier": 0.1696945636
+          },
+          "challenger": {
+            "xg_side_absolute_error": 1.797436008410047,
+            "one_x_two_brier": 0.5957153093580001,
+            "one_x_two_hit": false,
+            "over_2_5_brier": 0.17485276771600003
+          }
+        },
+        {
+          "match_id": 5795530,
+          "kickoff_utc": "2026-11-28T17:30:00Z",
+          "fixture": "Ipswich Town vs Aston Villa",
+          "home_log_xg_adjustment": -0.12,
+          "away_log_xg_adjustment": -0.005346,
+          "champion": {
+            "xg_side_absolute_error": 1.1936660000000003,
+            "one_x_two_brier": 0.8609618504000001,
+            "one_x_two_hit": false,
+            "over_2_5_brier": 0.18113536
+          },
+          "challenger": {
+            "xg_side_absolute_error": 1.039165422064002,
+            "one_x_two_brier": 0.8535664244850001,
+            "one_x_two_hit": false,
+            "over_2_5_brier": 0.21494164992399997
+          }
+        },
+        {
+          "match_id": 5795528,
+          "kickoff_utc": "2026-11-29T12:00:00Z",
+          "fixture": "Everton vs Liverpool",
+          "home_log_xg_adjustment": -0.103277,
+          "away_log_xg_adjustment": 0.08269,
+          "champion": {
+            "xg_side_absolute_error": 0.7205440000000001,
+            "one_x_two_brier": 0.8541108127999999,
+            "one_x_two_hit": false,
+            "over_2_5_brier": 0.31174355559999994
+          },
+          "challenger": {
+            "xg_side_absolute_error": 0.7135802066805952,
+            "one_x_two_brier": 0.8757787019659999,
+            "one_x_two_hit": false,
+            "over_2_5_brier": 0.310440637584
+          }
+        },
+        {
+          "match_id": 5795526,
+          "kickoff_utc": "2026-11-29T14:05:00Z",
+          "fixture": "Brighton & Hove Albion vs Newcastle United",
+          "home_log_xg_adjustment": 0.009881,
+          "away_log_xg_adjustment": -0.040972,
+          "champion": {
+            "xg_side_absolute_error": 0.28083100000000005,
+            "one_x_two_brier": 0.9454396231999997,
+            "one_x_two_hit": false,
+            "over_2_5_brier": 0.3359825296
+          },
+          "challenger": {
+            "xg_side_absolute_error": 0.2538823490938542,
+            "one_x_two_brier": 0.980269067562,
+            "one_x_two_hit": false,
+            "over_2_5_brier": 0.32854562972099993
+          }
+        },
+        {
+          "match_id": 5795527,
+          "kickoff_utc": "2026-11-29T14:05:00Z",
+          "fixture": "Crystal Palace vs Hull City",
+          "home_log_xg_adjustment": -0.034567,
+          "away_log_xg_adjustment": 0.023039,
+          "champion": {
+            "xg_side_absolute_error": 0.7294880000000001,
+            "one_x_two_brier": 0.8469663944000001,
+            "one_x_two_hit": false,
+            "over_2_5_brier": 0.15621465760000003
+          },
+          "challenger": {
+            "xg_side_absolute_error": 0.6967219184320965,
+            "one_x_two_brier": 0.799012768574,
+            "one_x_two_hit": false,
+            "over_2_5_brier": 0.15804918291599998
+          }
+        },
+        {
+          "match_id": 5795529,
+          "kickoff_utc": "2026-11-29T14:05:00Z",
+          "fixture": "Fulham vs AFC Bournemouth",
+          "home_log_xg_adjustment": -0.085114,
+          "away_log_xg_adjustment": 0.003981,
+          "champion": {
+            "xg_side_absolute_error": 0.7808230000000003,
+            "one_x_two_brier": 0.6035745768,
+            "one_x_two_hit": false,
+            "over_2_5_brier": 0.24936040960000003
+          },
+          "challenger": {
+            "xg_side_absolute_error": 0.8840946960333895,
+            "one_x_two_brier": 0.550314235496,
+            "one_x_two_hit": true,
+            "over_2_5_brier": 0.277752188484
+          }
+        },
+        {
+          "match_id": 5795534,
+          "kickoff_utc": "2026-11-29T14:05:00Z",
+          "fixture": "Sunderland vs Tottenham Hotspur",
+          "home_log_xg_adjustment": -0.12,
+          "away_log_xg_adjustment": -0.106741,
+          "champion": {
+            "xg_side_absolute_error": 0.625629,
+            "one_x_two_brier": 0.5799919992,
+            "one_x_two_hit": true,
+            "over_2_5_brier": 0.21253944039999997
+          },
+          "challenger": {
+            "xg_side_absolute_error": 0.6176362398534574,
+            "one_x_two_brier": 0.5884981344379999,
+            "one_x_two_hit": true,
+            "over_2_5_brier": 0.15188011952400002
+          }
+        },
+        {
+          "match_id": 5795525,
+          "kickoff_utc": "2026-11-29T16:30:00Z",
+          "fixture": "Arsenal vs Manchester City",
+          "home_log_xg_adjustment": -0.093874,
+          "away_log_xg_adjustment": -0.058374,
+          "champion": {
+            "xg_side_absolute_error": 0.5481969999999998,
+            "one_x_two_brier": 0.8539976952,
+            "one_x_two_hit": false,
+            "over_2_5_brier": 0.21721192360000002
+          },
+          "challenger": {
+            "xg_side_absolute_error": 0.6144274903492999,
+            "one_x_two_brier": 0.8219084982509999,
+            "one_x_two_hit": false,
+            "over_2_5_brier": 0.26697165624900004
+          }
+        },
+        {
+          "match_id": 5795539,
+          "kickoff_utc": "2026-12-01T20:00:00Z",
+          "fixture": "Coventry City vs Ipswich Town",
+          "home_log_xg_adjustment": -0.039258,
+          "away_log_xg_adjustment": -0.062539,
+          "champion": {
+            "xg_side_absolute_error": 0.7716260000000001,
+            "one_x_two_brier": 0.47978810160000007,
+            "one_x_two_hit": true,
+            "over_2_5_brier": 0.3363072064
+          },
+          "challenger": {
+            "xg_side_absolute_error": 0.751032674495445,
+            "one_x_two_brier": 0.47416300803200007,
+            "one_x_two_hit": true,
+            "over_2_5_brier": 0.299812097601
+          }
+        },
+        {
+          "match_id": 5795538,
+          "kickoff_utc": "2026-12-02T19:30:00Z",
+          "fixture": "Chelsea vs Crystal Palace",
+          "home_log_xg_adjustment": -0.033503,
+          "away_log_xg_adjustment": -0.048238,
+          "champion": {
+            "xg_side_absolute_error": 0.3384269999999998,
+            "one_x_two_brier": 0.3464162024,
+            "one_x_two_hit": true,
+            "over_2_5_brier": 0.12417166440000002
+          },
+          "challenger": {
+            "xg_side_absolute_error": 0.20871573063081827,
+            "one_x_two_brier": 0.35186654599300005,
+            "one_x_two_hit": true,
+            "over_2_5_brier": 0.141384272121
+          }
+        },
+        {
+          "match_id": 5795540,
+          "kickoff_utc": "2026-12-02T19:30:00Z",
+          "fixture": "Hull City vs Nottingham Forest",
+          "home_log_xg_adjustment": -0.08219,
+          "away_log_xg_adjustment": -0.021107,
+          "champion": {
+            "xg_side_absolute_error": 1.0551559999999998,
+            "one_x_two_brier": 0.8401526784,
+            "one_x_two_hit": false,
+            "over_2_5_brier": 0.2746179215999999
+          },
+          "challenger": {
+            "xg_side_absolute_error": 1.1261324155733148,
+            "one_x_two_brier": 0.8296636704860001,
+            "one_x_two_hit": false,
+            "over_2_5_brier": 0.239829596176
+          }
+        },
+        {
+          "match_id": 5795541,
+          "kickoff_utc": "2026-12-02T19:30:00Z",
+          "fixture": "Liverpool vs Sunderland",
+          "home_log_xg_adjustment": -0.034808,
+          "away_log_xg_adjustment": -0.12,
+          "champion": {
+            "xg_side_absolute_error": 1.1035480000000002,
+            "one_x_two_brier": 0.2724178488,
+            "one_x_two_hit": true,
+            "over_2_5_brier": 0.2105157924
+          },
+          "challenger": {
+            "xg_side_absolute_error": 1.0545011318491038,
+            "one_x_two_brier": 0.256095563162,
+            "one_x_two_hit": true,
+            "over_2_5_brier": 0.251611588881
+          }
+        },
+        {
+          "match_id": 5795542,
+          "kickoff_utc": "2026-12-02T19:30:00Z",
+          "fixture": "Manchester City vs Leeds United",
+          "home_log_xg_adjustment": -0.112875,
+          "away_log_xg_adjustment": -0.0044,
+          "champion": {
+            "xg_side_absolute_error": 1.501113,
+            "one_x_two_brier": 0.36124347840000004,
+            "one_x_two_hit": true,
+            "over_2_5_brier": 0.34178054440000005
+          },
+          "challenger": {
+            "xg_side_absolute_error": 1.3018195927740204,
+            "one_x_two_brier": 0.4215805708190001,
+            "one_x_two_hit": true,
+            "over_2_5_brier": 0.2895483814090001
+          }
+        },
+        {
+          "match_id": 5795535,
+          "kickoff_utc": "2026-12-02T20:15:00Z",
+          "fixture": "AFC Bournemouth vs Brighton & Hove Albion",
+          "home_log_xg_adjustment": 0.067143,
+          "away_log_xg_adjustment": -0.002955,
+          "champion": {
+            "xg_side_absolute_error": 0.23881900000000011,
+            "one_x_two_brier": 0.8576765192,
+            "one_x_two_hit": false,
+            "over_2_5_brier": 0.30388758759999995
+          },
+          "challenger": {
+            "xg_side_absolute_error": 0.3458996072573086,
+            "one_x_two_brier": 0.8886920122319999,
+            "one_x_two_hit": false,
+            "over_2_5_brier": 0.33423429690000006
+          }
+        },
+        {
+          "match_id": 5795536,
+          "kickoff_utc": "2026-12-02T20:15:00Z",
+          "fixture": "Aston Villa vs Everton",
+          "home_log_xg_adjustment": 0.010217,
+          "away_log_xg_adjustment": -0.12,
+          "champion": {
+            "xg_side_absolute_error": 0.882017,
+            "one_x_two_brier": 0.4408688983999999,
+            "one_x_two_hit": true,
+            "over_2_5_brier": 0.2105157924
+          },
+          "challenger": {
+            "xg_side_absolute_error": 1.0057104715593157,
+            "one_x_two_brier": 0.384690467369,
+            "one_x_two_hit": true,
+            "over_2_5_brier": 0.24022839716099997
+          }
+        },
+        {
+          "match_id": 5795537,
+          "kickoff_utc": "2026-12-02T20:15:00Z",
+          "fixture": "Brentford vs Arsenal",
+          "home_log_xg_adjustment": -0.069953,
+          "away_log_xg_adjustment": -0.025401,
+          "champion": {
+            "xg_side_absolute_error": 1.5965919999999998,
+            "one_x_two_brier": 0.8322611064,
+            "one_x_two_hit": false,
+            "over_2_5_brier": 0.25956987040000007
+          },
+          "challenger": {
+            "xg_side_absolute_error": 1.7209330329912618,
+            "one_x_two_brier": 0.814055520938,
+            "one_x_two_hit": false,
+            "over_2_5_brier": 0.22927050768400004
+          }
+        },
+        {
+          "match_id": 5795543,
+          "kickoff_utc": "2026-12-02T20:15:00Z",
+          "fixture": "Newcastle United vs Manchester United",
+          "home_log_xg_adjustment": 0.12,
+          "away_log_xg_adjustment": 0.028255,
+          "champion": {
+            "xg_side_absolute_error": 0.2912189999999999,
+            "one_x_two_brier": 0.46086987439999993,
+            "one_x_two_hit": true,
+            "over_2_5_brier": 0.16555133440000003
+          },
+          "challenger": {
+            "xg_side_absolute_error": 0.10023848126731894,
+            "one_x_two_brier": 0.39804677737400007,
+            "one_x_two_hit": true,
+            "over_2_5_brier": 0.12439658460099999
+          }
+        }
+      ],
+      "promotion_gate": {
+        "minimum_validation_matches": 20,
+        "sample_sufficient": true,
+        "metrics_pass": false,
+        "status": "hold_champion",
+        "mode": "human_review_only",
+        "automatically_promoted": false
+      }
+    },
+    "governance": {
+      "champion": "locked Holy Grail contextual forecast",
+      "adaptive_state_updates_automatically": true,
+      "challenger_updates_champion_automatically": false,
+      "player_alpha_formula_updates_automatically": false,
+      "base_60_30_10_updates_automatically": false,
+      "capital_deployment_ready": false
+    }
+  }
+}

@@ -416,9 +416,6 @@ class WebHolyGrailTests(unittest.TestCase):
     def test_ledger_reports_hits_and_misses_without_blending_scorecards(self):
         record = self.dashboard["forecast_record"]
         self.assertEqual(record["from_matchweek"], 8)
-        self.assertEqual(record["markets"]["one_x_two"], {
-            "hits": 2, "misses": 4, "settled": 6, "hit_rate": 0.333333,
-        })
         self.assertEqual(record["official_archive_1x2"], {
             "hits": 8, "misses": 12, "settled": 20, "hit_rate": 0.4,
         })
@@ -443,12 +440,17 @@ class WebHolyGrailTests(unittest.TestCase):
         self.assertEqual(weeks[12]["settled"], len(results))
         self.assertEqual(weeks[12]["markets"]["over_under_2_5"]["settled"], len(calls))
         self.assertEqual(weeks[12]["markets"]["over_under_2_5"]["hits"], hits)
-        recent_totals = [
-            week["markets"]["over_under_2_5"]
-            for week in weeks.values() if week["basis"] == "selective_calls"
-        ]
-        self.assertEqual(record["markets"]["over_under_2_5"]["hits"], sum(row["hits"] for row in recent_totals))
-        self.assertEqual(record["markets"]["over_under_2_5"]["settled"], sum(row["settled"] for row in recent_totals))
+        for market in ("one_x_two", "over_under_2_5"):
+            selective = [
+                week["markets"][market]
+                for week in weeks.values() if week["basis"] == "selective_calls"
+            ]
+            hits = sum(row["hits"] for row in selective)
+            settled = sum(row["settled"] for row in selective)
+            self.assertEqual(record["markets"][market], {
+                "hits": hits, "misses": settled - hits, "settled": settled,
+                "hit_rate": round(hits / settled, 6) if settled else None,
+            })
         self.assertIsNone(weeks[11]["markets"]["one_x_two"]["hit_rate"])
         self.assertEqual(weeks[11]["model_directions"], {"side": 5, "total": 5})
         for week in weeks.values():
