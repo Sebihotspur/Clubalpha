@@ -1,0 +1,384 @@
+{
+  "historical_fixtures_version": "clubalpha_historical_fixtures_v2_deep",
+  "generated_at_utc": "2026-12-04T09:28:05.966635+00:00",
+  "as_of": "2026-12-04",
+  "counts": {
+    "target_fixtures": 38,
+    "fixture_scopes": {
+      "champions_league_current": 18,
+      "premier_league_current": 20
+    },
+    "historical_team_match_rows": 8838,
+    "fixtures_with_direct_history": 19,
+    "fixtures_without_direct_history": 19,
+    "fixtures_with_xg_baseline": 38,
+    "fixtures_with_complete_attack_signals": 38,
+    "fixtures_with_competition_baseline": 38
+  },
+  "coverage": {
+    "direct_meeting_distribution": {
+      "0": 19,
+      "1": 2,
+      "2": 6,
+      "5": 10,
+      "6": 1
+    },
+    "quality_flags": {
+      "low_away_venue_confidence": 1,
+      "low_direct_head_to_head_confidence": 5,
+      "no_direct_head_to_head": 19,
+      "raw_xg_mixed_competition_context": 30
+    }
+  },
+  "normalisation": {
+    "groups": 43,
+    "metric_scales": 172,
+    "competition_scales": 158,
+    "global_fallback_scales": 14,
+    "league_strength_policy": {
+      "config_path": "config/player-quality-clubalpha-v2.json",
+      "policy_key": "league_quality",
+      "note": "Reuse the locked Player Quality v2 league ladder so promoted and cross-league clubs are not treated as equivalent competition environments."
+    }
+  },
+  "examples": [
+    {
+      "match_id": 5795548,
+      "kickoff_utc": "2026-12-05T12:30:00Z",
+      "fixture": "Chelsea vs Liverpool",
+      "direct_meetings": 5,
+      "direct_signal_share": 0.15,
+      "historical_signals": {
+        "home_attack_z": 0.1354,
+        "away_attack_z": 0.128,
+        "home_edge_z": 0.0074,
+        "total_goal_environment_z": 0.1317,
+        "descriptive_xg_baseline": {
+          "home": 1.477,
+          "away": 1.512,
+          "total": 2.989,
+          "league_strength_adjusted": false
+        },
+        "empirical_rates": {
+          "over_2_5": 0.6432,
+          "btts": 0.6669
+        },
+        "confidence": 0.7548
+      },
+      "quality_flags": []
+    },
+    {
+      "match_id": 5795545,
+      "kickoff_utc": "2026-12-05T15:00:00Z",
+      "fixture": "AFC Bournemouth vs Hull City",
+      "direct_meetings": 0,
+      "direct_signal_share": 0.0,
+      "historical_signals": {
+        "home_attack_z": 0.3432,
+        "away_attack_z": -0.4816,
+        "home_edge_z": 0.8248,
+        "total_goal_environment_z": -0.0692,
+        "descriptive_xg_baseline": {
+          "home": 1.728,
+          "away": 1.059,
+          "total": 2.787,
+          "league_strength_adjusted": false
+        },
+        "empirical_rates": {
+          "over_2_5": 0.4483,
+          "btts": 0.504
+        },
+        "confidence": 0.7121
+      },
+      "quality_flags": [
+        "no_direct_head_to_head",
+        "raw_xg_mixed_competition_context"
+      ]
+    },
+    {
+      "match_id": 5795546,
+      "kickoff_utc": "2026-12-05T15:00:00Z",
+      "fixture": "Aston Villa vs Crystal Palace",
+      "direct_meetings": 5,
+      "direct_signal_share": 0.15,
+      "historical_signals": {
+        "home_attack_z": 0.232,
+        "away_attack_z": 0.0706,
+        "home_edge_z": 0.1614,
+        "total_goal_environment_z": 0.1513,
+        "descriptive_xg_baseline": {
+          "home": 1.655,
+          "away": 1.464,
+          "total": 3.119,
+          "league_strength_adjusted": false
+        },
+        "empirical_rates": {
+          "over_2_5": 0.6291,
+          "btts": 0.531
+        },
+        "confidence": 0.7363
+      },
+      "quality_flags": [
+        "raw_xg_mixed_competition_context"
+      ]
+    },
+    {
+      "match_id": 5795550,
+      "kickoff_utc": "2026-12-05T15:00:00Z",
+      "fixture": "Leeds United vs Ipswich Town",
+      "direct_meetings": 0,
+      "direct_signal_share": 0.0,
+      "historical_signals": {
+        "home_attack_z": 0.3217,
+        "away_attack_z": -0.3166,
+        "home_edge_z": 0.6383,
+        "total_goal_environment_z": 0.0025,
+        "descriptive_xg_baseline": {
+          "home": 1.723,
+          "away": 1.233,
+          "total": 2.956,
+          "league_strength_adjusted": false
+        },
+        "empirical_rates": {
+          "over_2_5": 0.4882,
+          "btts": 0.5149
+        },
+        "confidence": 0.7064
+      },
+      "quality_flags": [
+        "no_direct_head_to_head",
+        "raw_xg_mixed_competition_context"
+      ]
+    },
+    {
+      "match_id": 5795551,
+      "kickoff_utc": "2026-12-05T15:00:00Z",
+      "fixture": "Manchester United vs Coventry City",
+      "direct_meetings": 0,
+      "direct_signal_share": 0.0,
+      "historical_signals": {
+        "home_attack_z": 0.4077,
+        "away_attack_z": -0.2249,
+        "home_edge_z": 0.6326,
+        "total_goal_environment_z": 0.0914,
+        "descriptive_xg_baseline": {
+          "home": 1.814,
+          "away": 1.379,
+          "total": 3.193,
+          "league_strength_adjusted": false
+        },
+        "empirical_rates": {
+          "over_2_5": 0.6564,
+          "btts": 0.5221
+        },
+        "confidence": 0.7119
+      },
+      "quality_flags": [
+        "no_direct_head_to_head",
+        "raw_xg_mixed_competition_context"
+      ]
+    },
+    {
+      "match_id": 5795553,
+      "kickoff_utc": "2026-12-05T17:30:00Z",
+      "fixture": "Nottingham Forest vs Brighton & Hove Albion",
+      "direct_meetings": 5,
+      "direct_signal_share": 0.15,
+      "historical_signals": {
+        "home_attack_z": -0.0279,
+        "away_attack_z": 0.0548,
+        "home_edge_z": -0.0827,
+        "total_goal_environment_z": 0.0135,
+        "descriptive_xg_baseline": {
+          "home": 1.358,
+          "away": 1.377,
+          "total": 2.735,
+          "league_strength_adjusted": false
+        },
+        "empirical_rates": {
+          "over_2_5": 0.4017,
+          "btts": 0.403
+        },
+        "confidence": 0.7143
+      },
+      "quality_flags": []
+    },
+    {
+      "match_id": 5795547,
+      "kickoff_utc": "2026-12-05T20:00:00Z",
+      "fixture": "Brentford vs Manchester City",
+      "direct_meetings": 6,
+      "direct_signal_share": 0.15,
+      "historical_signals": {
+        "home_attack_z": 0.003,
+        "away_attack_z": 0.2394,
+        "home_edge_z": -0.2364,
+        "total_goal_environment_z": 0.1212,
+        "descriptive_xg_baseline": {
+          "home": 1.453,
+          "away": 1.615,
+          "total": 3.068,
+          "league_strength_adjusted": false
+        },
+        "empirical_rates": {
+          "over_2_5": 0.6223,
+          "btts": 0.5123
+        },
+        "confidence": 0.7373
+      },
+      "quality_flags": [
+        "raw_xg_mixed_competition_context"
+      ]
+    },
+    {
+      "match_id": 5795549,
+      "kickoff_utc": "2026-12-06T14:00:00Z",
+      "fixture": "Everton vs Fulham",
+      "direct_meetings": 5,
+      "direct_signal_share": 0.15,
+      "historical_signals": {
+        "home_attack_z": 0.083,
+        "away_attack_z": -0.1363,
+        "home_edge_z": 0.2193,
+        "total_goal_environment_z": -0.0267,
+        "descriptive_xg_baseline": {
+          "home": 1.367,
+          "away": 1.231,
+          "total": 2.598,
+          "league_strength_adjusted": false
+        },
+        "empirical_rates": {
+          "over_2_5": 0.4085,
+          "btts": 0.5632
+        },
+        "confidence": 0.7133
+      },
+      "quality_flags": []
+    },
+    {
+      "match_id": 5795552,
+      "kickoff_utc": "2026-12-06T14:00:00Z",
+      "fixture": "Newcastle United vs Sunderland",
+      "direct_meetings": 2,
+      "direct_signal_share": 0.15,
+      "historical_signals": {
+        "home_attack_z": 0.1562,
+        "away_attack_z": -0.0144,
+        "home_edge_z": 0.1706,
+        "total_goal_environment_z": 0.0709,
+        "descriptive_xg_baseline": {
+          "home": 1.674,
+          "away": 1.371,
+          "total": 3.045,
+          "league_strength_adjusted": false
+        },
+        "empirical_rates": {
+          "over_2_5": 0.6296,
+          "btts": 0.6585
+        },
+        "confidence": 0.7179
+      },
+      "quality_flags": [
+        "raw_xg_mixed_competition_context"
+      ]
+    },
+    {
+      "match_id": 5795554,
+      "kickoff_utc": "2026-12-06T16:30:00Z",
+      "fixture": "Tottenham Hotspur vs Arsenal",
+      "direct_meetings": 5,
+      "direct_signal_share": 0.15,
+      "historical_signals": {
+        "home_attack_z": -0.175,
+        "away_attack_z": 0.1748,
+        "home_edge_z": -0.3498,
+        "total_goal_environment_z": -0.0001,
+        "descriptive_xg_baseline": {
+          "home": 1.235,
+          "away": 1.453,
+          "total": 2.688,
+          "league_strength_adjusted": false
+        },
+        "empirical_rates": {
+          "over_2_5": 0.532,
+          "btts": 0.5945
+        },
+        "confidence": 0.764
+      },
+      "quality_flags": []
+    },
+    {
+      "match_id": 6106329,
+      "kickoff_utc": "2026-12-08T17:45:00Z",
+      "fixture": "Villarreal vs Sabah FK",
+      "direct_meetings": 0,
+      "direct_signal_share": 0.0,
+      "historical_signals": {
+        "home_attack_z": 0.3203,
+        "away_attack_z": -0.286,
+        "home_edge_z": 0.6063,
+        "total_goal_environment_z": 0.0171,
+        "descriptive_xg_baseline": {
+          "home": 2.272,
+          "away": 1.152,
+          "total": 3.424,
+          "league_strength_adjusted": false
+        },
+        "empirical_rates": {
+          "over_2_5": 0.7782,
+          "btts": 0.5834
+        },
+        "confidence": 0.6035
+      },
+      "quality_flags": [
+        "low_away_venue_confidence",
+        "no_direct_head_to_head",
+        "raw_xg_mixed_competition_context"
+      ]
+    },
+    {
+      "match_id": 6106419,
+      "kickoff_utc": "2026-12-08T17:45:00Z",
+      "fixture": "Viking vs Feyenoord",
+      "direct_meetings": 0,
+      "direct_signal_share": 0.0,
+      "historical_signals": {
+        "home_attack_z": 0.0516,
+        "away_attack_z": 0.0655,
+        "home_edge_z": -0.0139,
+        "total_goal_environment_z": 0.0586,
+        "descriptive_xg_baseline": {
+          "home": 2.031,
+          "away": 1.652,
+          "total": 3.683,
+          "league_strength_adjusted": false
+        },
+        "empirical_rates": {
+          "over_2_5": 0.788,
+          "btts": 0.7011
+        },
+        "confidence": 0.7138
+      },
+      "quality_flags": [
+        "no_direct_head_to_head",
+        "raw_xg_mixed_competition_context"
+      ]
+    }
+  ],
+  "decision_boundaries": {
+    "probability_ready": false,
+    "market_ready": false,
+    "capital_deployment_ready": false,
+    "descriptive_only": true,
+    "maximum_direct_signal_share": 0.15,
+    "raw_xg_baseline_is_competition_adjusted": false
+  },
+  "warnings": [
+    "Historical attack and defence signals are competition-normalized and use the locked Player Quality league ladder.",
+    "Descriptive xG and empirical rates are raw historical context, not calibrated fixture probabilities.",
+    "Direct head-to-head evidence is recency-weighted, venue-aware, reliability-shrunk, and capped.",
+    "No historical signal changes Player Quality or Club Form.",
+    "Only information available on or before the as-of date enters this snapshot.",
+    "Deep history uses separate clocks: slow competition baselines and shorter team/direct windows."
+  ]
+}

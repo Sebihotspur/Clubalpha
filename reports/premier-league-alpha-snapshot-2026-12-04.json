@@ -1,0 +1,3910 @@
+{
+  "snapshot_version": "clubalpha_premier_league_projected_xi_alpha_2026_12_04",
+  "as_of": "2026-12-04",
+  "generated_at_utc": "2026-12-04T09:28:14.563006+00:00",
+  "competition": {
+    "id": 47,
+    "name": "Premier League",
+    "source_scope": "premier_league_current",
+    "season": "2026/2027"
+  },
+  "source": "FotMob current squads, injuries, current-season declared lineups, shared cup/European appearances, preseason detail, and 2025/26 match history",
+  "selection_version": "clubalpha_squad_selection_v2_locked",
+  "player_quality_version": "clubalpha_player_quality_v2",
+  "method": {
+    "current_selection_competition_ids": [
+      42,
+      47,
+      73,
+      74,
+      133,
+      247,
+      10216,
+      10615
+    ],
+    "current_selection_matches": 208,
+    "supplementary_appearances_are_selection_only": true,
+    "primary_grade": "990-minute projected-squad weighted locked Alpha Ability z",
+    "transition_source_weights": {
+      "current_season": 2.0,
+      "preseason": 0.5,
+      "previous_season": 0.25
+    },
+    "strength_index": "50 + 15 * within-snapshot z-score of team Alpha, capped 0-100; display only",
+    "grade_confidence": "high at 95% expected-minute Alpha coverage, medium at 85%, low below 85%",
+    "not_in_grade": [
+      "club_form",
+      "historical_fixture_matchup",
+      "opponent",
+      "market_price"
+    ]
+  },
+  "league_distribution": {
+    "mean_team_alpha_z": 0.124045,
+    "sample_sd": 0.309688,
+    "rated_clubs": 20,
+    "unrated_clubs": 0
+  },
+  "clubs": [
+    {
+      "team_id": 8456,
+      "team": "Manchester City",
+      "next_fixture": {
+        "match_id": 5795547,
+        "kickoff_utc": "2026-12-05T20:00:00Z",
+        "venue": "away",
+        "opponent": "Brentford"
+      },
+      "formation": "4-2-3-1",
+      "alpha": {
+        "overall_alpha_ability": {
+          "z": 0.707687,
+          "coverage": 0.9873
+        },
+        "attacking_unit_alpha_ability": {
+          "z": 0.669334,
+          "coverage": 0.9761
+        },
+        "defensive_unit_alpha_ability": {
+          "z": 0.716156,
+          "coverage": 0.986
+        },
+        "scoring_threat": {
+          "z": 0.270782,
+          "coverage": 0.986
+        },
+        "chance_creation": {
+          "z": 0.662842,
+          "coverage": 0.9873
+        },
+        "defensive_prevention": {
+          "z": 0.413038,
+          "coverage": 0.9873
+        }
+      },
+      "expected_xi": [
+        {
+          "player_id": 618878,
+          "player": "Gianluigi Donnarumma",
+          "role": "GK",
+          "expected_minutes": 90.0,
+          "start_frequency": 1.0,
+          "alpha_ability_z": 0.297,
+          "scoring_threat_z": null,
+          "chance_creation_z": 0.930509,
+          "defensive_prevention_z": 0.296312
+        },
+        {
+          "player_id": 844425,
+          "player": "Marc Gu\u00e9hi",
+          "role": "DEF",
+          "expected_minutes": 86.13,
+          "start_frequency": 1.0,
+          "alpha_ability_z": 1.136,
+          "scoring_threat_z": 0.95668,
+          "chance_creation_z": 1.24196,
+          "defensive_prevention_z": 0.561528
+        },
+        {
+          "player_id": 1362998,
+          "player": "Abdukodir Khusanov",
+          "role": "DEF",
+          "expected_minutes": 77.878,
+          "start_frequency": 0.855034,
+          "alpha_ability_z": 0.954,
+          "scoring_threat_z": -0.733764,
+          "chance_creation_z": 0.589439,
+          "defensive_prevention_z": 1.147257
+        },
+        {
+          "player_id": 1070712,
+          "player": "Jo\u0161ko Gvardiol",
+          "role": "DEF",
+          "expected_minutes": 74.687,
+          "start_frequency": 0.855034,
+          "alpha_ability_z": 0.8,
+          "scoring_threat_z": 0.707309,
+          "chance_creation_z": 0.22871,
+          "defensive_prevention_z": 0.773981
+        },
+        {
+          "player_id": 955529,
+          "player": "Matheus Nunes",
+          "role": "DEF",
+          "expected_minutes": 72.927,
+          "start_frequency": 0.746309,
+          "alpha_ability_z": 0.688,
+          "scoring_threat_z": -0.455217,
+          "chance_creation_z": 0.745223,
+          "defensive_prevention_z": 0.538792
+        },
+        {
+          "player_id": 1089691,
+          "player": "Elliot Anderson",
+          "role": "MID",
+          "expected_minutes": 85.866,
+          "start_frequency": 1.0,
+          "alpha_ability_z": 1.431,
+          "scoring_threat_z": 0.080275,
+          "chance_creation_z": 1.567878,
+          "defensive_prevention_z": 0.685838
+        },
+        {
+          "player_id": 1561552,
+          "player": "Ayyoub Bouaddi",
+          "role": "MID",
+          "expected_minutes": 80.445,
+          "start_frequency": 0.891275,
+          "alpha_ability_z": -0.086,
+          "scoring_threat_z": -0.308363,
+          "chance_creation_z": -0.233925,
+          "defensive_prevention_z": 0.361109
+        },
+        {
+          "player_id": 942368,
+          "player": "J\u00e9r\u00e9my Doku",
+          "role": "MID",
+          "expected_minutes": 74.232,
+          "start_frequency": 0.855034,
+          "alpha_ability_z": 1.236,
+          "scoring_threat_z": 0.276974,
+          "chance_creation_z": 1.266973,
+          "defensive_prevention_z": 1.106996
+        },
+        {
+          "player_id": 965764,
+          "player": "Iliman Ndiaye",
+          "role": "MID",
+          "expected_minutes": 66.951,
+          "start_frequency": 0.855034,
+          "alpha_ability_z": -0.125,
+          "scoring_threat_z": -0.505098,
+          "chance_creation_z": 0.112057,
+          "defensive_prevention_z": 0.630167
+        },
+        {
+          "player_id": 1137705,
+          "player": "Enzo Fern\u00e1ndez",
+          "role": "MID",
+          "expected_minutes": 64.549,
+          "start_frequency": 0.855034,
+          "alpha_ability_z": 0.607,
+          "scoring_threat_z": -0.292362,
+          "chance_creation_z": 1.298199,
+          "defensive_prevention_z": -0.470924
+        },
+        {
+          "player_id": 737066,
+          "player": "Erling Haaland",
+          "role": "FWD",
+          "expected_minutes": 90.0,
+          "start_frequency": 1.0,
+          "alpha_ability_z": 0.623,
+          "scoring_threat_z": 1.978107,
+          "chance_creation_z": -0.730753,
+          "defensive_prevention_z": -0.674361
+        }
+      ],
+      "availability": {
+        "unavailable": [
+          "Antoine Semenyo"
+        ]
+      },
+      "evidence": {
+        "prior_matches": 5,
+        "latest_match_competition_id": 47,
+        "competition_changed_since_latest_match": false,
+        "latest_xi_bonus_suppressed": false,
+        "prior_match_ids": [
+          5795542,
+          5795525,
+          6106256,
+          5795522,
+          5795513
+        ],
+        "weighted_matches": 5.820312,
+        "weighted_exact_lineups": 5.820312,
+        "latest_exact_lineup_source": "current_season",
+        "candidate_players": 25
+      },
+      "quality_flags": [],
+      "projection_ready": true,
+      "league_relative_strength_index": 78.3,
+      "display_grade": "S",
+      "grade_confidence": "high",
+      "grade_provisional": false,
+      "rank": 1
+    },
+    {
+      "team_id": 9825,
+      "team": "Arsenal",
+      "next_fixture": {
+        "match_id": 5795554,
+        "kickoff_utc": "2026-12-06T16:30:00Z",
+        "venue": "away",
+        "opponent": "Tottenham Hotspur"
+      },
+      "formation": "4-2-3-1",
+      "alpha": {
+        "overall_alpha_ability": {
+          "z": 0.546801,
+          "coverage": 1.0
+        },
+        "attacking_unit_alpha_ability": {
+          "z": 0.487247,
+          "coverage": 1.0
+        },
+        "defensive_unit_alpha_ability": {
+          "z": 0.582334,
+          "coverage": 1.0
+        },
+        "scoring_threat": {
+          "z": 0.349513,
+          "coverage": 1.0
+        },
+        "chance_creation": {
+          "z": 0.272484,
+          "coverage": 0.9839
+        },
+        "defensive_prevention": {
+          "z": 0.408758,
+          "coverage": 0.9523
+        }
+      },
+      "expected_xi": [
+        {
+          "player_id": 562727,
+          "player": "David Raya",
+          "role": "GK",
+          "expected_minutes": 74.063,
+          "start_frequency": 0.855034,
+          "alpha_ability_z": 0.821,
+          "scoring_threat_z": null,
+          "chance_creation_z": -0.440943,
+          "defensive_prevention_z": 0.82076
+        },
+        {
+          "player_id": 795179,
+          "player": "Gabriel",
+          "role": "DEF",
+          "expected_minutes": 90.0,
+          "start_frequency": 1.0,
+          "alpha_ability_z": 0.974,
+          "scoring_threat_z": 1.468599,
+          "chance_creation_z": 0.115827,
+          "defensive_prevention_z": 0.803066
+        },
+        {
+          "player_id": 1137667,
+          "player": "Piero Hincapi\u00e9",
+          "role": "DEF",
+          "expected_minutes": 57.861,
+          "start_frequency": 0.488591,
+          "alpha_ability_z": 0.323,
+          "scoring_threat_z": -0.267151,
+          "chance_creation_z": -0.613386,
+          "defensive_prevention_z": 1.152815
+        },
+        {
+          "player_id": 955406,
+          "player": "William Saliba",
+          "role": "DEF",
+          "expected_minutes": 30.93,
+          "start_frequency": 0.343624,
+          "alpha_ability_z": -0.008,
+          "scoring_threat_z": -0.576116,
+          "chance_creation_z": 0.615906,
+          "defensive_prevention_z": -0.161218
+        },
+        {
+          "player_id": 776151,
+          "player": "Ben White",
+          "role": "DEF",
+          "expected_minutes": 30.388,
+          "start_frequency": 0.488591,
+          "alpha_ability_z": 0.034,
+          "scoring_threat_z": -0.266117,
+          "chance_creation_z": 0.184326,
+          "defensive_prevention_z": -0.00319
+        },
+        {
+          "player_id": 1084981,
+          "player": "Noni Madueke",
+          "role": "MID",
+          "expected_minutes": 83.653,
+          "start_frequency": 1.0,
+          "alpha_ability_z": 0.279,
+          "scoring_threat_z": 0.185069,
+          "chance_creation_z": 0.127794,
+          "defensive_prevention_z": 0.413791
+        },
+        {
+          "player_id": 534670,
+          "player": "Martin \u00d8degaard",
+          "role": "MID",
+          "expected_minutes": 81.618,
+          "start_frequency": 1.0,
+          "alpha_ability_z": 0.973,
+          "scoring_threat_z": 0.237605,
+          "chance_creation_z": 1.399134,
+          "defensive_prevention_z": -0.208036
+        },
+        {
+          "player_id": 850354,
+          "player": "Bruno Guimar\u00e3es",
+          "role": "MID",
+          "expected_minutes": 67.612,
+          "start_frequency": 0.855034,
+          "alpha_ability_z": 0.813,
+          "scoring_threat_z": 0.778176,
+          "chance_creation_z": 0.983278,
+          "defensive_prevention_z": -0.330664
+        },
+        {
+          "player_id": 818975,
+          "player": "Eberechi Eze",
+          "role": "MID",
+          "expected_minutes": 55.235,
+          "start_frequency": 0.488591,
+          "alpha_ability_z": 0.096,
+          "scoring_threat_z": -0.388822,
+          "chance_creation_z": 0.300687,
+          "defensive_prevention_z": 0.740718
+        },
+        {
+          "player_id": 574645,
+          "player": "Mikel Merino",
+          "role": "MID",
+          "expected_minutes": 45.615,
+          "start_frequency": 0.601342,
+          "alpha_ability_z": -0.061,
+          "scoring_threat_z": 1.056796,
+          "chance_creation_z": -0.094872,
+          "defensive_prevention_z": -0.585134
+        },
+        {
+          "player_id": 664500,
+          "player": "Viktor Gy\u00f6keres",
+          "role": "FWD",
+          "expected_minutes": 53.154,
+          "start_frequency": 0.488591,
+          "alpha_ability_z": 0.0,
+          "scoring_threat_z": 0.64658,
+          "chance_creation_z": -0.832367,
+          "defensive_prevention_z": 0.845168
+        }
+      ],
+      "availability": {
+        "questionable": [
+          "David Raya",
+          "Declan Rice",
+          "Bukayo Saka"
+        ],
+        "unavailable": [
+          "Mart\u00edn Zubimendi"
+        ]
+      },
+      "evidence": {
+        "prior_matches": 5,
+        "latest_match_competition_id": 47,
+        "competition_changed_since_latest_match": false,
+        "latest_xi_bonus_suppressed": false,
+        "prior_match_ids": [
+          5795537,
+          5795525,
+          6106259,
+          5795523,
+          5795505
+        ],
+        "weighted_matches": 5.820312,
+        "weighted_exact_lineups": 5.820312,
+        "latest_exact_lineup_source": "current_season",
+        "candidate_players": 24
+      },
+      "quality_flags": [],
+      "projection_ready": true,
+      "league_relative_strength_index": 70.5,
+      "display_grade": "A+",
+      "grade_confidence": "high",
+      "grade_provisional": false,
+      "rank": 2
+    },
+    {
+      "team_id": 10260,
+      "team": "Manchester United",
+      "next_fixture": {
+        "match_id": 5795551,
+        "kickoff_utc": "2026-12-05T15:00:00Z",
+        "venue": "home",
+        "opponent": "Coventry City"
+      },
+      "formation": "4-2-3-1",
+      "alpha": {
+        "overall_alpha_ability": {
+          "z": 0.482118,
+          "coverage": 1.0
+        },
+        "attacking_unit_alpha_ability": {
+          "z": 0.412228,
+          "coverage": 1.0
+        },
+        "defensive_unit_alpha_ability": {
+          "z": 0.504103,
+          "coverage": 1.0
+        },
+        "scoring_threat": {
+          "z": -0.098089,
+          "coverage": 1.0
+        },
+        "chance_creation": {
+          "z": 0.380808,
+          "coverage": 1.0
+        },
+        "defensive_prevention": {
+          "z": 0.254342,
+          "coverage": 0.9901
+        }
+      },
+      "expected_xi": [
+        {
+          "player_id": 1178602,
+          "player": "Senne Lammens",
+          "role": "GK",
+          "expected_minutes": 89.999,
+          "start_frequency": 1.0,
+          "alpha_ability_z": 0.341,
+          "scoring_threat_z": null,
+          "chance_creation_z": -0.805537,
+          "defensive_prevention_z": 0.340366
+        },
+        {
+          "player_id": 1358581,
+          "player": "Leny Yoro",
+          "role": "DEF",
+          "expected_minutes": 79.359,
+          "start_frequency": 1.0,
+          "alpha_ability_z": 0.445,
+          "scoring_threat_z": -0.622705,
+          "chance_creation_z": 0.395815,
+          "defensive_prevention_z": 0.531898
+        },
+        {
+          "player_id": 847983,
+          "player": "Lisandro Mart\u00ednez",
+          "role": "DEF",
+          "expected_minutes": 64.476,
+          "start_frequency": 0.891275,
+          "alpha_ability_z": 0.815,
+          "scoring_threat_z": -0.546166,
+          "chance_creation_z": 0.87619,
+          "defensive_prevention_z": 0.732737
+        },
+        {
+          "player_id": 362694,
+          "player": "Luke Shaw",
+          "role": "DEF",
+          "expected_minutes": 43.202,
+          "start_frequency": 0.343624,
+          "alpha_ability_z": 0.4,
+          "scoring_threat_z": -0.348399,
+          "chance_creation_z": -0.350446,
+          "defensive_prevention_z": 1.057806
+        },
+        {
+          "player_id": 769895,
+          "player": "Matthijs de Ligt",
+          "role": "DEF",
+          "expected_minutes": 41.533,
+          "start_frequency": 0.488591,
+          "alpha_ability_z": 0.362,
+          "scoring_threat_z": 0.039141,
+          "chance_creation_z": 0.001744,
+          "defensive_prevention_z": 0.477989
+        },
+        {
+          "player_id": 422685,
+          "player": "Bruno Fernandes",
+          "role": "MID",
+          "expected_minutes": 90.0,
+          "start_frequency": 1.0,
+          "alpha_ability_z": 1.087,
+          "scoring_threat_z": -0.563185,
+          "chance_creation_z": 2.18571,
+          "defensive_prevention_z": -0.199935
+        },
+        {
+          "player_id": 1292810,
+          "player": "Kobbie Mainoo",
+          "role": "MID",
+          "expected_minutes": 90.0,
+          "start_frequency": 1.0,
+          "alpha_ability_z": 0.064,
+          "scoring_threat_z": -0.178073,
+          "chance_creation_z": 0.326248,
+          "defensive_prevention_z": -0.203253
+        },
+        {
+          "player_id": 465960,
+          "player": "Youri Tielemans",
+          "role": "MID",
+          "expected_minutes": 78.034,
+          "start_frequency": 1.0,
+          "alpha_ability_z": 0.873,
+          "scoring_threat_z": -0.200126,
+          "chance_creation_z": 0.842138,
+          "defensive_prevention_z": 0.734373
+        },
+        {
+          "player_id": 1070052,
+          "player": "Amad Diallo",
+          "role": "MID",
+          "expected_minutes": 51.709,
+          "start_frequency": 0.855034,
+          "alpha_ability_z": 0.013,
+          "scoring_threat_z": -0.158929,
+          "chance_creation_z": 0.291396,
+          "defensive_prevention_z": -0.450223
+        },
+        {
+          "player_id": 1526560,
+          "player": "Patrick Dorgu",
+          "role": "MID",
+          "expected_minutes": 50.091,
+          "start_frequency": 0.746309,
+          "alpha_ability_z": -0.183,
+          "scoring_threat_z": -0.209884,
+          "chance_creation_z": 0.153381,
+          "defensive_prevention_z": -0.832124
+        },
+        {
+          "player_id": 950830,
+          "player": "Joshua Zirkzee",
+          "role": "FWD",
+          "expected_minutes": 64.742,
+          "start_frequency": 0.746309,
+          "alpha_ability_z": 0.272,
+          "scoring_threat_z": 0.452498,
+          "chance_creation_z": 0.091567,
+          "defensive_prevention_z": -0.397673
+        }
+      ],
+      "availability": {
+        "unavailable": [
+          "Benjamin \u0160e\u0161ko",
+          "Carlos Baleba",
+          "Manuel Ugarte"
+        ],
+        "questionable": [
+          "Marcus Rashford"
+        ]
+      },
+      "evidence": {
+        "prior_matches": 5,
+        "latest_match_competition_id": 47,
+        "competition_changed_since_latest_match": false,
+        "latest_xi_bonus_suppressed": false,
+        "prior_match_ids": [
+          5795543,
+          5795532,
+          6106279,
+          5795521,
+          5795512
+        ],
+        "weighted_matches": 5.820312,
+        "weighted_exact_lineups": 5.820312,
+        "latest_exact_lineup_source": "current_season",
+        "candidate_players": 30
+      },
+      "quality_flags": [],
+      "projection_ready": true,
+      "league_relative_strength_index": 67.3,
+      "display_grade": "A+",
+      "grade_confidence": "high",
+      "grade_provisional": false,
+      "rank": 3
+    },
+    {
+      "team_id": 8650,
+      "team": "Liverpool",
+      "next_fixture": {
+        "match_id": 5795548,
+        "kickoff_utc": "2026-12-05T12:30:00Z",
+        "venue": "away",
+        "opponent": "Chelsea"
+      },
+      "formation": "4-2-3-1",
+      "alpha": {
+        "overall_alpha_ability": {
+          "z": 0.372334,
+          "coverage": 0.8662
+        },
+        "attacking_unit_alpha_ability": {
+          "z": 0.422773,
+          "coverage": 0.9207
+        },
+        "defensive_unit_alpha_ability": {
+          "z": 0.462118,
+          "coverage": 0.852
+        },
+        "scoring_threat": {
+          "z": 0.381506,
+          "coverage": 0.8529
+        },
+        "chance_creation": {
+          "z": 0.2383,
+          "coverage": 0.8662
+        },
+        "defensive_prevention": {
+          "z": 0.241447,
+          "coverage": 0.7757
+        }
+      },
+      "expected_xi": [
+        {
+          "player_id": 319784,
+          "player": "Alisson Becker",
+          "role": "GK",
+          "expected_minutes": 89.999,
+          "start_frequency": 1.0,
+          "alpha_ability_z": 0.553,
+          "scoring_threat_z": null,
+          "chance_creation_z": 0.716566,
+          "defensive_prevention_z": 0.553104
+        },
+        {
+          "player_id": 1473534,
+          "player": "J\u00e9r\u00e9my Jacquet",
+          "role": "DEF",
+          "expected_minutes": 90.0,
+          "start_frequency": 1.0,
+          "alpha_ability_z": null,
+          "scoring_threat_z": null,
+          "chance_creation_z": null,
+          "defensive_prevention_z": null
+        },
+        {
+          "player_id": 209405,
+          "player": "Virgil van Dijk",
+          "role": "DEF",
+          "expected_minutes": 80.376,
+          "start_frequency": 0.855034,
+          "alpha_ability_z": 1.193,
+          "scoring_threat_z": 1.544955,
+          "chance_creation_z": 0.69471,
+          "defensive_prevention_z": 0.76251
+        },
+        {
+          "player_id": 921253,
+          "player": "Ronald Araujo",
+          "role": "DEF",
+          "expected_minutes": 69.202,
+          "start_frequency": 0.742282,
+          "alpha_ability_z": 0.128,
+          "scoring_threat_z": 0.970071,
+          "chance_creation_z": -1.294155,
+          "defensive_prevention_z": 0.851183
+        },
+        {
+          "player_id": 1195281,
+          "player": "Milo\u0161 Kerkez",
+          "role": "DEF",
+          "expected_minutes": 69.177,
+          "start_frequency": 0.656376,
+          "alpha_ability_z": 0.041,
+          "scoring_threat_z": 0.118432,
+          "chance_creation_z": -0.307755,
+          "defensive_prevention_z": 0.325435
+        },
+        {
+          "player_id": 1152455,
+          "player": "Florian Wirtz",
+          "role": "MID",
+          "expected_minutes": 90.0,
+          "start_frequency": 1.0,
+          "alpha_ability_z": 0.953,
+          "scoring_threat_z": -0.090165,
+          "chance_creation_z": 1.336121,
+          "defensive_prevention_z": 0.572631
+        },
+        {
+          "player_id": 846005,
+          "player": "Dominik Szoboszlai",
+          "role": "MID",
+          "expected_minutes": 88.775,
+          "start_frequency": 1.0,
+          "alpha_ability_z": 1.074,
+          "scoring_threat_z": 0.616348,
+          "chance_creation_z": 1.322069,
+          "defensive_prevention_z": 0.043653
+        },
+        {
+          "player_id": 1597668,
+          "player": "Rio Ngumoha",
+          "role": "MID",
+          "expected_minutes": 57.325,
+          "start_frequency": 0.746309,
+          "alpha_ability_z": 0.591,
+          "scoring_threat_z": 0.372374,
+          "chance_creation_z": 0.560616,
+          "defensive_prevention_z": -0.112382
+        },
+        {
+          "player_id": 1436258,
+          "player": "Trey Nyoni",
+          "role": "MID",
+          "expected_minutes": 45.657,
+          "start_frequency": 0.488591,
+          "alpha_ability_z": 0.096,
+          "scoring_threat_z": 0.08363,
+          "chance_creation_z": 0.072753,
+          "defensive_prevention_z": 0.017823
+        },
+        {
+          "player_id": 1553105,
+          "player": "V\u00edctor Mu\u00f1oz",
+          "role": "MID",
+          "expected_minutes": 42.413,
+          "start_frequency": 0.488591,
+          "alpha_ability_z": null,
+          "scoring_threat_z": null,
+          "chance_creation_z": null,
+          "defensive_prevention_z": null
+        },
+        {
+          "player_id": 690107,
+          "player": "Alexander Isak",
+          "role": "FWD",
+          "expected_minutes": 89.656,
+          "start_frequency": 1.0,
+          "alpha_ability_z": -0.447,
+          "scoring_threat_z": 0.057446,
+          "chance_creation_z": -0.648792,
+          "defensive_prevention_z": null
+        }
+      ],
+      "availability": {
+        "questionable": [
+          "V\u00edctor Mu\u00f1oz",
+          "Conor Bradley",
+          "Giovanni Leoni",
+          "Ryan Gravenberch"
+        ],
+        "unavailable": [
+          "Cody Gakpo",
+          "Hugo Ekitik\u00e9"
+        ]
+      },
+      "evidence": {
+        "prior_matches": 5,
+        "latest_match_competition_id": 47,
+        "competition_changed_since_latest_match": false,
+        "latest_xi_bonus_suppressed": false,
+        "prior_match_ids": [
+          5795541,
+          5795528,
+          6106294,
+          5795521,
+          5795507
+        ],
+        "weighted_matches": 5.820312,
+        "weighted_exact_lineups": 5.820312,
+        "latest_exact_lineup_source": "current_season",
+        "candidate_players": 29
+      },
+      "quality_flags": [],
+      "projection_ready": true,
+      "league_relative_strength_index": 62.0,
+      "display_grade": "A",
+      "grade_confidence": "medium",
+      "grade_provisional": true,
+      "rank": 4
+    },
+    {
+      "team_id": 8455,
+      "team": "Chelsea",
+      "next_fixture": {
+        "match_id": 5795548,
+        "kickoff_utc": "2026-12-05T12:30:00Z",
+        "venue": "home",
+        "opponent": "Liverpool"
+      },
+      "formation": "4-2-3-1",
+      "alpha": {
+        "overall_alpha_ability": {
+          "z": 0.261797,
+          "coverage": 0.8283
+        },
+        "attacking_unit_alpha_ability": {
+          "z": 0.164679,
+          "coverage": 0.8955
+        },
+        "defensive_unit_alpha_ability": {
+          "z": 0.288398,
+          "coverage": 0.8707
+        },
+        "scoring_threat": {
+          "z": -0.099782,
+          "coverage": 0.8353
+        },
+        "chance_creation": {
+          "z": 0.215177,
+          "coverage": 0.8283
+        },
+        "defensive_prevention": {
+          "z": 0.328627,
+          "coverage": 0.8283
+        }
+      },
+      "expected_xi": [
+        {
+          "player_id": 268375,
+          "player": "Emiliano Mart\u00ednez",
+          "role": "GK",
+          "expected_minutes": 68.22,
+          "start_frequency": 0.758003,
+          "alpha_ability_z": 0.881,
+          "scoring_threat_z": null,
+          "chance_creation_z": 0.371698,
+          "defensive_prevention_z": 0.881217
+        },
+        {
+          "player_id": 1137668,
+          "player": "Mois\u00e9s Caicedo",
+          "role": "DEF",
+          "expected_minutes": 77.151,
+          "start_frequency": 1.0,
+          "alpha_ability_z": 0.094,
+          "scoring_threat_z": -0.39955,
+          "chance_creation_z": 0.019349,
+          "defensive_prevention_z": 0.377724
+        },
+        {
+          "player_id": 988805,
+          "player": "Pep Chavarr\u00eda",
+          "role": "DEF",
+          "expected_minutes": 75.703,
+          "start_frequency": 0.896287,
+          "alpha_ability_z": null,
+          "scoring_threat_z": null,
+          "chance_creation_z": null,
+          "defensive_prevention_z": null
+        },
+        {
+          "player_id": 1096400,
+          "player": "Levi Colwill",
+          "role": "DEF",
+          "expected_minutes": 70.01,
+          "start_frequency": 0.754161,
+          "alpha_ability_z": 0.399,
+          "scoring_threat_z": -0.188985,
+          "chance_creation_z": 0.211226,
+          "defensive_prevention_z": 0.488704
+        },
+        {
+          "player_id": 1197250,
+          "player": "Malo Gusto",
+          "role": "DEF",
+          "expected_minutes": 27.64,
+          "start_frequency": 0.327785,
+          "alpha_ability_z": 0.598,
+          "scoring_threat_z": 0.374087,
+          "chance_creation_z": 0.331181,
+          "defensive_prevention_z": 0.548467
+        },
+        {
+          "player_id": 883080,
+          "player": "Morgan Rogers",
+          "role": "MID",
+          "expected_minutes": 90.0,
+          "start_frequency": 1.0,
+          "alpha_ability_z": 0.267,
+          "scoring_threat_z": -0.029751,
+          "chance_creation_z": 0.322152,
+          "defensive_prevention_z": 0.368547
+        },
+        {
+          "player_id": 1096353,
+          "player": "Cole Palmer",
+          "role": "MID",
+          "expected_minutes": 89.896,
+          "start_frequency": 1.0,
+          "alpha_ability_z": 0.451,
+          "scoring_threat_z": 0.031027,
+          "chance_creation_z": 0.338359,
+          "defensive_prevention_z": 1.094577
+        },
+        {
+          "player_id": 1190867,
+          "player": "Rom\u00e9o Lavia",
+          "role": "MID",
+          "expected_minutes": 85.411,
+          "start_frequency": 1.0,
+          "alpha_ability_z": -0.116,
+          "scoring_threat_z": -0.294997,
+          "chance_creation_z": 0.089912,
+          "defensive_prevention_z": -0.184967
+        },
+        {
+          "player_id": 843040,
+          "player": "Pedro Neto",
+          "role": "MID",
+          "expected_minutes": 74.017,
+          "start_frequency": 0.815621,
+          "alpha_ability_z": -0.159,
+          "scoring_threat_z": -0.630412,
+          "chance_creation_z": 0.417084,
+          "defensive_prevention_z": -0.242176
+        },
+        {
+          "player_id": 156008,
+          "player": "Jordan Henderson",
+          "role": "MID",
+          "expected_minutes": 65.787,
+          "start_frequency": 0.711908,
+          "alpha_ability_z": 0.366,
+          "scoring_threat_z": -0.493159,
+          "chance_creation_z": 0.404893,
+          "defensive_prevention_z": 0.546314
+        },
+        {
+          "player_id": 1183148,
+          "player": "Emanuel Emegha",
+          "role": "FWD",
+          "expected_minutes": 52.778,
+          "start_frequency": 0.512164,
+          "alpha_ability_z": null,
+          "scoring_threat_z": null,
+          "chance_creation_z": null,
+          "defensive_prevention_z": null
+        }
+      ],
+      "availability": {
+        "questionable": [
+          "Jamie Gittens"
+        ],
+        "unavailable": [
+          "Jorrel Hato",
+          "Jo\u00e3o Pedro",
+          "Maxence Lacroix",
+          "Reece James"
+        ]
+      },
+      "evidence": {
+        "prior_matches": 5,
+        "latest_match_competition_id": 47,
+        "competition_changed_since_latest_match": false,
+        "latest_xi_bonus_suppressed": false,
+        "prior_match_ids": [
+          5795538,
+          5795533,
+          5795518,
+          5795514,
+          5795498
+        ],
+        "weighted_matches": 6.101562,
+        "weighted_exact_lineups": 6.101562,
+        "latest_exact_lineup_source": "current_season",
+        "candidate_players": 27
+      },
+      "quality_flags": [],
+      "projection_ready": true,
+      "league_relative_strength_index": 56.7,
+      "display_grade": "B+",
+      "grade_confidence": "low",
+      "grade_provisional": true,
+      "rank": 5
+    },
+    {
+      "team_id": 9937,
+      "team": "Brentford",
+      "next_fixture": {
+        "match_id": 5795547,
+        "kickoff_utc": "2026-12-05T20:00:00Z",
+        "venue": "home",
+        "opponent": "Manchester City"
+      },
+      "formation": "4-2-3-1",
+      "alpha": {
+        "overall_alpha_ability": {
+          "z": 0.22142,
+          "coverage": 1.0
+        },
+        "attacking_unit_alpha_ability": {
+          "z": 0.200794,
+          "coverage": 1.0
+        },
+        "defensive_unit_alpha_ability": {
+          "z": 0.266058,
+          "coverage": 1.0
+        },
+        "scoring_threat": {
+          "z": -0.037782,
+          "coverage": 1.0
+        },
+        "chance_creation": {
+          "z": 0.141584,
+          "coverage": 1.0
+        },
+        "defensive_prevention": {
+          "z": 0.234454,
+          "coverage": 0.9968
+        }
+      },
+      "expected_xi": [
+        {
+          "player_id": 776689,
+          "player": "Caoimh\u00edn Kelleher",
+          "role": "GK",
+          "expected_minutes": 90.0,
+          "start_frequency": 1.0,
+          "alpha_ability_z": -0.116,
+          "scoring_threat_z": null,
+          "chance_creation_z": -0.319926,
+          "defensive_prevention_z": -0.116199
+        },
+        {
+          "player_id": 552718,
+          "player": "Kristoffer Ajer",
+          "role": "DEF",
+          "expected_minutes": 90.0,
+          "start_frequency": 1.0,
+          "alpha_ability_z": -0.036,
+          "scoring_threat_z": -0.192255,
+          "chance_creation_z": -0.696733,
+          "defensive_prevention_z": 0.374405
+        },
+        {
+          "player_id": 1429912,
+          "player": "Michael Kayode",
+          "role": "DEF",
+          "expected_minutes": 90.0,
+          "start_frequency": 1.0,
+          "alpha_ability_z": 0.69,
+          "scoring_threat_z": -0.260698,
+          "chance_creation_z": 0.508967,
+          "defensive_prevention_z": 0.699915
+        },
+        {
+          "player_id": 919435,
+          "player": "Sepp van den Berg",
+          "role": "DEF",
+          "expected_minutes": 90.0,
+          "start_frequency": 1.0,
+          "alpha_ability_z": 0.391,
+          "scoring_threat_z": -0.064065,
+          "chance_creation_z": 0.293834,
+          "defensive_prevention_z": 0.373015
+        },
+        {
+          "player_id": 1010426,
+          "player": "Keane Lewis-Potter",
+          "role": "DEF",
+          "expected_minutes": 82.136,
+          "start_frequency": 1.0,
+          "alpha_ability_z": 0.254,
+          "scoring_threat_z": 1.037788,
+          "chance_creation_z": 0.47325,
+          "defensive_prevention_z": -0.430809
+        },
+        {
+          "player_id": 688273,
+          "player": "Vitaly Janelt",
+          "role": "MID",
+          "expected_minutes": 90.0,
+          "start_frequency": 1.0,
+          "alpha_ability_z": 0.511,
+          "scoring_threat_z": -0.138877,
+          "chance_creation_z": 0.522074,
+          "defensive_prevention_z": 0.405981
+        },
+        {
+          "player_id": 1250253,
+          "player": "Dango Ouattara",
+          "role": "MID",
+          "expected_minutes": 79.635,
+          "start_frequency": 1.0,
+          "alpha_ability_z": -0.097,
+          "scoring_threat_z": 0.067413,
+          "chance_creation_z": -0.082445,
+          "defensive_prevention_z": -0.446487
+        },
+        {
+          "player_id": 888912,
+          "player": "Mikkel Damsgaard",
+          "role": "MID",
+          "expected_minutes": 68.698,
+          "start_frequency": 0.758003,
+          "alpha_ability_z": 0.704,
+          "scoring_threat_z": -0.572949,
+          "chance_creation_z": 1.20635,
+          "defensive_prevention_z": 1.339661
+        },
+        {
+          "player_id": 1171140,
+          "player": "Jaidon Anthony",
+          "role": "MID",
+          "expected_minutes": 66.496,
+          "start_frequency": 0.758003,
+          "alpha_ability_z": -0.053,
+          "scoring_threat_z": -0.295097,
+          "chance_creation_z": 0.023845,
+          "defensive_prevention_z": 0.626832
+        },
+        {
+          "player_id": 1185211,
+          "player": "Mamadou Sangar\u00e9",
+          "role": "MID",
+          "expected_minutes": 61.734,
+          "start_frequency": 0.815621,
+          "alpha_ability_z": 0.708,
+          "scoring_threat_z": -0.103724,
+          "chance_creation_z": 0.400604,
+          "defensive_prevention_z": 0.820167
+        },
+        {
+          "player_id": 1083796,
+          "player": "Kevin Schade",
+          "role": "FWD",
+          "expected_minutes": 66.594,
+          "start_frequency": 0.569782,
+          "alpha_ability_z": -0.288,
+          "scoring_threat_z": 0.12776,
+          "chance_creation_z": -0.340168,
+          "defensive_prevention_z": -0.744034
+        }
+      ],
+      "availability": {
+        "questionable": [
+          "Callum Wilson",
+          "Yehor Yarmoliuk",
+          "Antoni Milambo"
+        ],
+        "unavailable": [
+          "Aaron Hickey",
+          "Nathan Collins",
+          "Rico Henry"
+        ]
+      },
+      "evidence": {
+        "prior_matches": 5,
+        "latest_match_competition_id": 47,
+        "competition_changed_since_latest_match": false,
+        "latest_xi_bonus_suppressed": false,
+        "prior_match_ids": [
+          5795537,
+          5795532,
+          5795517,
+          5795506,
+          5795497
+        ],
+        "weighted_matches": 6.101562,
+        "weighted_exact_lineups": 6.101562,
+        "latest_exact_lineup_source": "current_season",
+        "candidate_players": 28
+      },
+      "quality_flags": [],
+      "projection_ready": true,
+      "league_relative_strength_index": 54.7,
+      "display_grade": "B+",
+      "grade_confidence": "high",
+      "grade_provisional": false,
+      "rank": 6
+    },
+    {
+      "team_id": 10204,
+      "team": "Brighton & Hove Albion",
+      "next_fixture": {
+        "match_id": 5795553,
+        "kickoff_utc": "2026-12-05T17:30:00Z",
+        "venue": "away",
+        "opponent": "Nottingham Forest"
+      },
+      "formation": "4-2-3-1",
+      "alpha": {
+        "overall_alpha_ability": {
+          "z": 0.220603,
+          "coverage": 0.8465
+        },
+        "attacking_unit_alpha_ability": {
+          "z": 0.257796,
+          "coverage": 0.9513
+        },
+        "defensive_unit_alpha_ability": {
+          "z": 0.187646,
+          "coverage": 0.8522
+        },
+        "scoring_threat": {
+          "z": 0.018851,
+          "coverage": 0.8457
+        },
+        "chance_creation": {
+          "z": 0.241103,
+          "coverage": 0.8465
+        },
+        "defensive_prevention": {
+          "z": 0.257728,
+          "coverage": 0.8439
+        }
+      },
+      "expected_xi": [
+        {
+          "player_id": 1131987,
+          "player": "Bart Verbruggen",
+          "role": "GK",
+          "expected_minutes": 76.973,
+          "start_frequency": 0.855034,
+          "alpha_ability_z": 0.138,
+          "scoring_threat_z": null,
+          "chance_creation_z": 0.580796,
+          "defensive_prevention_z": 0.1385
+        },
+        {
+          "player_id": 1413996,
+          "player": "Luka Vu\u0161kovi\u0107",
+          "role": "DEF",
+          "expected_minutes": 69.175,
+          "start_frequency": 0.855034,
+          "alpha_ability_z": null,
+          "scoring_threat_z": null,
+          "chance_creation_z": null,
+          "defensive_prevention_z": null
+        },
+        {
+          "player_id": 774448,
+          "player": "Ferdi Kad\u0131o\u011flu",
+          "role": "DEF",
+          "expected_minutes": 62.706,
+          "start_frequency": 0.746309,
+          "alpha_ability_z": -0.114,
+          "scoring_threat_z": -0.08964,
+          "chance_creation_z": -0.168614,
+          "defensive_prevention_z": 0.017776
+        },
+        {
+          "player_id": 1079456,
+          "player": "Costinha",
+          "role": "DEF",
+          "expected_minutes": 60.152,
+          "start_frequency": 0.597315,
+          "alpha_ability_z": 0.382,
+          "scoring_threat_z": 0.811127,
+          "chance_creation_z": -0.068084,
+          "defensive_prevention_z": 0.395311
+        },
+        {
+          "player_id": 796974,
+          "player": "Pascal Struijk",
+          "role": "DEF",
+          "expected_minutes": 51.782,
+          "start_frequency": 0.488591,
+          "alpha_ability_z": 0.25,
+          "scoring_threat_z": -0.414138,
+          "chance_creation_z": 0.41046,
+          "defensive_prevention_z": 0.226463
+        },
+        {
+          "player_id": 167008,
+          "player": "Pascal Gro\u00df",
+          "role": "MID",
+          "expected_minutes": 87.413,
+          "start_frequency": 1.0,
+          "alpha_ability_z": 0.749,
+          "scoring_threat_z": 0.22943,
+          "chance_creation_z": 1.031211,
+          "defensive_prevention_z": -0.123535
+        },
+        {
+          "player_id": 1586552,
+          "player": "Chema Andr\u00e9s",
+          "role": "MID",
+          "expected_minutes": 78.459,
+          "start_frequency": 1.0,
+          "alpha_ability_z": 0.253,
+          "scoring_threat_z": 0.218064,
+          "chance_creation_z": -0.446434,
+          "defensive_prevention_z": 0.676036
+        },
+        {
+          "player_id": 1134871,
+          "player": "Maxim De Cuyper",
+          "role": "MID",
+          "expected_minutes": 75.754,
+          "start_frequency": 1.0,
+          "alpha_ability_z": 0.05,
+          "scoring_threat_z": -0.752553,
+          "chance_creation_z": 0.7563,
+          "defensive_prevention_z": 0.064411
+        },
+        {
+          "player_id": 1354561,
+          "player": "Diego G\u00f3mez",
+          "role": "MID",
+          "expected_minutes": 65.704,
+          "start_frequency": 0.855034,
+          "alpha_ability_z": -0.115,
+          "scoring_threat_z": -0.296943,
+          "chance_creation_z": -0.054717,
+          "defensive_prevention_z": 0.586822
+        },
+        {
+          "player_id": 1251334,
+          "player": "Jack Hinshelwood",
+          "role": "MID",
+          "expected_minutes": 45.187,
+          "start_frequency": 0.488591,
+          "alpha_ability_z": -0.231,
+          "scoring_threat_z": -0.232893,
+          "chance_creation_z": -0.078489,
+          "defensive_prevention_z": -0.170708
+        },
+        {
+          "player_id": 1561249,
+          "player": "Charalampos Kostoulas",
+          "role": "FWD",
+          "expected_minutes": 52.886,
+          "start_frequency": 0.597315,
+          "alpha_ability_z": 0.868,
+          "scoring_threat_z": 0.713026,
+          "chance_creation_z": 0.411446,
+          "defensive_prevention_z": 0.769146
+        }
+      ],
+      "availability": {
+        "questionable": [
+          "Luka Vu\u0161kovi\u0107",
+          "Lewis Dunk",
+          "Stefanos Tzimas"
+        ],
+        "unknown": [
+          "Evan Ferguson",
+          "Zadok Yohanna"
+        ],
+        "unavailable": [
+          "Kaoru Mitoma",
+          "Malick Junior Yalcouy\u00e9"
+        ]
+      },
+      "evidence": {
+        "prior_matches": 5,
+        "latest_match_competition_id": 47,
+        "competition_changed_since_latest_match": false,
+        "latest_xi_bonus_suppressed": false,
+        "prior_match_ids": [
+          5795535,
+          5795526,
+          6112421,
+          5795520,
+          5795506
+        ],
+        "weighted_matches": 5.820312,
+        "weighted_exact_lineups": 5.820312,
+        "latest_exact_lineup_source": "current_season",
+        "candidate_players": 29
+      },
+      "quality_flags": [],
+      "projection_ready": true,
+      "league_relative_strength_index": 54.7,
+      "display_grade": "B+",
+      "grade_confidence": "low",
+      "grade_provisional": true,
+      "rank": 7
+    },
+    {
+      "team_id": 9879,
+      "team": "Fulham",
+      "next_fixture": {
+        "match_id": 5795549,
+        "kickoff_utc": "2026-12-06T14:00:00Z",
+        "venue": "away",
+        "opponent": "Everton"
+      },
+      "formation": "4-2-3-1",
+      "alpha": {
+        "overall_alpha_ability": {
+          "z": 0.214939,
+          "coverage": 0.8209
+        },
+        "attacking_unit_alpha_ability": {
+          "z": -0.048949,
+          "coverage": 0.828
+        },
+        "defensive_unit_alpha_ability": {
+          "z": 0.263431,
+          "coverage": 0.8048
+        },
+        "scoring_threat": {
+          "z": -0.05175,
+          "coverage": 0.803
+        },
+        "chance_creation": {
+          "z": 0.123482,
+          "coverage": 0.8209
+        },
+        "defensive_prevention": {
+          "z": 0.306759,
+          "coverage": 0.8036
+        }
+      },
+      "expected_xi": [
+        {
+          "player_id": 215168,
+          "player": "Bernd Leno",
+          "role": "GK",
+          "expected_minutes": 89.999,
+          "start_frequency": 1.0,
+          "alpha_ability_z": 0.535,
+          "scoring_threat_z": null,
+          "chance_creation_z": 0.687983,
+          "defensive_prevention_z": 0.535608
+        },
+        {
+          "player_id": 877401,
+          "player": "Calvin Bassey",
+          "role": "DEF",
+          "expected_minutes": 90.0,
+          "start_frequency": 1.0,
+          "alpha_ability_z": 0.285,
+          "scoring_threat_z": -0.351962,
+          "chance_creation_z": 0.366811,
+          "defensive_prevention_z": 0.276313
+        },
+        {
+          "player_id": 1073980,
+          "player": "David Affengruber",
+          "role": "DEF",
+          "expected_minutes": 90.0,
+          "start_frequency": 1.0,
+          "alpha_ability_z": null,
+          "scoring_threat_z": null,
+          "chance_creation_z": null,
+          "defensive_prevention_z": null
+        },
+        {
+          "player_id": 469804,
+          "player": "Kenny Tete",
+          "role": "DEF",
+          "expected_minutes": 67.471,
+          "start_frequency": 0.758003,
+          "alpha_ability_z": 1.228,
+          "scoring_threat_z": -0.010739,
+          "chance_creation_z": 0.557316,
+          "defensive_prevention_z": 1.510209
+        },
+        {
+          "player_id": 662428,
+          "player": "Antonee Robinson",
+          "role": "DEF",
+          "expected_minutes": 62.343,
+          "start_frequency": 0.569782,
+          "alpha_ability_z": 0.828,
+          "scoring_threat_z": 0.130349,
+          "chance_creation_z": 0.395848,
+          "defensive_prevention_z": 0.951959
+        },
+        {
+          "player_id": 540963,
+          "player": "Sander Berge",
+          "role": "MID",
+          "expected_minutes": 90.0,
+          "start_frequency": 1.0,
+          "alpha_ability_z": -0.123,
+          "scoring_threat_z": -0.51229,
+          "chance_creation_z": -0.269291,
+          "defensive_prevention_z": 0.386794
+        },
+        {
+          "player_id": 1281452,
+          "player": "Shea Charles",
+          "role": "MID",
+          "expected_minutes": 87.296,
+          "start_frequency": 1.0,
+          "alpha_ability_z": null,
+          "scoring_threat_z": null,
+          "chance_creation_z": null,
+          "defensive_prevention_z": null
+        },
+        {
+          "player_id": 1422593,
+          "player": "Joshua King",
+          "role": "MID",
+          "expected_minutes": 76.455,
+          "start_frequency": 1.0,
+          "alpha_ability_z": -0.29,
+          "scoring_threat_z": -0.280305,
+          "chance_creation_z": -0.007794,
+          "defensive_prevention_z": -0.584175
+        },
+        {
+          "player_id": 604785,
+          "player": "Alex Iwobi",
+          "role": "MID",
+          "expected_minutes": 72.547,
+          "start_frequency": 1.0,
+          "alpha_ability_z": 0.542,
+          "scoring_threat_z": 0.336201,
+          "chance_creation_z": 0.710067,
+          "defensive_prevention_z": -0.159295
+        },
+        {
+          "player_id": 1413847,
+          "player": "Gonzalo Garc\u00eda",
+          "role": "MID",
+          "expected_minutes": 41.387,
+          "start_frequency": 0.487836,
+          "alpha_ability_z": 0.016,
+          "scoring_threat_z": 0.309925,
+          "chance_creation_z": -0.434484,
+          "defensive_prevention_z": 0.619071
+        },
+        {
+          "player_id": 1128945,
+          "player": "Rodrigo Muniz",
+          "role": "FWD",
+          "expected_minutes": 64.47,
+          "start_frequency": 0.758003,
+          "alpha_ability_z": -0.378,
+          "scoring_threat_z": -0.145342,
+          "chance_creation_z": -0.386935,
+          "defensive_prevention_z": -0.136049
+        }
+      ],
+      "availability": {
+        "unavailable": [
+          "Benjamin Lecomte",
+          "Emile Smith Rowe",
+          "Joachim Andersen"
+        ]
+      },
+      "evidence": {
+        "prior_matches": 5,
+        "latest_match_competition_id": 47,
+        "competition_changed_since_latest_match": false,
+        "latest_xi_bonus_suppressed": false,
+        "prior_match_ids": [
+          5795544,
+          5795529,
+          5795522,
+          5795509,
+          5795496
+        ],
+        "weighted_matches": 6.101562,
+        "weighted_exact_lineups": 6.101562,
+        "latest_exact_lineup_source": "current_season",
+        "candidate_players": 25
+      },
+      "quality_flags": [],
+      "projection_ready": true,
+      "league_relative_strength_index": 54.4,
+      "display_grade": "B+",
+      "grade_confidence": "low",
+      "grade_provisional": true,
+      "rank": 8
+    },
+    {
+      "team_id": 10261,
+      "team": "Newcastle United",
+      "next_fixture": {
+        "match_id": 5795552,
+        "kickoff_utc": "2026-12-06T14:00:00Z",
+        "venue": "home",
+        "opponent": "Sunderland"
+      },
+      "formation": "4-2-3-1",
+      "alpha": {
+        "overall_alpha_ability": {
+          "z": 0.200678,
+          "coverage": 0.9088
+        },
+        "attacking_unit_alpha_ability": {
+          "z": 0.172369,
+          "coverage": 0.9994
+        },
+        "defensive_unit_alpha_ability": {
+          "z": 0.212768,
+          "coverage": 0.9012
+        },
+        "scoring_threat": {
+          "z": 0.18979,
+          "coverage": 0.9997
+        },
+        "chance_creation": {
+          "z": 0.041493,
+          "coverage": 0.9088
+        },
+        "defensive_prevention": {
+          "z": 0.150527,
+          "coverage": 0.9088
+        }
+      },
+      "expected_xi": [
+        {
+          "player_id": 1186978,
+          "player": "Luk\u00e1s Horn\u00edcek",
+          "role": "GK",
+          "expected_minutes": 89.999,
+          "start_frequency": 1.0,
+          "alpha_ability_z": null,
+          "scoring_threat_z": null,
+          "chance_creation_z": null,
+          "defensive_prevention_z": null
+        },
+        {
+          "player_id": 188058,
+          "player": "Daniel Burn",
+          "role": "DEF",
+          "expected_minutes": 90.0,
+          "start_frequency": 1.0,
+          "alpha_ability_z": -0.131,
+          "scoring_threat_z": 0.989694,
+          "chance_creation_z": -0.708095,
+          "defensive_prevention_z": -0.043932
+        },
+        {
+          "player_id": 1197655,
+          "player": "Lewis Hall",
+          "role": "DEF",
+          "expected_minutes": 90.0,
+          "start_frequency": 1.0,
+          "alpha_ability_z": 0.546,
+          "scoring_threat_z": -0.25686,
+          "chance_creation_z": 0.748822,
+          "defensive_prevention_z": 0.256278
+        },
+        {
+          "player_id": 1137407,
+          "player": "Malick Thiaw",
+          "role": "DEF",
+          "expected_minutes": 80.908,
+          "start_frequency": 0.896287,
+          "alpha_ability_z": 0.539,
+          "scoring_threat_z": 0.43885,
+          "chance_creation_z": 0.437413,
+          "defensive_prevention_z": 0.357203
+        },
+        {
+          "player_id": 958010,
+          "player": "Amar Dedi\u0107",
+          "role": "DEF",
+          "expected_minutes": 61.45,
+          "start_frequency": 0.754161,
+          "alpha_ability_z": 0.339,
+          "scoring_threat_z": -0.258521,
+          "chance_creation_z": 0.087373,
+          "defensive_prevention_z": 0.55025
+        },
+        {
+          "player_id": 760359,
+          "player": "Harvey Barnes",
+          "role": "MID",
+          "expected_minutes": 90.0,
+          "start_frequency": 1.0,
+          "alpha_ability_z": 0.44,
+          "scoring_threat_z": 0.798039,
+          "chance_creation_z": -0.11594,
+          "defensive_prevention_z": 0.093299
+        },
+        {
+          "player_id": 1296763,
+          "player": "Lewis Miley",
+          "role": "MID",
+          "expected_minutes": 73.073,
+          "start_frequency": 0.758003,
+          "alpha_ability_z": 0.835,
+          "scoring_threat_z": 0.600378,
+          "chance_creation_z": 0.16859,
+          "defensive_prevention_z": 0.981341
+        },
+        {
+          "player_id": 1050166,
+          "player": "Anthony Elanga",
+          "role": "MID",
+          "expected_minutes": 68.964,
+          "start_frequency": 0.677337,
+          "alpha_ability_z": -0.547,
+          "scoring_threat_z": -0.49614,
+          "chance_creation_z": -0.094758,
+          "defensive_prevention_z": -0.923213
+        },
+        {
+          "player_id": 860975,
+          "player": "Joseph Willock",
+          "role": "MID",
+          "expected_minutes": 65.799,
+          "start_frequency": 0.861716,
+          "alpha_ability_z": -0.084,
+          "scoring_threat_z": -0.403838,
+          "chance_creation_z": 0.150831,
+          "defensive_prevention_z": 0.368268
+        },
+        {
+          "player_id": 1021929,
+          "player": "Jacob Ramsey",
+          "role": "MID",
+          "expected_minutes": 52.414,
+          "start_frequency": 0.573624,
+          "alpha_ability_z": 0.434,
+          "scoring_threat_z": 0.371447,
+          "chance_creation_z": 0.082268,
+          "defensive_prevention_z": 0.513246
+        },
+        {
+          "player_id": 1258092,
+          "player": "William Osula",
+          "role": "FWD",
+          "expected_minutes": 76.672,
+          "start_frequency": 1.0,
+          "alpha_ability_z": 0.066,
+          "scoring_threat_z": 0.611975,
+          "chance_creation_z": -0.483096,
+          "defensive_prevention_z": 0.046491
+        }
+      ],
+      "availability": {
+        "questionable": [
+          "Sean Steur"
+        ],
+        "unavailable": [
+          "Ewen Jaouen",
+          "Joelinton"
+        ]
+      },
+      "evidence": {
+        "prior_matches": 5,
+        "latest_match_competition_id": 47,
+        "competition_changed_since_latest_match": false,
+        "latest_xi_bonus_suppressed": false,
+        "prior_match_ids": [
+          5795543,
+          5795526,
+          5795523,
+          5795509,
+          5795503
+        ],
+        "weighted_matches": 6.101562,
+        "weighted_exact_lineups": 6.101562,
+        "latest_exact_lineup_source": "current_season",
+        "candidate_players": 25
+      },
+      "quality_flags": [],
+      "projection_ready": true,
+      "league_relative_strength_index": 53.7,
+      "display_grade": "B+",
+      "grade_confidence": "medium",
+      "grade_provisional": true,
+      "rank": 9
+    },
+    {
+      "team_id": 10252,
+      "team": "Aston Villa",
+      "next_fixture": {
+        "match_id": 5795546,
+        "kickoff_utc": "2026-12-05T15:00:00Z",
+        "venue": "home",
+        "opponent": "Crystal Palace"
+      },
+      "formation": "4-2-3-1",
+      "alpha": {
+        "overall_alpha_ability": {
+          "z": 0.177758,
+          "coverage": 0.7481
+        },
+        "attacking_unit_alpha_ability": {
+          "z": 0.2464,
+          "coverage": 0.8274
+        },
+        "defensive_unit_alpha_ability": {
+          "z": 0.083375,
+          "coverage": 0.7293
+        },
+        "scoring_threat": {
+          "z": -0.007917,
+          "coverage": 0.8229
+        },
+        "chance_creation": {
+          "z": 0.28724,
+          "coverage": 0.7481
+        },
+        "defensive_prevention": {
+          "z": 0.0874,
+          "coverage": 0.6841
+        }
+      },
+      "expected_xi": [
+        {
+          "player_id": 1053679,
+          "player": "Zion Suzuki",
+          "role": "GK",
+          "expected_minutes": 90.0,
+          "start_frequency": 1.0,
+          "alpha_ability_z": null,
+          "scoring_threat_z": null,
+          "chance_creation_z": null,
+          "defensive_prevention_z": null
+        },
+        {
+          "player_id": 966026,
+          "player": "Ian Maatsen",
+          "role": "DEF",
+          "expected_minutes": 90.0,
+          "start_frequency": 1.0,
+          "alpha_ability_z": 0.438,
+          "scoring_threat_z": -0.150557,
+          "chance_creation_z": 0.708105,
+          "defensive_prevention_z": 0.0436
+        },
+        {
+          "player_id": 792645,
+          "player": "Pau Torres",
+          "role": "DEF",
+          "expected_minutes": 76.953,
+          "start_frequency": 0.855034,
+          "alpha_ability_z": -0.299,
+          "scoring_threat_z": -0.615145,
+          "chance_creation_z": 0.818944,
+          "defensive_prevention_z": -0.686018
+        },
+        {
+          "player_id": 258269,
+          "player": "Victor Nilsson Lindel\u00f6f",
+          "role": "DEF",
+          "expected_minutes": 76.953,
+          "start_frequency": 0.855034,
+          "alpha_ability_z": 0.293,
+          "scoring_threat_z": 0.159877,
+          "chance_creation_z": 0.654201,
+          "defensive_prevention_z": -0.100602
+        },
+        {
+          "player_id": 966021,
+          "player": "Taylor Harwood-Bellis",
+          "role": "DEF",
+          "expected_minutes": 68.867,
+          "start_frequency": 0.656376,
+          "alpha_ability_z": null,
+          "scoring_threat_z": null,
+          "chance_creation_z": null,
+          "defensive_prevention_z": null
+        },
+        {
+          "player_id": 1520063,
+          "player": "Johan Manzambi",
+          "role": "MID",
+          "expected_minutes": 80.309,
+          "start_frequency": 1.0,
+          "alpha_ability_z": null,
+          "scoring_threat_z": null,
+          "chance_creation_z": null,
+          "defensive_prevention_z": null
+        },
+        {
+          "player_id": 356406,
+          "player": "John McGinn",
+          "role": "MID",
+          "expected_minutes": 73.824,
+          "start_frequency": 0.855034,
+          "alpha_ability_z": 0.078,
+          "scoring_threat_z": -0.661353,
+          "chance_creation_z": 0.497977,
+          "defensive_prevention_z": 0.84552
+        },
+        {
+          "player_id": 816325,
+          "player": "Boubacar Kamara",
+          "role": "MID",
+          "expected_minutes": 73.377,
+          "start_frequency": 1.0,
+          "alpha_ability_z": 0.332,
+          "scoring_threat_z": -0.359844,
+          "chance_creation_z": 0.416507,
+          "defensive_prevention_z": 0.321679
+        },
+        {
+          "player_id": 1656860,
+          "player": "Alysson Edward",
+          "role": "MID",
+          "expected_minutes": 63.322,
+          "start_frequency": 1.0,
+          "alpha_ability_z": -0.043,
+          "scoring_threat_z": -0.03681,
+          "chance_creation_z": -0.023174,
+          "defensive_prevention_z": null
+        },
+        {
+          "player_id": 1174672,
+          "player": "Jo\u00e3o Gomes",
+          "role": "MID",
+          "expected_minutes": 56.403,
+          "start_frequency": 0.746309,
+          "alpha_ability_z": -0.118,
+          "scoring_threat_z": -0.359833,
+          "chance_creation_z": 0.068439,
+          "defensive_prevention_z": -0.062927
+        },
+        {
+          "player_id": 1197347,
+          "player": "Nicolas Jackson",
+          "role": "FWD",
+          "expected_minutes": 79.799,
+          "start_frequency": 1.0,
+          "alpha_ability_z": 1.252,
+          "scoring_threat_z": 1.679937,
+          "chance_creation_z": 0.125612,
+          "defensive_prevention_z": 0.602975
+        }
+      ],
+      "availability": {
+        "unavailable": [
+          "Amadou Onana",
+          "Matteo Ruggeri"
+        ]
+      },
+      "evidence": {
+        "prior_matches": 5,
+        "latest_match_competition_id": 47,
+        "competition_changed_since_latest_match": false,
+        "latest_xi_bonus_suppressed": false,
+        "prior_match_ids": [
+          5795536,
+          5795530,
+          6106339,
+          5795516,
+          5795512
+        ],
+        "weighted_matches": 5.820312,
+        "weighted_exact_lineups": 5.820312,
+        "latest_exact_lineup_source": "current_season",
+        "candidate_players": 27
+      },
+      "quality_flags": [],
+      "projection_ready": true,
+      "league_relative_strength_index": 52.6,
+      "display_grade": "B+",
+      "grade_confidence": "low",
+      "grade_provisional": true,
+      "rank": 10
+    },
+    {
+      "team_id": 8678,
+      "team": "AFC Bournemouth",
+      "next_fixture": {
+        "match_id": 5795545,
+        "kickoff_utc": "2026-12-05T15:00:00Z",
+        "venue": "home",
+        "opponent": "Hull City"
+      },
+      "formation": "4-2-3-1",
+      "alpha": {
+        "overall_alpha_ability": {
+          "z": 0.137861,
+          "coverage": 0.9809
+        },
+        "attacking_unit_alpha_ability": {
+          "z": 0.111493,
+          "coverage": 0.9654
+        },
+        "defensive_unit_alpha_ability": {
+          "z": 0.189183,
+          "coverage": 1.0
+        },
+        "scoring_threat": {
+          "z": -0.06596,
+          "coverage": 0.979
+        },
+        "chance_creation": {
+          "z": -0.071355,
+          "coverage": 0.9676
+        },
+        "defensive_prevention": {
+          "z": 0.348706,
+          "coverage": 0.907
+        }
+      },
+      "expected_xi": [
+        {
+          "player_id": 1067256,
+          "player": "Djordje Petrovi\u0107",
+          "role": "GK",
+          "expected_minutes": 77.887,
+          "start_frequency": 0.855034,
+          "alpha_ability_z": 0.121,
+          "scoring_threat_z": null,
+          "chance_creation_z": -0.395799,
+          "defensive_prevention_z": 0.120714
+        },
+        {
+          "player_id": 1292092,
+          "player": "Ant\u00f3nio Silva",
+          "role": "DEF",
+          "expected_minutes": 90.0,
+          "start_frequency": 1.0,
+          "alpha_ability_z": 0.055,
+          "scoring_threat_z": -0.285562,
+          "chance_creation_z": 0.225206,
+          "defensive_prevention_z": 0.094788
+        },
+        {
+          "player_id": 959407,
+          "player": "James Hill",
+          "role": "DEF",
+          "expected_minutes": 90.0,
+          "start_frequency": 1.0,
+          "alpha_ability_z": 0.748,
+          "scoring_threat_z": 0.523265,
+          "chance_creation_z": -0.795524,
+          "defensive_prevention_z": 1.22835
+        },
+        {
+          "player_id": 1177358,
+          "player": "Adrien Truffert",
+          "role": "DEF",
+          "expected_minutes": 81.115,
+          "start_frequency": 0.855034,
+          "alpha_ability_z": 0.647,
+          "scoring_threat_z": -0.272784,
+          "chance_creation_z": 0.482471,
+          "defensive_prevention_z": 0.662123
+        },
+        {
+          "player_id": 160447,
+          "player": "Adam Smith",
+          "role": "DEF",
+          "expected_minutes": 72.845,
+          "start_frequency": 0.855034,
+          "alpha_ability_z": -0.737,
+          "scoring_threat_z": -0.465051,
+          "chance_creation_z": -0.419182,
+          "defensive_prevention_z": -0.604149
+        },
+        {
+          "player_id": 729769,
+          "player": "Tyler Adams",
+          "role": "MID",
+          "expected_minutes": 81.408,
+          "start_frequency": 0.855034,
+          "alpha_ability_z": -0.226,
+          "scoring_threat_z": -0.381216,
+          "chance_creation_z": -0.361115,
+          "defensive_prevention_z": 0.361106
+        },
+        {
+          "player_id": 1478295,
+          "player": "Rayan",
+          "role": "MID",
+          "expected_minutes": 73.201,
+          "start_frequency": 0.855034,
+          "alpha_ability_z": -0.046,
+          "scoring_threat_z": -0.031012,
+          "chance_creation_z": -0.032736,
+          "defensive_prevention_z": null
+        },
+        {
+          "player_id": 1233655,
+          "player": "Alex Scott",
+          "role": "MID",
+          "expected_minutes": 44.094,
+          "start_frequency": 0.488591,
+          "alpha_ability_z": 0.533,
+          "scoring_threat_z": 0.097342,
+          "chance_creation_z": 0.048282,
+          "defensive_prevention_z": 0.818663
+        },
+        {
+          "player_id": 1460534,
+          "player": "Junior Kroupi",
+          "role": "MID",
+          "expected_minutes": 42.716,
+          "start_frequency": 0.601342,
+          "alpha_ability_z": 0.445,
+          "scoring_threat_z": 0.587317,
+          "chance_creation_z": -0.230501,
+          "defensive_prevention_z": 1.25497
+        },
+        {
+          "player_id": 1079557,
+          "player": "Amine Adli",
+          "role": "MID",
+          "expected_minutes": 34.178,
+          "start_frequency": 0.488591,
+          "alpha_ability_z": -0.117,
+          "scoring_threat_z": -0.166138,
+          "chance_creation_z": 0.074912,
+          "defensive_prevention_z": -0.340003
+        },
+        {
+          "player_id": 1098096,
+          "player": "Evanilson",
+          "role": "FWD",
+          "expected_minutes": 72.207,
+          "start_frequency": 0.855034,
+          "alpha_ability_z": -0.465,
+          "scoring_threat_z": 0.008271,
+          "chance_creation_z": -0.717105,
+          "defensive_prevention_z": 0.079486
+        }
+      ],
+      "availability": {
+        "questionable": [
+          "Junior Kroupi",
+          "Ben Gannon-Doak"
+        ],
+        "unavailable": [
+          "Alex T\u00f3th",
+          "Juanlu S\u00e1nchez",
+          "Juli\u00e1n Araujo"
+        ]
+      },
+      "evidence": {
+        "prior_matches": 5,
+        "latest_match_competition_id": 47,
+        "competition_changed_since_latest_match": false,
+        "latest_xi_bonus_suppressed": false,
+        "prior_match_ids": [
+          5795535,
+          5795529,
+          6112348,
+          5795515,
+          5795510
+        ],
+        "weighted_matches": 5.820312,
+        "weighted_exact_lineups": 5.820312,
+        "latest_exact_lineup_source": "current_season",
+        "candidate_players": 30
+      },
+      "quality_flags": [],
+      "projection_ready": true,
+      "league_relative_strength_index": 50.7,
+      "display_grade": "B",
+      "grade_confidence": "high",
+      "grade_provisional": false,
+      "rank": 11
+    },
+    {
+      "team_id": 9826,
+      "team": "Crystal Palace",
+      "next_fixture": {
+        "match_id": 5795546,
+        "kickoff_utc": "2026-12-05T15:00:00Z",
+        "venue": "away",
+        "opponent": "Aston Villa"
+      },
+      "formation": "3-4-2-1",
+      "alpha": {
+        "overall_alpha_ability": {
+          "z": 0.118656,
+          "coverage": 0.9359
+        },
+        "attacking_unit_alpha_ability": {
+          "z": 0.10498,
+          "coverage": 0.9427
+        },
+        "defensive_unit_alpha_ability": {
+          "z": 0.194003,
+          "coverage": 0.9283
+        },
+        "scoring_threat": {
+          "z": -0.175021,
+          "coverage": 0.9294
+        },
+        "chance_creation": {
+          "z": -0.070766,
+          "coverage": 0.9359
+        },
+        "defensive_prevention": {
+          "z": 0.280516,
+          "coverage": 0.9192
+        }
+      },
+      "expected_xi": [
+        {
+          "player_id": 719330,
+          "player": "Dean Henderson",
+          "role": "GK",
+          "expected_minutes": 90.0,
+          "start_frequency": 1.0,
+          "alpha_ability_z": 0.155,
+          "scoring_threat_z": null,
+          "chance_creation_z": -1.277731,
+          "defensive_prevention_z": 0.154994
+        },
+        {
+          "player_id": 950829,
+          "player": "Chris Richards",
+          "role": "DEF",
+          "expected_minutes": 90.0,
+          "start_frequency": 1.0,
+          "alpha_ability_z": 0.111,
+          "scoring_threat_z": -0.398337,
+          "chance_creation_z": -0.125567,
+          "defensive_prevention_z": 0.322438
+        },
+        {
+          "player_id": 466672,
+          "player": "Jefferson Lerma",
+          "role": "DEF",
+          "expected_minutes": 54.773,
+          "start_frequency": 0.710067,
+          "alpha_ability_z": 0.361,
+          "scoring_threat_z": 0.170743,
+          "chance_creation_z": -0.074765,
+          "defensive_prevention_z": 0.615584
+        },
+        {
+          "player_id": 1664722,
+          "player": "Jaydee Canvot",
+          "role": "DEF",
+          "expected_minutes": 44.843,
+          "start_frequency": 0.488591,
+          "alpha_ability_z": 0.185,
+          "scoring_threat_z": -0.564119,
+          "chance_creation_z": 0.44465,
+          "defensive_prevention_z": 0.163314
+        },
+        {
+          "player_id": 621515,
+          "player": "Daichi Kamada",
+          "role": "MID",
+          "expected_minutes": 85.361,
+          "start_frequency": 1.0,
+          "alpha_ability_z": 0.148,
+          "scoring_threat_z": -0.126733,
+          "chance_creation_z": -0.120026,
+          "defensive_prevention_z": 0.591106
+        },
+        {
+          "player_id": 1296650,
+          "player": "Adam Wharton",
+          "role": "MID",
+          "expected_minutes": 76.953,
+          "start_frequency": 0.855034,
+          "alpha_ability_z": 0.572,
+          "scoring_threat_z": -0.347258,
+          "chance_creation_z": 0.989159,
+          "defensive_prevention_z": 0.095114
+        },
+        {
+          "player_id": 939542,
+          "player": "Dwight McNeil",
+          "role": "MID",
+          "expected_minutes": 66.119,
+          "start_frequency": 0.746309,
+          "alpha_ability_z": -0.407,
+          "scoring_threat_z": -0.818311,
+          "chance_creation_z": -0.027455,
+          "defensive_prevention_z": 0.676656
+        },
+        {
+          "player_id": 1120224,
+          "player": "Tyrick Mitchell",
+          "role": "MID",
+          "expected_minutes": 64.658,
+          "start_frequency": 0.855034,
+          "alpha_ability_z": 0.309,
+          "scoring_threat_z": -0.188813,
+          "chance_creation_z": -0.268183,
+          "defensive_prevention_z": 0.794683
+        },
+        {
+          "player_id": 1047676,
+          "player": "Y\u00e9remi Pino",
+          "role": "MID",
+          "expected_minutes": 57.668,
+          "start_frequency": 0.742282,
+          "alpha_ability_z": 0.264,
+          "scoring_threat_z": -0.573245,
+          "chance_creation_z": 0.761816,
+          "defensive_prevention_z": 0.590381
+        },
+        {
+          "player_id": 1477878,
+          "player": "Anan Khalaili",
+          "role": "MID",
+          "expected_minutes": 48.326,
+          "start_frequency": 0.488591,
+          "alpha_ability_z": 0.89,
+          "scoring_threat_z": 1.157604,
+          "chance_creation_z": -0.027402,
+          "defensive_prevention_z": 1.010006
+        },
+        {
+          "player_id": 706297,
+          "player": "Jean-Philippe Mateta",
+          "role": "FWD",
+          "expected_minutes": 36.467,
+          "start_frequency": 0.488591,
+          "alpha_ability_z": -0.258,
+          "scoring_threat_z": 0.440236,
+          "chance_creation_z": -0.739753,
+          "defensive_prevention_z": -0.184157
+        }
+      ],
+      "availability": {
+        "unavailable": [
+          "Chadi Riad",
+          "Isma\u00efla Sarr",
+          "Takehiro Tomiyasu"
+        ]
+      },
+      "evidence": {
+        "prior_matches": 5,
+        "latest_match_competition_id": 47,
+        "competition_changed_since_latest_match": false,
+        "latest_xi_bonus_suppressed": false,
+        "prior_match_ids": [
+          5795538,
+          5795527,
+          6112322,
+          5795519,
+          5795507
+        ],
+        "weighted_matches": 5.820312,
+        "weighted_exact_lineups": 5.820312,
+        "latest_exact_lineup_source": "current_season",
+        "candidate_players": 28
+      },
+      "quality_flags": [],
+      "projection_ready": true,
+      "league_relative_strength_index": 49.7,
+      "display_grade": "B",
+      "grade_confidence": "medium",
+      "grade_provisional": true,
+      "rank": 12
+    },
+    {
+      "team_id": 8668,
+      "team": "Everton",
+      "next_fixture": {
+        "match_id": 5795549,
+        "kickoff_utc": "2026-12-06T14:00:00Z",
+        "venue": "home",
+        "opponent": "Fulham"
+      },
+      "formation": "4-2-3-1",
+      "alpha": {
+        "overall_alpha_ability": {
+          "z": 0.117252,
+          "coverage": 0.9303
+        },
+        "attacking_unit_alpha_ability": {
+          "z": 0.07487,
+          "coverage": 0.9157
+        },
+        "defensive_unit_alpha_ability": {
+          "z": 0.172044,
+          "coverage": 0.9239
+        },
+        "scoring_threat": {
+          "z": -0.083984,
+          "coverage": 0.9233
+        },
+        "chance_creation": {
+          "z": -0.055655,
+          "coverage": 0.9303
+        },
+        "defensive_prevention": {
+          "z": 0.293615,
+          "coverage": 0.8659
+        }
+      },
+      "expected_xi": [
+        {
+          "player_id": 303919,
+          "player": "Jordan Pickford",
+          "role": "GK",
+          "expected_minutes": 89.998,
+          "start_frequency": 1.0,
+          "alpha_ability_z": -0.21,
+          "scoring_threat_z": null,
+          "chance_creation_z": -0.630022,
+          "defensive_prevention_z": -0.210465
+        },
+        {
+          "player_id": 1030829,
+          "player": "Jarrad Branthwaite",
+          "role": "DEF",
+          "expected_minutes": 90.0,
+          "start_frequency": 1.0,
+          "alpha_ability_z": 0.584,
+          "scoring_threat_z": 0.344037,
+          "chance_creation_z": 0.148398,
+          "defensive_prevention_z": 0.604535
+        },
+        {
+          "player_id": 874025,
+          "player": "Vitaliy Mykolenko",
+          "role": "DEF",
+          "expected_minutes": 90.0,
+          "start_frequency": 1.0,
+          "alpha_ability_z": -0.191,
+          "scoring_threat_z": -0.594945,
+          "chance_creation_z": -0.088567,
+          "defensive_prevention_z": -0.026109
+        },
+        {
+          "player_id": 1098607,
+          "player": "Jake O'Brien",
+          "role": "DEF",
+          "expected_minutes": 78.193,
+          "start_frequency": 0.861716,
+          "alpha_ability_z": 0.109,
+          "scoring_threat_z": -0.144425,
+          "chance_creation_z": -0.33381,
+          "defensive_prevention_z": 0.531714
+        },
+        {
+          "player_id": 604089,
+          "player": "Ainsley Maitland-Niles",
+          "role": "DEF",
+          "expected_minutes": 22.22,
+          "start_frequency": 0.327785,
+          "alpha_ability_z": null,
+          "scoring_threat_z": null,
+          "chance_creation_z": null,
+          "defensive_prevention_z": null
+        },
+        {
+          "player_id": 950474,
+          "player": "James Garner",
+          "role": "MID",
+          "expected_minutes": 90.0,
+          "start_frequency": 1.0,
+          "alpha_ability_z": 0.872,
+          "scoring_threat_z": -0.432203,
+          "chance_creation_z": 0.673911,
+          "defensive_prevention_z": 1.156083
+        },
+        {
+          "player_id": 886016,
+          "player": "Kiernan Dewsbury-Hall",
+          "role": "MID",
+          "expected_minutes": 86.893,
+          "start_frequency": 1.0,
+          "alpha_ability_z": 0.129,
+          "scoring_threat_z": -0.527423,
+          "chance_creation_z": 0.584723,
+          "defensive_prevention_z": 0.349767
+        },
+        {
+          "player_id": 1210384,
+          "player": "Merlin R\u00f6hl",
+          "role": "MID",
+          "expected_minutes": 61.631,
+          "start_frequency": 0.754161,
+          "alpha_ability_z": -0.019,
+          "scoring_threat_z": 0.502722,
+          "chance_creation_z": -0.377815,
+          "defensive_prevention_z": 0.133852
+        },
+        {
+          "player_id": 312765,
+          "player": "Jack Grealish",
+          "role": "MID",
+          "expected_minutes": 60.38,
+          "start_frequency": 0.573624,
+          "alpha_ability_z": 0.396,
+          "scoring_threat_z": -0.368417,
+          "chance_creation_z": 0.716534,
+          "defensive_prevention_z": 0.771268
+        },
+        {
+          "player_id": 982394,
+          "player": "Hayden Hackney",
+          "role": "MID",
+          "expected_minutes": 46.779,
+          "start_frequency": 0.573624,
+          "alpha_ability_z": null,
+          "scoring_threat_z": null,
+          "chance_creation_z": null,
+          "defensive_prevention_z": null
+        },
+        {
+          "player_id": 1398392,
+          "player": "Thierno Barry",
+          "role": "FWD",
+          "expected_minutes": 83.191,
+          "start_frequency": 1.0,
+          "alpha_ability_z": -0.48,
+          "scoring_threat_z": 0.173808,
+          "chance_creation_z": -0.753973,
+          "defensive_prevention_z": -0.423446
+        }
+      ],
+      "availability": {},
+      "evidence": {
+        "prior_matches": 5,
+        "latest_match_competition_id": 47,
+        "competition_changed_since_latest_match": false,
+        "latest_xi_bonus_suppressed": false,
+        "prior_match_ids": [
+          5795536,
+          5795528,
+          5795517,
+          5795508,
+          5795503
+        ],
+        "weighted_matches": 6.101562,
+        "weighted_exact_lineups": 6.101562,
+        "latest_exact_lineup_source": "current_season",
+        "candidate_players": 21
+      },
+      "quality_flags": [],
+      "projection_ready": true,
+      "league_relative_strength_index": 49.7,
+      "display_grade": "B",
+      "grade_confidence": "medium",
+      "grade_provisional": true,
+      "rank": 13
+    },
+    {
+      "team_id": 8463,
+      "team": "Leeds United",
+      "next_fixture": {
+        "match_id": 5795550,
+        "kickoff_utc": "2026-12-05T15:00:00Z",
+        "venue": "home",
+        "opponent": "Ipswich Town"
+      },
+      "formation": "3-4-2-1",
+      "alpha": {
+        "overall_alpha_ability": {
+          "z": 0.090166,
+          "coverage": 0.7841
+        },
+        "attacking_unit_alpha_ability": {
+          "z": 0.067425,
+          "coverage": 0.9392
+        },
+        "defensive_unit_alpha_ability": {
+          "z": 0.119872,
+          "coverage": 0.7632
+        },
+        "scoring_threat": {
+          "z": -0.003407,
+          "coverage": 0.7626
+        },
+        "chance_creation": {
+          "z": -0.079364,
+          "coverage": 0.6932
+        },
+        "defensive_prevention": {
+          "z": 0.187507,
+          "coverage": 0.7841
+        }
+      },
+      "expected_xi": [
+        {
+          "player_id": 1187213,
+          "player": "James Trafford",
+          "role": "GK",
+          "expected_minutes": 90.0,
+          "start_frequency": 1.0,
+          "alpha_ability_z": 0.058,
+          "scoring_threat_z": null,
+          "chance_creation_z": null,
+          "defensive_prevention_z": 0.058297
+        },
+        {
+          "player_id": 1250485,
+          "player": "Tarik Muharemovi\u0107",
+          "role": "DEF",
+          "expected_minutes": 90.0,
+          "start_frequency": 1.0,
+          "alpha_ability_z": null,
+          "scoring_threat_z": null,
+          "chance_creation_z": null,
+          "defensive_prevention_z": null
+        },
+        {
+          "player_id": 517346,
+          "player": "Nico Elvedi",
+          "role": "DEF",
+          "expected_minutes": 86.067,
+          "start_frequency": 1.0,
+          "alpha_ability_z": null,
+          "scoring_threat_z": null,
+          "chance_creation_z": null,
+          "defensive_prevention_z": null
+        },
+        {
+          "player_id": 710158,
+          "player": "James Justin",
+          "role": "DEF",
+          "expected_minutes": 74.627,
+          "start_frequency": 1.0,
+          "alpha_ability_z": 0.486,
+          "scoring_threat_z": 0.632884,
+          "chance_creation_z": -0.800934,
+          "defensive_prevention_z": 0.871648
+        },
+        {
+          "player_id": 780432,
+          "player": "Ethan Ampadu",
+          "role": "MID",
+          "expected_minutes": 90.0,
+          "start_frequency": 1.0,
+          "alpha_ability_z": 0.54,
+          "scoring_threat_z": -0.424475,
+          "chance_creation_z": -0.191283,
+          "defensive_prevention_z": 1.386817
+        },
+        {
+          "player_id": 935728,
+          "player": "Ao Tanaka",
+          "role": "MID",
+          "expected_minutes": 65.205,
+          "start_frequency": 1.0,
+          "alpha_ability_z": 0.092,
+          "scoring_threat_z": -0.017057,
+          "chance_creation_z": -0.113932,
+          "defensive_prevention_z": 0.380993
+        },
+        {
+          "player_id": 820024,
+          "player": "Sean Longstaff",
+          "role": "MID",
+          "expected_minutes": 63.269,
+          "start_frequency": 0.896287,
+          "alpha_ability_z": -0.103,
+          "scoring_threat_z": -0.631829,
+          "chance_creation_z": 0.525117,
+          "defensive_prevention_z": -0.328794
+        },
+        {
+          "player_id": 789646,
+          "player": "Jayden Bogle",
+          "role": "MID",
+          "expected_minutes": 59.624,
+          "start_frequency": 0.672215,
+          "alpha_ability_z": -0.105,
+          "scoring_threat_z": -0.006255,
+          "chance_creation_z": -0.033466,
+          "defensive_prevention_z": -0.115207
+        },
+        {
+          "player_id": 915797,
+          "player": "Noah Okafor",
+          "role": "MID",
+          "expected_minutes": 55.411,
+          "start_frequency": 0.758003,
+          "alpha_ability_z": 0.22,
+          "scoring_threat_z": 0.24482,
+          "chance_creation_z": 0.079791,
+          "defensive_prevention_z": 0.066941
+        },
+        {
+          "player_id": 1092403,
+          "player": "Melvin Bard",
+          "role": "MID",
+          "expected_minutes": 37.629,
+          "start_frequency": 0.327785,
+          "alpha_ability_z": null,
+          "scoring_threat_z": null,
+          "chance_creation_z": null,
+          "defensive_prevention_z": null
+        },
+        {
+          "player_id": 612150,
+          "player": "Dominic Calvert-Lewin",
+          "role": "FWD",
+          "expected_minutes": 86.804,
+          "start_frequency": 1.0,
+          "alpha_ability_z": -0.216,
+          "scoring_threat_z": 0.411649,
+          "chance_creation_z": -0.723294,
+          "defensive_prevention_z": 0.079275
+        }
+      ],
+      "availability": {
+        "unavailable": [
+          "Mateo Joseph"
+        ]
+      },
+      "evidence": {
+        "prior_matches": 5,
+        "latest_match_competition_id": 47,
+        "competition_changed_since_latest_match": false,
+        "latest_xi_bonus_suppressed": false,
+        "prior_match_ids": [
+          5795542,
+          5795531,
+          5795518,
+          5795511,
+          5795495
+        ],
+        "weighted_matches": 6.101562,
+        "weighted_exact_lineups": 6.101562,
+        "latest_exact_lineup_source": "current_season",
+        "candidate_players": 24
+      },
+      "quality_flags": [],
+      "projection_ready": true,
+      "league_relative_strength_index": 48.4,
+      "display_grade": "B",
+      "grade_confidence": "low",
+      "grade_provisional": true,
+      "rank": 14
+    },
+    {
+      "team_id": 8586,
+      "team": "Tottenham Hotspur",
+      "next_fixture": {
+        "match_id": 5795554,
+        "kickoff_utc": "2026-12-06T16:30:00Z",
+        "venue": "home",
+        "opponent": "Arsenal"
+      },
+      "formation": "4-2-3-1",
+      "alpha": {
+        "overall_alpha_ability": {
+          "z": 0.038447,
+          "coverage": 0.9408
+        },
+        "attacking_unit_alpha_ability": {
+          "z": 0.141609,
+          "coverage": 0.8941
+        },
+        "defensive_unit_alpha_ability": {
+          "z": 0.019126,
+          "coverage": 0.9866
+        },
+        "scoring_threat": {
+          "z": 0.07357,
+          "coverage": 0.9348
+        },
+        "chance_creation": {
+          "z": 0.204762,
+          "coverage": 0.9408
+        },
+        "defensive_prevention": {
+          "z": -0.00773,
+          "coverage": 0.8617
+        }
+      },
+      "expected_xi": [
+        {
+          "player_id": 1341475,
+          "player": "Anton\u00edn Kinsk\u00fd",
+          "role": "GK",
+          "expected_minutes": 90.0,
+          "start_frequency": 1.0,
+          "alpha_ability_z": -0.892,
+          "scoring_threat_z": null,
+          "chance_creation_z": -0.274684,
+          "defensive_prevention_z": -0.891803
+        },
+        {
+          "player_id": 974618,
+          "player": "Jan Paul van Hecke",
+          "role": "DEF",
+          "expected_minutes": 76.932,
+          "start_frequency": 1.0,
+          "alpha_ability_z": 0.782,
+          "scoring_threat_z": 0.993885,
+          "chance_creation_z": 1.193093,
+          "defensive_prevention_z": 0.130177
+        },
+        {
+          "player_id": 1097466,
+          "player": "Micky van de Ven",
+          "role": "DEF",
+          "expected_minutes": 75.047,
+          "start_frequency": 0.815621,
+          "alpha_ability_z": -0.075,
+          "scoring_threat_z": 0.958767,
+          "chance_creation_z": 0.391626,
+          "defensive_prevention_z": -0.528074
+        },
+        {
+          "player_id": 1323305,
+          "player": "Archie Gray",
+          "role": "DEF",
+          "expected_minutes": 70.464,
+          "start_frequency": 0.815621,
+          "alpha_ability_z": -0.753,
+          "scoring_threat_z": -0.001566,
+          "chance_creation_z": -0.385787,
+          "defensive_prevention_z": -0.981151
+        },
+        {
+          "player_id": 1052898,
+          "player": "Destiny Udogie",
+          "role": "DEF",
+          "expected_minutes": 40.985,
+          "start_frequency": 0.512164,
+          "alpha_ability_z": 0.032,
+          "scoring_threat_z": -0.505678,
+          "chance_creation_z": -0.238127,
+          "defensive_prevention_z": 0.510094
+        },
+        {
+          "player_id": 867414,
+          "player": "Sandro Tonali",
+          "role": "MID",
+          "expected_minutes": 74.796,
+          "start_frequency": 0.815621,
+          "alpha_ability_z": 0.445,
+          "scoring_threat_z": -0.437263,
+          "chance_creation_z": 0.422366,
+          "defensive_prevention_z": 0.643523
+        },
+        {
+          "player_id": 891743,
+          "player": "Mohammed Kudus",
+          "role": "MID",
+          "expected_minutes": 72.424,
+          "start_frequency": 0.672215,
+          "alpha_ability_z": 0.022,
+          "scoring_threat_z": -0.609118,
+          "chance_creation_z": 0.523669,
+          "defensive_prevention_z": 0.273173
+        },
+        {
+          "player_id": 1356312,
+          "player": "Mateus Fernandes",
+          "role": "MID",
+          "expected_minutes": 66.109,
+          "start_frequency": 0.754161,
+          "alpha_ability_z": 0.506,
+          "scoring_threat_z": -0.347867,
+          "chance_creation_z": 0.463377,
+          "defensive_prevention_z": 0.643286
+        },
+        {
+          "player_id": 966027,
+          "player": "Conor Gallagher",
+          "role": "MID",
+          "expected_minutes": 42.9,
+          "start_frequency": 0.512164,
+          "alpha_ability_z": -0.281,
+          "scoring_threat_z": -0.738067,
+          "chance_creation_z": -0.002637,
+          "defensive_prevention_z": 0.992741
+        },
+        {
+          "player_id": 493165,
+          "player": "James Maddison",
+          "role": "MID",
+          "expected_minutes": 29.909,
+          "start_frequency": 0.430218,
+          "alpha_ability_z": 0.025,
+          "scoring_threat_z": 0.015039,
+          "chance_creation_z": 0.019261,
+          "defensive_prevention_z": null
+        },
+        {
+          "player_id": 839204,
+          "player": "Omar Marmoush",
+          "role": "FWD",
+          "expected_minutes": 68.249,
+          "start_frequency": 0.815621,
+          "alpha_ability_z": 0.002,
+          "scoring_threat_z": 0.195514,
+          "chance_creation_z": -0.153789,
+          "defensive_prevention_z": -0.089294
+        }
+      ],
+      "availability": {
+        "questionable": [
+          "Lucas Bergvall",
+          "Tosin Adarabioyo"
+        ],
+        "unavailable": [
+          "Mathys Tel",
+          "Mykhaylo Mudryk",
+          "S\u00e1vio",
+          "Wilson Odobert",
+          "Xavi Simons"
+        ]
+      },
+      "evidence": {
+        "prior_matches": 5,
+        "latest_match_competition_id": 47,
+        "competition_changed_since_latest_match": false,
+        "latest_xi_bonus_suppressed": false,
+        "prior_match_ids": [
+          5795544,
+          5795534,
+          5795524,
+          5795511,
+          5795504
+        ],
+        "weighted_matches": 6.101562,
+        "weighted_exact_lineups": 6.101562,
+        "latest_exact_lineup_source": "current_season",
+        "candidate_players": 29
+      },
+      "quality_flags": [],
+      "projection_ready": true,
+      "league_relative_strength_index": 45.9,
+      "display_grade": "C+",
+      "grade_confidence": "medium",
+      "grade_provisional": true,
+      "rank": 15
+    },
+    {
+      "team_id": 10203,
+      "team": "Nottingham Forest",
+      "next_fixture": {
+        "match_id": 5795553,
+        "kickoff_utc": "2026-12-05T17:30:00Z",
+        "venue": "home",
+        "opponent": "Brighton & Hove Albion"
+      },
+      "formation": "3-4-2-1",
+      "alpha": {
+        "overall_alpha_ability": {
+          "z": 0.033058,
+          "coverage": 1.0
+        },
+        "attacking_unit_alpha_ability": {
+          "z": 0.11013,
+          "coverage": 1.0
+        },
+        "defensive_unit_alpha_ability": {
+          "z": 0.082897,
+          "coverage": 1.0
+        },
+        "scoring_threat": {
+          "z": -0.012833,
+          "coverage": 1.0
+        },
+        "chance_creation": {
+          "z": -0.098248,
+          "coverage": 1.0
+        },
+        "defensive_prevention": {
+          "z": 0.062987,
+          "coverage": 0.9744
+        }
+      },
+      "expected_xi": [
+        {
+          "player_id": 181069,
+          "player": "Matz Sels",
+          "role": "GK",
+          "expected_minutes": 89.999,
+          "start_frequency": 1.0,
+          "alpha_ability_z": -0.33,
+          "scoring_threat_z": null,
+          "chance_creation_z": -0.94446,
+          "defensive_prevention_z": -0.329677
+        },
+        {
+          "player_id": 1391209,
+          "player": "Jair Cunha",
+          "role": "DEF",
+          "expected_minutes": 90.0,
+          "start_frequency": 1.0,
+          "alpha_ability_z": -0.537,
+          "scoring_threat_z": -0.343952,
+          "chance_creation_z": 0.108418,
+          "defensive_prevention_z": -0.571346
+        },
+        {
+          "player_id": 1458711,
+          "player": "Murillo",
+          "role": "DEF",
+          "expected_minutes": 90.0,
+          "start_frequency": 1.0,
+          "alpha_ability_z": 0.605,
+          "scoring_threat_z": -0.273627,
+          "chance_creation_z": 0.029199,
+          "defensive_prevention_z": 0.881087
+        },
+        {
+          "player_id": 766611,
+          "player": "Nikola Milenkovi\u0107",
+          "role": "DEF",
+          "expected_minutes": 60.499,
+          "start_frequency": 0.672215,
+          "alpha_ability_z": 0.193,
+          "scoring_threat_z": -0.745545,
+          "chance_creation_z": -0.210754,
+          "defensive_prevention_z": 0.559849
+        },
+        {
+          "player_id": 789502,
+          "player": "Morgan Gibbs-White",
+          "role": "MID",
+          "expected_minutes": 90.0,
+          "start_frequency": 1.0,
+          "alpha_ability_z": 0.422,
+          "scoring_threat_z": 0.148367,
+          "chance_creation_z": 0.464673,
+          "defensive_prevention_z": 0.081805
+        },
+        {
+          "player_id": 1078788,
+          "player": "Neco Williams",
+          "role": "MID",
+          "expected_minutes": 86.681,
+          "start_frequency": 1.0,
+          "alpha_ability_z": 0.658,
+          "scoring_threat_z": 0.05187,
+          "chance_creation_z": 0.373295,
+          "defensive_prevention_z": 0.681521
+        },
+        {
+          "player_id": 859282,
+          "player": "Daniel Mu\u00f1oz",
+          "role": "MID",
+          "expected_minutes": 80.401,
+          "start_frequency": 0.896287,
+          "alpha_ability_z": 0.496,
+          "scoring_threat_z": 0.877425,
+          "chance_creation_z": -0.105872,
+          "defensive_prevention_z": 0.625226
+        },
+        {
+          "player_id": 620027,
+          "player": "Xaver Schlager",
+          "role": "MID",
+          "expected_minutes": 75.561,
+          "start_frequency": 0.815621,
+          "alpha_ability_z": 0.167,
+          "scoring_threat_z": 0.152547,
+          "chance_creation_z": 0.103067,
+          "defensive_prevention_z": 0.089813
+        },
+        {
+          "player_id": 775614,
+          "player": "Ryan Yates",
+          "role": "MID",
+          "expected_minutes": 51.013,
+          "start_frequency": 0.650448,
+          "alpha_ability_z": -0.212,
+          "scoring_threat_z": -0.132687,
+          "chance_creation_z": -0.099463,
+          "defensive_prevention_z": -0.188137
+        },
+        {
+          "player_id": 1082102,
+          "player": "Igor Jesus",
+          "role": "MID",
+          "expected_minutes": 50.341,
+          "start_frequency": 0.573624,
+          "alpha_ability_z": -0.389,
+          "scoring_threat_z": -0.108033,
+          "chance_creation_z": -0.567812,
+          "defensive_prevention_z": 0.33803
+        },
+        {
+          "player_id": 1113903,
+          "player": "Liam Delap",
+          "role": "FWD",
+          "expected_minutes": 75.684,
+          "start_frequency": 1.0,
+          "alpha_ability_z": -0.463,
+          "scoring_threat_z": 0.134514,
+          "chance_creation_z": -0.647645,
+          "defensive_prevention_z": -0.590904
+        }
+      ],
+      "availability": {
+        "unavailable": [
+          "Nicol\u00e1s Dom\u00ednguez",
+          "Nicol\u00f2 Savona"
+        ]
+      },
+      "evidence": {
+        "prior_matches": 5,
+        "latest_match_competition_id": 47,
+        "competition_changed_since_latest_match": false,
+        "latest_xi_bonus_suppressed": false,
+        "prior_match_ids": [
+          5795540,
+          5795533,
+          5795515,
+          5795513,
+          5795497
+        ],
+        "weighted_matches": 6.101562,
+        "weighted_exact_lineups": 6.101562,
+        "latest_exact_lineup_source": "current_season",
+        "candidate_players": 24
+      },
+      "quality_flags": [],
+      "projection_ready": true,
+      "league_relative_strength_index": 45.6,
+      "display_grade": "C+",
+      "grade_confidence": "high",
+      "grade_provisional": false,
+      "rank": 16
+    },
+    {
+      "team_id": 8472,
+      "team": "Sunderland",
+      "next_fixture": {
+        "match_id": 5795552,
+        "kickoff_utc": "2026-12-06T14:00:00Z",
+        "venue": "away",
+        "opponent": "Newcastle United"
+      },
+      "formation": "4-2-3-1",
+      "alpha": {
+        "overall_alpha_ability": {
+          "z": -0.220028,
+          "coverage": 0.8771
+        },
+        "attacking_unit_alpha_ability": {
+          "z": -0.443408,
+          "coverage": 0.7753
+        },
+        "defensive_unit_alpha_ability": {
+          "z": -0.218691,
+          "coverage": 0.8789
+        },
+        "scoring_threat": {
+          "z": -0.093176,
+          "coverage": 0.8648
+        },
+        "chance_creation": {
+          "z": -0.326497,
+          "coverage": 0.8771
+        },
+        "defensive_prevention": {
+          "z": -0.087661,
+          "coverage": 0.7908
+        }
+      },
+      "expected_xi": [
+        {
+          "player_id": 1125720,
+          "player": "Robin Roefs",
+          "role": "GK",
+          "expected_minutes": 89.999,
+          "start_frequency": 1.0,
+          "alpha_ability_z": -0.075,
+          "scoring_threat_z": null,
+          "chance_creation_z": -0.446518,
+          "defensive_prevention_z": -0.074807
+        },
+        {
+          "player_id": 480253,
+          "player": "Luke O'Nien",
+          "role": "DEF",
+          "expected_minutes": 90.0,
+          "start_frequency": 0.855034,
+          "alpha_ability_z": -0.161,
+          "scoring_threat_z": 0.446423,
+          "chance_creation_z": 0.103983,
+          "defensive_prevention_z": -0.392933
+        },
+        {
+          "player_id": 600524,
+          "player": "Reinildo",
+          "role": "DEF",
+          "expected_minutes": 90.0,
+          "start_frequency": 1.0,
+          "alpha_ability_z": 0.012,
+          "scoring_threat_z": -0.547619,
+          "chance_creation_z": -0.36107,
+          "defensive_prevention_z": 0.450326
+        },
+        {
+          "player_id": 602304,
+          "player": "Nordi Mukiele",
+          "role": "DEF",
+          "expected_minutes": 86.169,
+          "start_frequency": 0.855034,
+          "alpha_ability_z": 0.663,
+          "scoring_threat_z": 0.310207,
+          "chance_creation_z": -0.096594,
+          "defensive_prevention_z": 1.041543
+        },
+        {
+          "player_id": 754126,
+          "player": "Kevin Danso",
+          "role": "DEF",
+          "expected_minutes": 49.46,
+          "start_frequency": 0.488591,
+          "alpha_ability_z": 0.052,
+          "scoring_threat_z": -0.701848,
+          "chance_creation_z": 0.140587,
+          "defensive_prevention_z": 0.187661
+        },
+        {
+          "player_id": 1811265,
+          "player": "Jules Ahoka",
+          "role": "MID",
+          "expected_minutes": 90.0,
+          "start_frequency": 0.746309,
+          "alpha_ability_z": null,
+          "scoring_threat_z": null,
+          "chance_creation_z": null,
+          "defensive_prevention_z": null
+        },
+        {
+          "player_id": 1359649,
+          "player": "Noah Sadiki",
+          "role": "MID",
+          "expected_minutes": 90.0,
+          "start_frequency": 1.0,
+          "alpha_ability_z": -0.487,
+          "scoring_threat_z": -0.420122,
+          "chance_creation_z": -0.515035,
+          "defensive_prevention_z": 0.075541
+        },
+        {
+          "player_id": 1067763,
+          "player": "Trai Hume",
+          "role": "MID",
+          "expected_minutes": 90.0,
+          "start_frequency": 1.0,
+          "alpha_ability_z": -0.901,
+          "scoring_threat_z": 0.17559,
+          "chance_creation_z": -1.16441,
+          "defensive_prevention_z": -0.56875
+        },
+        {
+          "player_id": 1368654,
+          "player": "Chemsdine Talbi",
+          "role": "MID",
+          "expected_minutes": 80.145,
+          "start_frequency": 0.855034,
+          "alpha_ability_z": -0.765,
+          "scoring_threat_z": -0.496658,
+          "chance_creation_z": -0.434271,
+          "defensive_prevention_z": -0.856439
+        },
+        {
+          "player_id": 1327319,
+          "player": "Chris Rigg",
+          "role": "MID",
+          "expected_minutes": 55.792,
+          "start_frequency": 0.488591,
+          "alpha_ability_z": -0.414,
+          "scoring_threat_z": -0.558124,
+          "chance_creation_z": -0.033579,
+          "defensive_prevention_z": null
+        },
+        {
+          "player_id": 887703,
+          "player": "Wilson Isidor",
+          "role": "FWD",
+          "expected_minutes": 74.303,
+          "start_frequency": 0.746309,
+          "alpha_ability_z": -0.278,
+          "scoring_threat_z": 0.529571,
+          "chance_creation_z": -0.694572,
+          "defensive_prevention_z": -0.760529
+        }
+      ],
+      "availability": {
+        "unavailable": [
+          "Brian Brobbey",
+          "Daniel Ballard",
+          "Enzo Le F\u00e9e",
+          "Granit Xhaka",
+          "Habib Diarra",
+          "Romaine Mundle"
+        ]
+      },
+      "evidence": {
+        "prior_matches": 5,
+        "latest_match_competition_id": 47,
+        "competition_changed_since_latest_match": false,
+        "latest_xi_bonus_suppressed": false,
+        "prior_match_ids": [
+          5795541,
+          5795534,
+          6112332,
+          5795516,
+          5795514
+        ],
+        "weighted_matches": 5.820312,
+        "weighted_exact_lineups": 5.820312,
+        "latest_exact_lineup_source": "current_season",
+        "candidate_players": 30
+      },
+      "quality_flags": [],
+      "projection_ready": true,
+      "league_relative_strength_index": 33.3,
+      "display_grade": "C",
+      "grade_confidence": "medium",
+      "grade_provisional": true,
+      "rank": 17
+    },
+    {
+      "team_id": 9902,
+      "team": "Ipswich Town",
+      "next_fixture": {
+        "match_id": 5795550,
+        "kickoff_utc": "2026-12-05T15:00:00Z",
+        "venue": "away",
+        "opponent": "Leeds United"
+      },
+      "formation": "4-2-3-1",
+      "alpha": {
+        "overall_alpha_ability": {
+          "z": -0.226826,
+          "coverage": 0.6749
+        },
+        "attacking_unit_alpha_ability": {
+          "z": -0.14605,
+          "coverage": 0.5487
+        },
+        "defensive_unit_alpha_ability": {
+          "z": -0.231428,
+          "coverage": 0.7081
+        },
+        "scoring_threat": {
+          "z": -0.234006,
+          "coverage": 0.6424
+        },
+        "chance_creation": {
+          "z": -0.21142,
+          "coverage": 0.6749
+        },
+        "defensive_prevention": {
+          "z": -0.118624,
+          "coverage": 0.6749
+        }
+      },
+      "expected_xi": [
+        {
+          "player_id": 512013,
+          "player": "Christian Walton",
+          "role": "GK",
+          "expected_minutes": 90.0,
+          "start_frequency": 1.0,
+          "alpha_ability_z": 0.085,
+          "scoring_threat_z": null,
+          "chance_creation_z": -0.139167,
+          "defensive_prevention_z": 0.084729
+        },
+        {
+          "player_id": 789578,
+          "player": "Dara O'Shea",
+          "role": "DEF",
+          "expected_minutes": 90.0,
+          "start_frequency": 1.0,
+          "alpha_ability_z": -0.992,
+          "scoring_threat_z": -1.01053,
+          "chance_creation_z": -1.366674,
+          "defensive_prevention_z": -0.504131
+        },
+        {
+          "player_id": 696443,
+          "player": "Issa Diop",
+          "role": "DEF",
+          "expected_minutes": 90.0,
+          "start_frequency": 1.0,
+          "alpha_ability_z": 0.027,
+          "scoring_threat_z": 0.243669,
+          "chance_creation_z": 0.010344,
+          "defensive_prevention_z": -0.045949
+        },
+        {
+          "player_id": 980381,
+          "player": "Leif Davis",
+          "role": "DEF",
+          "expected_minutes": 88.709,
+          "start_frequency": 1.0,
+          "alpha_ability_z": -0.566,
+          "scoring_threat_z": -0.709683,
+          "chance_creation_z": 0.350178,
+          "defensive_prevention_z": -0.841914
+        },
+        {
+          "player_id": 1343053,
+          "player": "Abdoul Ouattara",
+          "role": "DEF",
+          "expected_minutes": 82.092,
+          "start_frequency": 1.0,
+          "alpha_ability_z": null,
+          "scoring_threat_z": null,
+          "chance_creation_z": null,
+          "defensive_prevention_z": null
+        },
+        {
+          "player_id": 1073742,
+          "player": "Julio Enciso",
+          "role": "MID",
+          "expected_minutes": 89.896,
+          "start_frequency": 1.0,
+          "alpha_ability_z": null,
+          "scoring_threat_z": null,
+          "chance_creation_z": null,
+          "defensive_prevention_z": null
+        },
+        {
+          "player_id": 693599,
+          "player": "Exequiel Palacios",
+          "role": "MID",
+          "expected_minutes": 76.684,
+          "start_frequency": 1.0,
+          "alpha_ability_z": 0.053,
+          "scoring_threat_z": -0.29456,
+          "chance_creation_z": -0.20016,
+          "defensive_prevention_z": 0.813
+        },
+        {
+          "player_id": 1265626,
+          "player": "Abdul Fatawu",
+          "role": "MID",
+          "expected_minutes": 68.612,
+          "start_frequency": 0.677337,
+          "alpha_ability_z": null,
+          "scoring_threat_z": null,
+          "chance_creation_z": null,
+          "defensive_prevention_z": null
+        },
+        {
+          "player_id": 556972,
+          "player": "Sa\u0161a Luki\u0107",
+          "role": "MID",
+          "expected_minutes": 66.909,
+          "start_frequency": 0.758003,
+          "alpha_ability_z": -0.159,
+          "scoring_threat_z": 0.088528,
+          "chance_creation_z": -0.11025,
+          "defensive_prevention_z": -0.189662
+        },
+        {
+          "player_id": 1089645,
+          "player": "Jaden Philogene-Bidace",
+          "role": "MID",
+          "expected_minutes": 37.43,
+          "start_frequency": 0.569782,
+          "alpha_ability_z": -0.533,
+          "scoring_threat_z": -0.201766,
+          "chance_creation_z": -0.752569,
+          "defensive_prevention_z": 0.286532
+        },
+        {
+          "player_id": 1320949,
+          "player": "Emersonn",
+          "role": "FWD",
+          "expected_minutes": 59.868,
+          "start_frequency": 0.815621,
+          "alpha_ability_z": null,
+          "scoring_threat_z": null,
+          "chance_creation_z": null,
+          "defensive_prevention_z": null
+        }
+      ],
+      "availability": {},
+      "evidence": {
+        "prior_matches": 5,
+        "latest_match_competition_id": 47,
+        "competition_changed_since_latest_match": false,
+        "latest_xi_bonus_suppressed": false,
+        "prior_match_ids": [
+          5795539,
+          5795530,
+          5795524,
+          5795510,
+          5795500
+        ],
+        "weighted_matches": 6.101562,
+        "weighted_exact_lineups": 6.101562,
+        "latest_exact_lineup_source": "current_season",
+        "candidate_players": 28
+      },
+      "quality_flags": [],
+      "projection_ready": true,
+      "league_relative_strength_index": 33.0,
+      "display_grade": "C",
+      "grade_confidence": "low",
+      "grade_provisional": true,
+      "rank": 18
+    },
+    {
+      "team_id": 8667,
+      "team": "Hull City",
+      "next_fixture": {
+        "match_id": 5795545,
+        "kickoff_utc": "2026-12-05T15:00:00Z",
+        "venue": "away",
+        "opponent": "AFC Bournemouth"
+      },
+      "formation": "3-4-3",
+      "alpha": {
+        "overall_alpha_ability": {
+          "z": -0.465201,
+          "coverage": 0.6273
+        },
+        "attacking_unit_alpha_ability": {
+          "z": -0.593486,
+          "coverage": 0.6843
+        },
+        "defensive_unit_alpha_ability": {
+          "z": -0.436026,
+          "coverage": 0.632
+        },
+        "scoring_threat": {
+          "z": -0.29832,
+          "coverage": 0.59
+        },
+        "chance_creation": {
+          "z": -0.682863,
+          "coverage": 0.6273
+        },
+        "defensive_prevention": {
+          "z": -0.325463,
+          "coverage": 0.6273
+        }
+      },
+      "expected_xi": [
+        {
+          "player_id": 1072068,
+          "player": "Konstantinos Tzolakis",
+          "role": "GK",
+          "expected_minutes": 90.0,
+          "start_frequency": 1.0,
+          "alpha_ability_z": 0.102,
+          "scoring_threat_z": null,
+          "chance_creation_z": -1.422,
+          "defensive_prevention_z": 0.101977
+        },
+        {
+          "player_id": 1428427,
+          "player": "Nobel Mendy",
+          "role": "DEF",
+          "expected_minutes": 90.0,
+          "start_frequency": 1.0,
+          "alpha_ability_z": null,
+          "scoring_threat_z": null,
+          "chance_creation_z": null,
+          "defensive_prevention_z": null
+        },
+        {
+          "player_id": 410836,
+          "player": "Semi Ajayi",
+          "role": "DEF",
+          "expected_minutes": 90.0,
+          "start_frequency": 1.0,
+          "alpha_ability_z": -0.4,
+          "scoring_threat_z": -0.290944,
+          "chance_creation_z": -2.013,
+          "defensive_prevention_z": 0.200475
+        },
+        {
+          "player_id": 1272349,
+          "player": "Elliot Stroud",
+          "role": "DEF",
+          "expected_minutes": 69.467,
+          "start_frequency": 1.0,
+          "alpha_ability_z": null,
+          "scoring_threat_z": null,
+          "chance_creation_z": null,
+          "defensive_prevention_z": null
+        },
+        {
+          "player_id": 807930,
+          "player": "Regan Slater",
+          "role": "MID",
+          "expected_minutes": 90.0,
+          "start_frequency": 1.0,
+          "alpha_ability_z": -1.402,
+          "scoring_threat_z": -0.985896,
+          "chance_creation_z": -1.218852,
+          "defensive_prevention_z": -0.537672
+        },
+        {
+          "player_id": 1231090,
+          "player": "Mohamed Belloumi",
+          "role": "MID",
+          "expected_minutes": 75.448,
+          "start_frequency": 0.861716,
+          "alpha_ability_z": 0.171,
+          "scoring_threat_z": 0.609206,
+          "chance_creation_z": 0.50128,
+          "defensive_prevention_z": -0.717874
+        },
+        {
+          "player_id": 1137106,
+          "player": "Lucas Gourna-Douath",
+          "role": "MID",
+          "expected_minutes": 48.982,
+          "start_frequency": 0.384123,
+          "alpha_ability_z": null,
+          "scoring_threat_z": null,
+          "chance_creation_z": null,
+          "defensive_prevention_z": null
+        },
+        {
+          "player_id": 280507,
+          "player": "Matt Crooks",
+          "role": "MID",
+          "expected_minutes": 45.745,
+          "start_frequency": 0.512164,
+          "alpha_ability_z": -1.255,
+          "scoring_threat_z": -0.490787,
+          "chance_creation_z": -0.946225,
+          "defensive_prevention_z": -0.826447
+        },
+        {
+          "player_id": 509151,
+          "player": "Oli McBurnie",
+          "role": "FWD",
+          "expected_minutes": 90.0,
+          "start_frequency": 1.0,
+          "alpha_ability_z": -1.047,
+          "scoring_threat_z": -0.33694,
+          "chance_creation_z": -0.973163,
+          "defensive_prevention_z": -1.101441
+        },
+        {
+          "player_id": 812982,
+          "player": "Sorba Thomas",
+          "role": "FWD",
+          "expected_minutes": 59.868,
+          "start_frequency": 0.573624,
+          "alpha_ability_z": null,
+          "scoring_threat_z": null,
+          "chance_creation_z": null,
+          "defensive_prevention_z": null
+        },
+        {
+          "player_id": 704138,
+          "player": "Abd\u00fclkadir \u00d6m\u00fcr",
+          "role": "FWD",
+          "expected_minutes": 0.0,
+          "start_frequency": 0.0,
+          "alpha_ability_z": null,
+          "scoring_threat_z": null,
+          "chance_creation_z": null,
+          "defensive_prevention_z": null
+        }
+      ],
+      "availability": {
+        "unavailable": [
+          "Charlie Hughes",
+          "Eliot Matazo",
+          "Hidemasa Morita",
+          "Ilyas Ansah",
+          "Joe Gelhardt",
+          "Matt Targett",
+          "Tim Iroegbunam"
+        ]
+      },
+      "evidence": {
+        "prior_matches": 5,
+        "latest_match_competition_id": 47,
+        "competition_changed_since_latest_match": false,
+        "latest_xi_bonus_suppressed": false,
+        "prior_match_ids": [
+          5795540,
+          5795527,
+          5795520,
+          5795505,
+          5795500
+        ],
+        "weighted_matches": 6.101562,
+        "weighted_exact_lineups": 6.101562,
+        "latest_exact_lineup_source": "current_season",
+        "candidate_players": 33
+      },
+      "quality_flags": [],
+      "projection_ready": true,
+      "league_relative_strength_index": 21.5,
+      "display_grade": "D",
+      "grade_confidence": "low",
+      "grade_provisional": true,
+      "rank": 19
+    },
+    {
+      "team_id": 8669,
+      "team": "Coventry City",
+      "next_fixture": {
+        "match_id": 5795551,
+        "kickoff_utc": "2026-12-05T15:00:00Z",
+        "venue": "away",
+        "opponent": "Manchester United"
+      },
+      "formation": "4-2-3-1",
+      "alpha": {
+        "overall_alpha_ability": {
+          "z": -0.548615,
+          "coverage": 0.7942
+        },
+        "attacking_unit_alpha_ability": {
+          "z": -0.580536,
+          "coverage": 0.7963
+        },
+        "defensive_unit_alpha_ability": {
+          "z": -0.541601,
+          "coverage": 0.7747
+        },
+        "scoring_threat": {
+          "z": -0.366922,
+          "coverage": 0.7736
+        },
+        "chance_creation": {
+          "z": -0.488075,
+          "coverage": 0.7942
+        },
+        "defensive_prevention": {
+          "z": -0.289936,
+          "coverage": 0.7663
+        }
+      },
+      "expected_xi": [
+        {
+          "player_id": 1187236,
+          "player": "Carl Rushworth",
+          "role": "GK",
+          "expected_minutes": 90.0,
+          "start_frequency": 1.0,
+          "alpha_ability_z": -0.818,
+          "scoring_threat_z": null,
+          "chance_creation_z": -1.080255,
+          "defensive_prevention_z": -0.818003
+        },
+        {
+          "player_id": 711357,
+          "player": "Ethan Pinnock",
+          "role": "DEF",
+          "expected_minutes": 90.0,
+          "start_frequency": 1.0,
+          "alpha_ability_z": 0.209,
+          "scoring_threat_z": -0.248515,
+          "chance_creation_z": 0.076369,
+          "defensive_prevention_z": 0.324697
+        },
+        {
+          "player_id": 1074750,
+          "player": "Milan van Ewijk",
+          "role": "DEF",
+          "expected_minutes": 90.0,
+          "start_frequency": 1.0,
+          "alpha_ability_z": -1.073,
+          "scoring_threat_z": -1.134873,
+          "chance_creation_z": -0.822745,
+          "defensive_prevention_z": -0.5831
+        },
+        {
+          "player_id": 1613300,
+          "player": "Stephen Mfuni",
+          "role": "DEF",
+          "expected_minutes": 90.0,
+          "start_frequency": 1.0,
+          "alpha_ability_z": null,
+          "scoring_threat_z": null,
+          "chance_creation_z": null,
+          "defensive_prevention_z": null
+        },
+        {
+          "player_id": 1161885,
+          "player": "Bobby Thomas",
+          "role": "DEF",
+          "expected_minutes": 71.369,
+          "start_frequency": 0.758003,
+          "alpha_ability_z": -0.945,
+          "scoring_threat_z": 0.790873,
+          "chance_creation_z": -1.797523,
+          "defensive_prevention_z": -0.807933
+        },
+        {
+          "player_id": 1025603,
+          "player": "Tatsuhiro Sakamoto",
+          "role": "MID",
+          "expected_minutes": 86.889,
+          "start_frequency": 1.0,
+          "alpha_ability_z": -1.398,
+          "scoring_threat_z": -1.068266,
+          "chance_creation_z": -0.743397,
+          "defensive_prevention_z": -1.002707
+        },
+        {
+          "player_id": 1030830,
+          "player": "Jack Rudoni",
+          "role": "MID",
+          "expected_minutes": 86.288,
+          "start_frequency": 1.0,
+          "alpha_ability_z": -0.354,
+          "scoring_threat_z": -0.715284,
+          "chance_creation_z": -0.047677,
+          "defensive_prevention_z": 0.840202
+        },
+        {
+          "player_id": 955411,
+          "player": "Yann Gboho",
+          "role": "MID",
+          "expected_minutes": 65.223,
+          "start_frequency": 0.754161,
+          "alpha_ability_z": null,
+          "scoring_threat_z": null,
+          "chance_creation_z": null,
+          "defensive_prevention_z": null
+        },
+        {
+          "player_id": 845985,
+          "player": "Victor Torp",
+          "role": "MID",
+          "expected_minutes": 64.89,
+          "start_frequency": 0.754161,
+          "alpha_ability_z": -0.3,
+          "scoring_threat_z": 0.376719,
+          "chance_creation_z": 0.005538,
+          "defensive_prevention_z": -0.670597
+        },
+        {
+          "player_id": 478357,
+          "player": "Matt Grimes",
+          "role": "MID",
+          "expected_minutes": 51.125,
+          "start_frequency": 0.512164,
+          "alpha_ability_z": -0.481,
+          "scoring_threat_z": -1.447965,
+          "chance_creation_z": 0.07094,
+          "defensive_prevention_z": 0.018032
+        },
+        {
+          "player_id": 776184,
+          "player": "Brandon Thomas-Asante",
+          "role": "FWD",
+          "expected_minutes": 45.819,
+          "start_frequency": 0.327785,
+          "alpha_ability_z": -0.437,
+          "scoring_threat_z": 0.251098,
+          "chance_creation_z": -0.944579,
+          "defensive_prevention_z": -0.219412
+        }
+      ],
+      "availability": {
+        "questionable": [
+          "Caleb Yirenkyi",
+          "Haji Wright"
+        ],
+        "unavailable": [
+          "Aur\u00e8le Amenda",
+          "Josh Eccles",
+          "Luke Woolfenden",
+          "Taiwo Awoniyi"
+        ]
+      },
+      "evidence": {
+        "prior_matches": 5,
+        "latest_match_competition_id": 47,
+        "competition_changed_since_latest_match": false,
+        "latest_xi_bonus_suppressed": false,
+        "prior_match_ids": [
+          5795539,
+          5795531,
+          5795519,
+          5795508,
+          5795499
+        ],
+        "weighted_matches": 6.101562,
+        "weighted_exact_lineups": 6.101562,
+        "latest_exact_lineup_source": "current_season",
+        "candidate_players": 29
+      },
+      "quality_flags": [],
+      "projection_ready": true,
+      "league_relative_strength_index": 17.4,
+      "display_grade": "D",
+      "grade_confidence": "low",
+      "grade_provisional": true,
+      "rank": 20
+    }
+  ],
+  "decision_boundaries": {
+    "full_fixture_prediction": false,
+    "market_probability": false,
+    "capital_ready": false,
+    "selection_frequencies_calibrated": false
+  }
+}

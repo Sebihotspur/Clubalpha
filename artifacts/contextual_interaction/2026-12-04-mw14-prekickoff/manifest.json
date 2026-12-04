@@ -1,0 +1,48 @@
+{
+  "version": "clubalpha_contextual_published_provisional_manifest_v1",
+  "status": "published_provisional_shadow",
+  "as_of": "2026-12-04",
+  "round": 14,
+  "frozen_at_utc": "2026-12-04T09:29:19Z",
+  "first_kickoff_utc": "2026-12-05T12:30:00Z",
+  "inputs": {
+    "baseline_predictions": {
+      "path": "artifacts/current_matchweek/2026-12-04-mw14-prekickoff/predictions.jsonl",
+      "sha256": "19ce1d505414f7707b4cdc0c5553e433ee68b732b89e14922cdef3a0d2edb325"
+    },
+    "player_alpha": {
+      "path": "reports/premier-league-alpha-snapshot-2026-12-04.json",
+      "sha256": "0df32a1fcdb683118de2d90836e059433de5ded651ff321311a9341966429405"
+    },
+    "style_matchup": {
+      "path": "artifacts/style_matchup/2026-12-04/style-matchups.json",
+      "sha256": "c94d4b07e38bde1c7b493373d97952ce7f948ab55029d127418c0f6dd4f98734"
+    },
+    "prematch_load": {
+      "path": "artifacts/prematch_load/2026-12-04-mw14/prematch-load.json",
+      "sha256": "5cd97160cd22ce1ba66a9f4c39ba19a4e12ff0f79044532b6a528ad61f217c5b"
+    },
+    "fixture_calibration": {
+      "path": "artifacts/fixture_calibration/2026-12-03-pm/calibration.json",
+      "sha256": "4d25f7688b171249d2aeb17c5a9e541e02c1f9160f7b4a9de58870e11ebc4682"
+    },
+    "verified_mw13_result_stream": {
+      "path": "artifacts/contextual_interaction/2026-11-29-mw13-prekickoff/results.jsonl",
+      "sha256": "668292751c67a65a1860cc941b3ab75b5a2956b82b8bca8fb2c9e82ddff275c6"
+    }
+  },
+  "outputs": {
+    "predictions": "591bc83d12dfa2ada51e16c3af298d8fd6f8c7f63e739ee836f636623f3a25ff",
+    "report": "3466a56c657a6fc113dc94e7dfa6f361e21b89136bb2f965762a9b40196face9",
+    "decision_packet": {
+      "path": "artifacts/matchweek_research/2026-12-04-mw14-prekickoff/decisions.json",
+      "sha256": "9cf0e74d83bab5ba5d766c3c04830a5b0d23f3b7d8e3afb0c770a253ff089546"
+    }
+  },
+  "decision_boundaries": {
+    "final_refresh_completed": false,
+    "counts_toward_official_promotion_gate": false,
+    "capital_deployment_ready": false
+  },
+  "audit_note": "All 10 were frozen before kickoff using the Nov 29 cached foundation plus verified MW13 FotMob match cards. All XIs are projected; live availability and the broad foundation refresh are not certified. New price snapshots, if captured, are separate research evidence. No paper positions were opened."
+}
