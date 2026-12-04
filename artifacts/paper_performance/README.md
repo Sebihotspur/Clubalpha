@@ -95,3 +95,18 @@ The unapproved discretionary Over 2.5 review direction also lost 1 unit.
 The post-result ledger replays structural reviewability solely from the
 saved pre-match decisions; it does not record a discretionary approval or
 an official position.
+
+## Matchweek 13 — final reconciliation
+
+The December 4 snapshots close the round after Tottenham 1–1 Fulham. A
+pre-kickoff Kalshi 1X2 book was saved, but the frozen Spurs win direction
+did not clear the standardized strategy's edge gate. No qualifying totals
+quote was saved. No official or standardized position settled; the season's
+official paper P&L remains **+0.195439u gross**, and the separate $100,000
+simulation remains **$92,974.64 gross** before fees and slippage. Its
+early history remains a reconstruction.
+
+The unapproved Spurs–Fulham Under review was correct but unpriced, so it
+adds no counterfactual return. Matchweek 13 raw-price diagnostics finished
+0/2 for **−2.000000u**; the discretionary queue finished 4/6 overall and
+**−0.595035u** on the five entries with saved prices. Neither is official P&L.
