@@ -110,3 +110,22 @@ The unapproved Spurs–Fulham Under review was correct but unpriced, so it
 adds no counterfactual return. Matchweek 13 raw-price diagnostics finished
 0/2 for **−2.000000u**; the discretionary queue finished 4/6 overall and
 **−0.595035u** on the five entries with saved prices. Neither is official P&L.
+
+## Matchweek 14 — Saturday reconciliation
+
+Seven of ten results are in the December 5 ledger. Both exchange snapshots
+and the model were saved before kickoff, including before the original
+scheduled kickoff for Manchester United–Coventry. No official paper
+positions or raw-price candidates qualified. The official season P&L is
+unchanged at **+0.195439u gross**.
+
+The separately locked simulation found no entry for the round at the
+saved executable asks; its balance remains **$92,974.64 gross** (−7.03%
+from $100,000) before fees and slippage. Its early history remains a
+retrospective reconstruction.
+
+The unapproved discretionary queue went 4/4 on the Saturday fixtures,
+**+2.470654u** counterfactual before fees and slippage, with one review still
+pending. That is a replay of structural reviewability at saved asks, not
+four approvals or deployed paper capital. The model's 2/7 side and 4/7
+totals hits remain unweighted accuracy diagnostics.
