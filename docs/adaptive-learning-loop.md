@@ -42,6 +42,13 @@ still requires the league, teams, kickoff and match ID to match the frozen
 fixture, and requires final status and both xG values. A targeted result
 fallback does not certify a full foundation refresh.
 
+For a same-day delay, use `--verified-delay MATCH_ID REVISED_UTC OFFICIAL_URL`
+with the public match card only after checking a dated announcement from the
+league or club against FotMob. The forecast hash and original time must remain
+intact, and the freeze must precede the original kickoff. Keep both kickoff
+times and the announcement URL in the result. Do not use a delay to admit a
+new price captured after the original kickoff or to settle across dates.
+
 Freeze the next PL and UCL forecast before kickoff in a dated archive. Capture
 timestamped public price snapshots separately, without inferring missing
 quotes. Score 1X2 and O/U 2.5 by competition against historical or naive

@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import fcntl
+import hashlib
 import json
 import re
 import sys
@@ -76,6 +77,10 @@ def parse_args() -> argparse.Namespace:
         help="Read specific frozen matches from their public FotMob pages instead of the league API.",
     )
     parser.add_argument(
+        "--verified-delay", nargs=3, metavar=("MATCH_ID", "REVISED_UTC", "OFFICIAL_URL"),
+        help="Reconcile one independently verified same-day kickoff delay without rewriting the forecast.",
+    )
+    parser.add_argument(
         "--result-stream",
         choices=("contextual", "official"),
         default="contextual",
@@ -130,6 +135,8 @@ def _public_match_page(url: str) -> dict[str, Any]:
 
 def _verified_public_fixture(
     payload: dict[str, Any], predictions: dict[int, dict[str, Any]], league_id: int,
+    *, verified_delay: tuple[int, str, str] | None = None,
+    frozen_at_utc: str | None = None,
 ) -> dict[str, Any]:
     general = payload["general"]
     match_id = int(general["matchId"])
@@ -139,14 +146,35 @@ def _verified_public_fixture(
     status = payload["header"]["status"]
     kickoff = datetime.fromisoformat(status["utcTime"].replace("Z", "+00:00"))
     frozen = datetime.fromisoformat(fixture["kickoff_utc"].replace("Z", "+00:00"))
-    if not (int(general["leagueId"]) == league_id and kickoff == frozen
+    if not (int(general["leagueId"]) == league_id
             and int(general["homeTeam"]["id"]) == int(fixture["home_team_id"])
             and int(general["awayTeam"]["id"]) == int(fixture["away_team_id"])):
         raise ValueError(f"public FotMob match {match_id} does not match the frozen fixture")
+    delay_evidence = {}
+    if verified_delay is not None and verified_delay[0] == match_id:
+        _, revised_utc, source_url = verified_delay
+        revised = datetime.fromisoformat(revised_utc.replace("Z", "+00:00"))
+        frozen_at = datetime.fromisoformat((frozen_at_utc or "").replace("Z", "+00:00"))
+        source = urlsplit(source_url)
+        if not (
+            revised.utcoffset() == frozen.utcoffset() == frozen_at.utcoffset()
+            == timezone.utc.utcoffset(None)
+            and source.scheme == "https" and source.hostname
+            and not (source.username or source.password)
+            and revised == kickoff and frozen_at < frozen < revised
+            and frozen.date() == revised.date()
+        ):
+            raise ValueError(f"verified delay does not reconcile match {match_id}")
+        delay_evidence = {
+            "actual_kickoff_utc": revised.isoformat(),
+            "kickoff_change_source_url": source_url,
+        }
+    elif kickoff != frozen:
+        raise ValueError(f"public FotMob match {match_id} does not match the frozen fixture")
     finished = (general.get("finished") and status.get("finished")
                 and not status.get("cancelled") and not status.get("awarded")
-                and frozen < datetime.now(timezone.utc))
-    return {**fixture, "finished": bool(finished)}
+                and kickoff < datetime.now(timezone.utc))
+    return {**fixture, **delay_evidence, "finished": bool(finished)}
 
 
 def _result(
@@ -216,6 +244,19 @@ def main() -> int:
     manifest_path = args.archive_dir / "manifest.json"
     if not manifest_path.is_file():
         raise FileNotFoundError("prediction slate must be frozen before collection")
+    delay = None
+    frozen_at = None
+    if args.verified_delay:
+        if not args.public_match_page or args.result_stream != "contextual":
+            raise ValueError("verified delay requires a contextual public match page")
+        match_id, revised_utc, source_url = args.verified_delay
+        delay = (int(match_id), revised_utc, source_url)
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        if hashlib.sha256(predictions_path.read_bytes()).hexdigest() != (
+            (manifest.get("outputs") or {}).get("predictions")
+        ):
+            raise ValueError("verified delay requires a matching frozen prediction hash")
+        frozen_at = manifest.get("frozen_at_utc")
     predictions = load_jsonl(predictions_path)
     prediction_by_id = {
         int(row["fixture"]["match_id"]): row for row in predictions
@@ -230,10 +271,15 @@ def main() -> int:
         fixtures = {}
         for url in args.public_match_page:
             payload = _public_match_page(url)
-            fixture = _verified_public_fixture(payload, prediction_by_id, args.league_id)
+            fixture = _verified_public_fixture(
+                payload, prediction_by_id, args.league_id,
+                verified_delay=delay, frozen_at_utc=frozen_at,
+            )
             match_id = int(fixture["match_id"])
             fixtures[match_id] = fixture
             public_pages[match_id] = (url, payload)
+        if delay is not None and delay[0] not in fixtures:
+            raise ValueError("no supplied public match card matches the verified delay")
     else:
         league = client.league(args.league_id, args.season)
         fixtures = {
@@ -275,6 +321,9 @@ def main() -> int:
             )
             if args.result_stream == "official":
                 result["result_version"] = "official_shadow_result_v1"
+            if fixture.get("actual_kickoff_utc"):
+                result["actual_kickoff_utc"] = fixture["actual_kickoff_utc"]
+                result["kickoff_change_source_url"] = fixture["kickoff_change_source_url"]
             if public:
                 result["source_url"] = public[0]
                 cache = args.cache_dir / f"match_{match_id}.json"
