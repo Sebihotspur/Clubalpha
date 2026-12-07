@@ -129,3 +129,9 @@ The unapproved discretionary queue went 4/4 on the Saturday fixtures,
 pending. That is a replay of structural reviewability at saved asks, not
 four approvals or deployed paper capital. The model's 2/7 side and 4/7
 totals hits remain unweighted accuracy diagnostics.
+
+The December 7 snapshots close all ten results. Neither the official book
+nor the standardized simulation had an entry, so both balances are unchanged.
+The final discretionary review was Newcastle at a 55¢ saved ask; Sunderland
+won 1–0. The shadow queue finished **4/5, +1.470654u** gross counterfactual,
+and the raw-price book remained empty.
