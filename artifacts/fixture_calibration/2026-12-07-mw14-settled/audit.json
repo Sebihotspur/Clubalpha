@@ -1,0 +1,138 @@
+{
+  "version": "clubalpha_fixture_calibration_audit_v1",
+  "generated_at_utc": "2026-12-07T00:00:00+00:00",
+  "as_of": "2026-12-07",
+  "cycle_ids": [
+    "2026-08-26-matchweek-2",
+    "2026-08-31-matchweek-3-official",
+    "2026-09-08-matchweek-4-official",
+    "2026-09-17-matchweek-5-contextual",
+    "2026-10-06-matchweek-6-contextual",
+    "2026-10-15-matchweek-7-contextual",
+    "2026-10-21-matchweek-8-published-provisional",
+    "2026-10-26-matchweek-9-published-provisional",
+    "2026-11-02-matchweek-10-published-provisional",
+    "2026-11-09-matchweek-11-published-provisional",
+    "2026-11-23-matchweek-12-published-provisional",
+    "2026-11-29-matchweek-13-published-provisional",
+    "2026-12-04-matchweek-14-published-provisional"
+  ],
+  "training_matches": 130,
+  "same_sample_sensitivity": {
+    "interpretation": "same-sample sensitivity only; not validation",
+    "baseline": {
+      "matches": 130,
+      "one_x_two_brier": 0.634592,
+      "one_x_two_log_loss": 1.054838,
+      "top_pick_accuracy": 0.430769,
+      "home_probability_leader_rate": 0.723077,
+      "mean_draw_probability": 0.248568,
+      "total_xg_mae": 0.83519,
+      "over_2_5_brier": 0.250564
+    },
+    "calibrated": {
+      "matches": 130,
+      "one_x_two_brier": 0.628035,
+      "one_x_two_log_loss": 1.042555,
+      "top_pick_accuracy": 0.476923,
+      "home_probability_leader_rate": 0.715385,
+      "mean_draw_probability": 0.299897,
+      "total_xg_mae": 0.833689,
+      "over_2_5_brier": 0.245193
+    },
+    "draw_zone": {
+      "flagged": 8,
+      "actual_draws_flagged": 2,
+      "rows": [
+        {
+          "match_id": 5795454,
+          "fixture": "Tottenham Hotspur vs Everton",
+          "outcome": "draw",
+          "draw_probability": 0.316838,
+          "correct_draw_flag": true
+        },
+        {
+          "match_id": 5795464,
+          "fixture": "Tottenham Hotspur vs Aston Villa",
+          "outcome": "away_win",
+          "draw_probability": 0.327399,
+          "correct_draw_flag": false
+        },
+        {
+          "match_id": 5795488,
+          "fixture": "Coventry City vs Fulham",
+          "outcome": "away_win",
+          "draw_probability": 0.322555,
+          "correct_draw_flag": false
+        },
+        {
+          "match_id": 5795501,
+          "fixture": "Liverpool vs Arsenal",
+          "outcome": "away_win",
+          "draw_probability": 0.334361,
+          "correct_draw_flag": false
+        },
+        {
+          "match_id": 5795511,
+          "fixture": "Leeds United vs Tottenham Hotspur",
+          "outcome": "home_win",
+          "draw_probability": 0.329086,
+          "correct_draw_flag": false
+        },
+        {
+          "match_id": 5795529,
+          "fixture": "Fulham vs AFC Bournemouth",
+          "outcome": "away_win",
+          "draw_probability": 0.317562,
+          "correct_draw_flag": false
+        },
+        {
+          "match_id": 5795534,
+          "fixture": "Sunderland vs Tottenham Hotspur",
+          "outcome": "away_win",
+          "draw_probability": 0.329985,
+          "correct_draw_flag": false
+        },
+        {
+          "match_id": 5795554,
+          "fixture": "Tottenham Hotspur vs Arsenal",
+          "outcome": "draw",
+          "draw_probability": 0.327534,
+          "correct_draw_flag": true
+        }
+      ]
+    }
+  },
+  "chronological_audit": {
+    "interpretation": "cycle-forward; each calibration uses only earlier cycles",
+    "evaluated_cycles": 12,
+    "baseline": {
+      "matches": 120,
+      "one_x_two_brier": 0.633895,
+      "one_x_two_log_loss": 1.053765,
+      "top_pick_accuracy": 0.433333,
+      "home_probability_leader_rate": 0.725,
+      "mean_draw_probability": 0.249506,
+      "total_xg_mae": 0.809071,
+      "over_2_5_brier": 0.250386
+    },
+    "calibrated": {
+      "matches": 120,
+      "one_x_two_brier": 0.640204,
+      "one_x_two_log_loss": 1.059973,
+      "top_pick_accuracy": 0.441667,
+      "home_probability_leader_rate": 0.641667,
+      "mean_draw_probability": 0.297317,
+      "total_xg_mae": 0.811836,
+      "over_2_5_brier": 0.245895
+    }
+  },
+  "decision_boundaries": {
+    "same_sample_metrics_are_validation": false,
+    "core_architecture_changed": false,
+    "player_alpha_changed": false,
+    "base_weights_changed": false,
+    "market_ready": false,
+    "capital_deployment_ready": false
+  }
+}

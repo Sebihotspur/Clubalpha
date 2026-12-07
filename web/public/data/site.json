@@ -28633,32 +28633,32 @@
     "fixture_calibration": {
       "version": "clubalpha_fixture_calibration_v1",
       "status": "shadow_challenger",
-      "as_of": "2026-12-05",
-      "training_matches": 127,
+      "as_of": "2026-12-07",
+      "training_matches": 130,
       "league_venue": {
-        "predicted_home_away_xg_ratio": 1.197451,
-        "observed_home_away_xg_ratio": 1.16831,
-        "raw_log_ratio_correction": -0.024636,
-        "evidence_confidence": 0.863946,
-        "applied_log_ratio_correction": -0.021285
+        "predicted_home_away_xg_ratio": 1.196491,
+        "observed_home_away_xg_ratio": 1.174029,
+        "raw_log_ratio_correction": -0.018951,
+        "evidence_confidence": 0.866667,
+        "applied_log_ratio_correction": -0.016424
       },
-      "adjusted_home_away_xg_ratio": 1.172233,
+      "adjusted_home_away_xg_ratio": 1.177,
       "draw_calibration": {
-        "predicted_draw_rate": 0.248413,
-        "observed_draws": 39,
-        "observed_draw_rate": 0.307087,
-        "posterior_draw_rate": 0.299104,
-        "applied_logit_correction": 0.255527,
+        "predicted_draw_rate": 0.248568,
+        "observed_draws": 41,
+        "observed_draw_rate": 0.315385,
+        "posterior_draw_rate": 0.306476,
+        "applied_logit_correction": 0.289617,
         "draw_zone_max_probability_gap": 0.04,
         "draw_zone_max_side_probability": 0.5
       },
       "goal_environment_calibration": {
-        "predicted_mean_total_xg": 2.916396,
-        "observed_mean_total_xg": 2.955197,
-        "raw_recency_weighted_log_correction": -0.029104,
-        "effective_matches": 68.575785,
-        "evidence_confidence": 0.695666,
-        "applied_log_total_xg_correction": -0.020247,
+        "predicted_mean_total_xg": 2.910791,
+        "observed_mean_total_xg": 2.955692,
+        "raw_recency_weighted_log_correction": -0.025085,
+        "effective_matches": 69.300147,
+        "evidence_confidence": 0.697886,
+        "applied_log_total_xg_correction": -0.017506,
         "recency_half_life_days": 42.0
       },
       "active_team_venue_modifiers": 20,
@@ -28666,48 +28666,48 @@
         "interpretation": "cycle-forward; each calibration uses only earlier cycles",
         "evaluated_cycles": 12,
         "baseline": {
-          "matches": 117,
-          "one_x_two_brier": 0.628767,
-          "one_x_two_log_loss": 1.046292,
-          "top_pick_accuracy": 0.444444,
-          "home_probability_leader_rate": 0.726496,
-          "mean_draw_probability": 0.249362,
-          "total_xg_mae": 0.811383,
-          "over_2_5_brier": 0.250366
+          "matches": 120,
+          "one_x_two_brier": 0.633895,
+          "one_x_two_log_loss": 1.053765,
+          "top_pick_accuracy": 0.433333,
+          "home_probability_leader_rate": 0.725,
+          "mean_draw_probability": 0.249506,
+          "total_xg_mae": 0.809071,
+          "over_2_5_brier": 0.250386
         },
         "calibrated": {
-          "matches": 117,
-          "one_x_two_brier": 0.636879,
-          "one_x_two_log_loss": 1.054998,
-          "top_pick_accuracy": 0.452991,
-          "home_probability_leader_rate": 0.641026,
-          "mean_draw_probability": 0.29721,
-          "total_xg_mae": 0.814532,
-          "over_2_5_brier": 0.245935
+          "matches": 120,
+          "one_x_two_brier": 0.640204,
+          "one_x_two_log_loss": 1.059973,
+          "top_pick_accuracy": 0.441667,
+          "home_probability_leader_rate": 0.641667,
+          "mean_draw_probability": 0.297317,
+          "total_xg_mae": 0.811836,
+          "over_2_5_brier": 0.245895
         }
       },
       "probability_validated": true,
       "capital_deployment_ready": false
     },
     "research_loop": {
-      "as_of": "2026-12-05",
-      "learned_through_kickoff_utc": "2026-12-05T20:00:00Z",
-      "completed_results": 127,
+      "as_of": "2026-12-07",
+      "learned_through_kickoff_utc": "2026-12-06T16:30:00Z",
+      "completed_results": 130,
       "frozen_fixtures": 130,
-      "pending_results": 3,
-      "promotion_candidates": 20,
+      "pending_results": 0,
+      "promotion_candidates": 19,
       "automatically_applied": 0,
       "capital_deployment_ready": false,
       "adaptive": {
         "version": "clubalpha_adaptive_learning_v1",
         "status": "challenger_research_only",
-        "match_learning_cards": 127,
+        "match_learning_cards": 130,
         "error_attribution": {
           "club_form_or_team_strength": 11,
           "draw_calibration_review": 5,
-          "lineup_projection": 36,
+          "lineup_projection": 38,
           "model_supported": 20,
-          "outcome_variance": 55
+          "outcome_variance": 56
         },
         "memory_policy": {
           "fast": "lineups, formations and short-lived availability state",
@@ -28716,23 +28716,23 @@
         },
         "champion_challenger": {
           "champion": {
-            "fixtures": 107,
-            "xg_side_mae": 0.574518,
-            "one_x_two_brier": 0.618217,
-            "one_x_two_accuracy": 0.46729,
-            "over_2_5_brier": 0.248469
+            "fixtures": 110,
+            "xg_side_mae": 0.571312,
+            "one_x_two_brier": 0.6241,
+            "one_x_two_accuracy": 0.454545,
+            "over_2_5_brier": 0.248542
           },
           "challenger": {
-            "fixtures": 107,
-            "xg_side_mae": 0.580046,
-            "one_x_two_brier": 0.61909,
-            "one_x_two_accuracy": 0.46729,
-            "over_2_5_brier": 0.244426
+            "fixtures": 110,
+            "xg_side_mae": 0.576481,
+            "one_x_two_brier": 0.624534,
+            "one_x_two_accuracy": 0.454545,
+            "over_2_5_brier": 0.24406
           },
           "improvement_positive_is_better": {
-            "xg_side_mae": -0.005528,
-            "one_x_two_brier": -0.000873,
-            "over_2_5_brier": 0.004043
+            "xg_side_mae": -0.005169,
+            "one_x_two_brier": -0.000434,
+            "over_2_5_brier": 0.004482
           },
           "promotion_gate": {
             "minimum_validation_matches": 20,
@@ -28764,7 +28764,7 @@
     ],
     "caveats": [
       "34 of 200 component-scale sides collected",
-      "127 completed fixtures are tentative research evidence",
+      "130 completed fixtures are tentative research evidence",
       "Official MW4 probabilities remain shadow-only",
       "Projected lineups are not confirmed starting XIs",
       "Market prices are not yet an automated model input",
