@@ -20,7 +20,17 @@ three memory horizons and a chronological challenger replay.
 
 The recurring research pass is separate from the paper settlement job. Reuse
 the existing collectors and forecast builders, and skip rebuilds if their
-inputs and the fixtures in scope have not changed. For a narrow FotMob refresh:
+inputs and the fixtures in scope have not changed.
+
+**Source permissions hold (2026-12-07).** [FotMob's published terms](https://www.fotmob.com/tos.txt)
+restrict automated and systematic collection and data reuse. Do not run
+network-enabled FotMob paths below, including cache misses and public-page
+fallbacks, until written permission and its scope are documented. Keep
+frozen archives intact. Use allowed, individually verified official sources
+for new facts where possible; missing xG, lineups, and minutes stay missing.
+Do not add unlicensed data to the public site.
+
+If the collection is authorized, the command for a narrow FotMob refresh is:
 
 ```bash
 python3 scripts/pull_fotmob_foundation.py --refresh-current-leagues \
