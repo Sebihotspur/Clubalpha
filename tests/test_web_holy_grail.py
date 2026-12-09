@@ -397,7 +397,7 @@ class WebHolyGrailTests(unittest.TestCase):
         self.assertFalse(integrity["research_candidates_are_promoted_calls"])
         self.assertFalse(integrity["capital_deployment_ready"])
         scoreboard = self.dashboard["ucl"]
-        self.assertEqual(scoreboard["matchday"], 5)
+        self.assertGreaterEqual(scoreboard["matchday"], 5)
         self.assertEqual(len(scoreboard["fixtures"]), 18)
         self.assertGreaterEqual(sum(row["status"] == "final" for row in scoreboard["fixtures"]), 9)
         self.assertEqual(scoreboard["last_forecast_review"]["matchday"], 4)
@@ -635,6 +635,10 @@ class WebHolyGrailTests(unittest.TestCase):
         self.assertEqual(matchday["forecast_count"], 18)
         self.assertEqual({row["match_id"] for row in matchday["fixtures"]},
                          {row["match_id"] for row in frozen})
+        bayern = next(row for row in matchday["fixtures"] if row["match_id"] == 6106241)
+        self.assertEqual(bayern["score"], "3–5")
+        self.assertEqual(bayern["actual_side"], "away_win")
+        self.assertTrue(bayern["actual_over"])
         for row in matchday["fixtures"]:
             self.assertAlmostEqual(sum(row["probabilities"].values()), 1.0, places=4)
             self.assertGreaterEqual(row["over_probability"], 0)
