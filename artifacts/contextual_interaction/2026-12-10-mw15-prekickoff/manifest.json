@@ -1,0 +1,52 @@
+{
+  "version": "clubalpha_contextual_published_provisional_manifest_v1",
+  "status": "published_provisional_shadow",
+  "as_of": "2026-12-10",
+  "round": 15,
+  "frozen_at_utc": "2026-12-10T13:21:17Z",
+  "first_kickoff_utc": "2026-12-12T15:00:00Z",
+  "inputs": {
+    "baseline_predictions": {
+      "path": "artifacts/current_matchweek/2026-12-10-mw15-prekickoff/predictions.jsonl",
+      "sha256": "cda1de10d47b8f91464a9acf1e27493dfe96a5e2ed2a2de3372bb77b4f474965"
+    },
+    "player_alpha": {
+      "path": "reports/premier-league-alpha-snapshot-2026-12-10.json",
+      "sha256": "3eed38623e5994adc9ea8055b38a0400d59fbb06f2f0aeec6f8be196880bea69"
+    },
+    "style_matchup": {
+      "path": "artifacts/style_matchup/2026-12-10/style-matchups.json",
+      "sha256": "fec51fd162de2bb4fbc07b892c6f155a23ed605ee2257dba01b83514ca3dbb54"
+    },
+    "prematch_load": {
+      "path": "artifacts/prematch_load/2026-12-10-mw15/prematch-load.json",
+      "sha256": "239d203e5b2abc0625e71ecba98c8d3bb9820eaa3a30aa4320cb5ff6720a067d"
+    },
+    "fixture_calibration": {
+      "path": "artifacts/fixture_calibration/2026-12-07-mw14-settled/calibration.json",
+      "sha256": "3f0582bb038db6936ba17ce4dd2a0db7f05fde0bf2bc9b3f67c41eec614a8c5c"
+    },
+    "verified_mw14_result_stream": {
+      "path": "artifacts/contextual_interaction/2026-12-04-mw14-prekickoff/results.jsonl",
+      "sha256": "ce0864748e20ad725980513504ee35d49b178203d57b4489639ebe1852d8a131"
+    },
+    "verified_ucl_regulation_scores": {
+      "path": "artifacts/ucl_research/2026-12-10-md6-settled/scoreboard.json",
+      "sha256": "a5ee31407cdfa412da9a6d7bb90e915745236d3b2917fdd781db12c6d279738e"
+    }
+  },
+  "outputs": {
+    "predictions": "179477f9b7e021e65d0b8cebb989993524bd3a9911dda385512e85d3998f46cc",
+    "report": "66cd34d9880f1887d65d797dbd5ee363580bfde1f2f52d646c02c93c703e3617",
+    "decision_packet": {
+      "path": "artifacts/matchweek_research/2026-12-10-mw15-prekickoff/decisions.json",
+      "sha256": "05932b540e3e195c40ba3a3738871263f7d232bfa57a311f316c324cf53bb807"
+    }
+  },
+  "decision_boundaries": {
+    "final_refresh_completed": false,
+    "counts_toward_official_promotion_gate": false,
+    "capital_deployment_ready": false
+  },
+  "audit_note": "Early projected-XI slate using the verified local MW14 cards. UCL official score and schedule informed kickoff-to-kickoff rest, not unverified xG, lineups or workload. Four clubs have pending Thursday European games; current availability has not been refreshed. No official paper entries."
+}
