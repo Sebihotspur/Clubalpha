@@ -1,0 +1,68 @@
+{
+  "version": "clubalpha_pl_official_score_observation_v1",
+  "captured_at_utc": "2026-12-12T22:53:41Z",
+  "season": "2026/2027",
+  "round": 15,
+  "competition": "Premier League",
+  "status": "partial_verified_regulation_scores",
+  "forecast_archive": "artifacts/contextual_interaction/2026-12-10-mw15-prekickoff",
+  "forecast_sha256": "179477f9b7e021e65d0b8cebb989993524bd3a9911dda385512e85d3998f46cc",
+  "schedule_source_url": "https://www.premierleague.com/en/news/4743152/fixture-amendments-for-premier-league-matches-in-december/",
+  "results": [
+    {
+      "match_id": 5795559,
+      "kickoff_utc": "2026-12-12T15:00:00Z",
+      "home_team": "Fulham",
+      "away_team": "Brentford",
+      "outcome": "away_win",
+      "final_home_goals": 0,
+      "final_away_goals": 2,
+      "source_url": "https://www.brentfordfc.com/en/news/match-reports-fulham-0-brentford-2-premier-league-12-12-2026",
+      "observation": "Brentford scored twice within 12 minutes, with the second following a long throw and an incomplete clearance. The scoreline alone cannot isolate sustained chance creation from the effect of leading early."
+    },
+    {
+      "match_id": 5795561,
+      "kickoff_utc": "2026-12-12T15:00:00Z",
+      "home_team": "Ipswich Town",
+      "away_team": "Newcastle United",
+      "outcome": "away_win",
+      "final_home_goals": 0,
+      "final_away_goals": 3,
+      "source_url": "https://www.newcastleunited.com/en/news/ipswich-town-a-2627-report",
+      "observation": "All three goals came in the opening nine minutes, including an own goal. The early change in game state limits any inference about the rest of the match."
+    },
+    {
+      "match_id": 5795562,
+      "kickoff_utc": "2026-12-12T15:00:00Z",
+      "home_team": "Liverpool",
+      "away_team": "Leeds United",
+      "outcome": "draw",
+      "final_home_goals": 0,
+      "final_away_goals": 0,
+      "source_url": "https://www.liverpoolfc.com/matches/mens-team/liverpool-v-leeds-united-english-premier-league-20261212?tab=live",
+      "process_observation": {
+        "observed_total_xg": 3.45,
+        "observed_home_xg": null,
+        "observed_away_xg": null,
+        "source_url": "https://www.premierleague.com/en/news/4790953/key-talking-points-from-saturdays-matches"
+      }
+    },
+    {
+      "match_id": 5795563,
+      "kickoff_utc": "2026-12-12T17:30:00Z",
+      "home_team": "Manchester City",
+      "away_team": "Chelsea",
+      "outcome": "draw",
+      "final_home_goals": 3,
+      "final_away_goals": 3,
+      "source_url": "https://www.chelseafc.com/en/news/article/match-report-manchester-city-3-3-chelsea",
+      "process_observation": {
+        "observed_total_xg": 4.8,
+        "observed_home_xg": 3.27,
+        "observed_away_xg": 1.53,
+        "source_url": "https://www.mancity.com/matchday/fixtures/mens/2026/premier-league/man-city-v-chelsea-12-dec-2026"
+      }
+    }
+  ],
+  "limitations": "Individual club score verification. Provider-specific xG observations are descriptive; the incomplete match detail cannot replace the existing contextual process stream. Do not mix this snapshot into the calibration input or paper ledger. Six fixtures remain unplayed at capture."
+}
