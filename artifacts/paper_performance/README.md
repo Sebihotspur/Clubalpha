@@ -135,3 +135,22 @@ nor the standardized simulation had an entry, so both balances are unchanged.
 The final discretionary review was Newcastle at a 55¢ saved ask; Sunderland
 won 1–0. The shadow queue finished **4/5, +1.470654u** gross counterfactual,
 and the raw-price book remained empty.
+
+## Matchweek 15 — Saturday reconciliation
+
+Four verified regulation scores join forecasts and exchange snapshots saved
+December 10, before kickoff. The separate score-only results stream cites
+the individual club reports and is not an xG or lineup calibration input.
+No Matchweek 15 position was approved; season official paper P&L stays at
+**+0.195439u gross**.
+
+The locked $100,000 simulation lost the Fulham win at 31¢ and won
+Liverpool–Leeds Under 2.5 at 45¢, both using the lowest saved executable
+ask (Polymarket). The Saturday change was **+$206.61 gross**, leaving
+**$93,181.25** before fees and slippage, with one candidate pending. The
+early portion of this track is still a historical reconstruction.
+
+Unapproved counterfactuals: raw-price diagnostics settled 1–1 for
+**+0.222222u**, and the discretionary review queue settled 1–0 for
+**+0.470588u**. The forecast-only record was 1/4 on 1X2 and 4/4 on totals.
+None of these results authorizes an entry or a change to the sizing rules.
