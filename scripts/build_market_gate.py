@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+from datetime import datetime, timezone
 import json
 import sys
 from pathlib import Path
@@ -13,6 +14,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from clubalpha.market_gate import build_market_gate  # noqa: E402
+from clubalpha.audit_workflow import record_gate, write_new  # noqa: E402
+from clubalpha.fixture_audit import digest, file_hash  # noqa: E402
 
 
 def load_json(path: Path) -> Any:
@@ -27,14 +30,33 @@ def main() -> None:
     parser.add_argument("--config", type=Path, required=True)
     parser.add_argument("--discretionary", type=Path)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--fixture-audit", type=Path)
+    parser.add_argument("--audit-report", type=Path)
     args = parser.parse_args()
+    if bool(args.fixture_audit) != bool(args.audit_report):
+        parser.error("--fixture-audit and --audit-report must be used together")
+    if args.audit_report and (args.audit_report.exists() or args.output.exists()):
+        parser.error("refusing to overwrite an existing gate or audit report")
 
+    decisions = load_json(args.decisions)
     artifact = build_market_gate(
-        load_json(args.decisions),
+        decisions,
         [load_json(args.polymarket), load_json(args.kalshi)],
         load_json(args.config),
         load_json(args.discretionary) if args.discretionary else None,
     )
+    if args.fixture_audit:
+        artifact["audit_capture"] = {
+            "at_utc": datetime.now(timezone.utc).isoformat(),
+            "decision_sha256": digest(decisions),
+            "config_sha256": file_hash(args.config),
+            "price_snapshots_sha256": [file_hash(path) for path in (args.polymarket, args.kalshi)],
+        }
+        write_new(args.output, artifact)
+        report = record_gate(args.fixture_audit, decisions, artifact)
+        write_new(args.audit_report, report)
+        print(json.dumps(report["summary"], indent=2))
+        raise SystemExit(2 if report["summary"].get("unverified") else 0)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(
         json.dumps(artifact, ensure_ascii=False, indent=2) + "\n",

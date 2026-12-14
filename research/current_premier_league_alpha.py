@@ -161,6 +161,8 @@ def main() -> None:
     )
     parser.add_argument("--refresh", action="store_true")
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--audit-projection", type=Path,
+                        help="Save full projected squad minutes and per-player populated grade metrics")
     args = parser.parse_args()
 
     source_scope = args.source_scope or (
@@ -249,6 +251,10 @@ def main() -> None:
             )
 
     grades = load_jsonl(args.grades)
+    audit_lineups = {}
+    if args.audit_projection:
+        from clubalpha.fixture_audit import unique
+        grade_by_id = unique(grades, lambda row: int(row["player_id"]))
     config = load_json(args.config)
     clubs = []
     for team_id in sorted(next_fixture, key=lambda item: team_names[item]):
@@ -297,6 +303,23 @@ def main() -> None:
         for row in projection["players"]:
             if row["availability_status"] != "available":
                 statuses[row["availability_status"]].append(row["player"])
+        if args.audit_projection:
+            players = []
+            for row in projection["players"]:
+                grade = grade_by_id.get(int(row["player_id"]))
+                players.append({
+                    "player_id": int(row["player_id"]),
+                    "projected_minutes": row["expected_minutes"],
+                    "availability_status": row["availability_status"],
+                    "populated_metrics": sorted(grade["metrics"]) if grade else None,
+                    "grade_version": grade["formula_version"] if grade else None,
+                })
+            audit_lineups.setdefault(int(fixture["match_id"]), {})[side] = {
+                "lineup_kind": "projected", "players": players, "availability": dict(statuses),
+                "alpha_minutes_coverage": aggregates["overall_alpha_ability"]["coverage"],
+                "formation": projection["shape_projection"]["formation"],
+                "selection_evidence": projection["evidence"],
+            }
         clubs.append(
             {
                 "team_id": team_id,
@@ -425,6 +448,18 @@ def main() -> None:
     }
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    if args.audit_projection:
+        from clubalpha.audit_workflow import write_new
+        from clubalpha.fixture_audit import file_hash
+        write_new(args.audit_projection, {
+            "grade_version": report["player_quality_version"],
+            "generated_at_utc": report["generated_at_utc"],
+            "grading_input_sha256": file_hash(args.grades),
+            "projection_sha256": file_hash(args.output),
+            "selection_config_sha256": file_hash(args.config),
+            "lineups": [{"match_id": key, "teams": teams}
+                        for key, teams in sorted(audit_lineups.items())],
+        })
     for club in clubs:
         alpha = club["alpha"]
         print(

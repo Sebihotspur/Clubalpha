@@ -138,8 +138,14 @@ function ledgerMarket(row, market, paper, showDecision) {
   const call = side ? row.side_call : row.total_call;
   const hit = side ? direction === row.actual_side : (direction === "over_2_5") === row.actual_over;
   const status = row.score ? hit ? "Hit" : "Miss" : "Pending";
-  const decision = paper ? `Paper: ${label(paper.outcome)}` : call === "pass" ? "Passed" :
-    call ? `Model call: ${label(call)} · No paper position` : "Model only";
+  const audit = row.audit?.calls?.[market];
+  const form = (value) => value.replaceAll("_", " ");
+  const blockers = audit
+    ? [...new Set([audit.reason, ...audit.blockers].filter(Boolean))].map(form).join("; ") : "";
+  const decision = paper ? `Paper: ${label(paper.outcome)}` : call === "pass" ? "Model pass" :
+    audit ? `${audit.status === "eligible" ? "Eligible for paper review—not entered" :
+      audit.status === "pass" ? "Paper pass" : "Paper decision unverified"}${blockers ? ` · ${blockers}` : ""}` :
+    call ? `Model call: ${label(call)} · Paper decision not verified` : "Model only";
   const split = side ? `<small class="ledger-market-note">H ${pct(row.probabilities.home_win)} · D ${pct(row.probabilities.draw)} · A ${pct(row.probabilities.away_win)}</small>` : "";
   const note = showDecision ? `<small class="ledger-market-note">${status} · ${esc(decision)}</small>` : "";
   return `<strong>${esc(label(direction))} · ${pct(probability)}</strong>${split}${note}`;
@@ -153,10 +159,16 @@ function fixtureList(slate, competition, papers, { showDecision = true } = {}) {
       const teams = `${esc(row.home_team)} <span>vs</span> ${esc(row.away_team)}`;
       const name = competition === "premier_league" ? `<a href="${matchupLink(row)}">${teams}</a>` : `<strong>${teams}</strong>`;
       return `<li>
-        <div class="fixture-name">${name}<small>${esc(dateTime(row.kickoff_utc))}</small></div>
+        <div class="fixture-name">${name}<small>${esc(dateTime(row.kickoff_utc))}</small>
+        ${row.audit && !row.audit.replay ? `<small class="ledger-market-note">Lineup:
+          ${esc(row.audit.lineup.replaceAll("_", " "))} · Dot:
+          ${esc(row.audit.notification.replaceAll("_", " "))}</small>` : ""}</div>
         <div class="fixture-call"><small>1X2</small>${ledgerMarket(row, "one_x_two", papers.get(`${row.match_id}:one_x_two`), showDecision)}</div>
         <div class="fixture-call"><small>Goals</small>${ledgerMarket(row, "over_under_2_5", papers.get(`${row.match_id}:over_under_2_5`), showDecision)}</div>
-        <div class="fixture-score"><small>Result</small><strong>${esc(row.score ?? "—")}</strong></div>
+        <div class="fixture-score"><small>Result</small><strong>${esc(row.score ?? "—")}</strong>
+        ${row.audit?.official_result ? `<small class="ledger-market-note">Official final${row.audit.settlement_lag_seconds == null
+          ? "" : ` · logged ${Math.round(row.audit.settlement_lag_seconds / 60)}m after source check`}</small>` :
+          row.audit ? '<small class="ledger-market-note">Awaiting official final</small>' : ""}</div>
       </li>`;
     }).join("")}
   </ul></div>`;
@@ -357,12 +369,36 @@ function paperPerformance(pnl) {
   </section>`;
 }
 
+function plAudit(audit) {
+  if (!audit) return "";
+  const w = audit.workflow, test = audit.prospective;
+  const rolling = test.rolling_30_game_brier.at(-1);
+  return `<details class="clean-fold"><summary>Premier League audit</summary>
+    ${audit.replays.map((week) => `<p class="clean-note">MW${esc(week.round)} replay:
+      ${week.pre_kickoff_forecasts}/${week.official_fixtures} forecasts verified;
+      ${week.official_finals}/${week.official_fixtures} official finals;
+      ${week.timestamped_decisions}/${week.flagged_calls} timestamped paper decisions,
+      ${week.flags_with_named_blocker} with a named blocker;
+      ${week.missing_closing_quotes} without verified closing odds. Dot delivery not verified.</p>`).join("")}
+    <p class="clean-note">Prospective operations: ${w.pre_kickoff_forecasts}/${w.fixtures} frozen before kickoff ·
+      ${w.official_finals}/${w.fixtures} official finals · ${w.timestamped_decisions}/${w.flagged_calls}
+      recorded paper decisions · ${w.flags_with_named_blocker} flagged calls with a named blocker.</p>
+    <p class="clean-note">Historical reference: 130 games, MW2–14. Prospective test:
+      ${audit.prospective_locked ? `${test.enrolled}/100 enrolled, ${test.paired} paired, ${test.unpaired} unpaired`
+        : "not started—verified lock required"}.</p>
+    ${rolling ? `<p class="clean-note">Rolling Brier (n=${rolling.n}, lower is better): model
+      ${rolling.model_brier.toFixed(3)}, closing market ${rolling.market_brier.toFixed(3)}.
+      Hit rate: model ${pct(rolling.model_hit_rate)}, market ${pct(rolling.market_hit_rate)}.</p>` : ""}
+  </details>`;
+}
+
 function ledger(data) {
   const book = data.paper.positions;
   const settled = book.filter((row) => row.settled);
   const pnl = settled.reduce((sum, row) => sum + (row.official_gross_pnl_units ?? 0), 0);
   return `${pageHead("Paper only", "Ledger", "Frozen forecasts, match results, and simulated positions.")}
     ${paperPerformance(data.paper.pnl)}
+    ${plAudit(data.premier_league_audit)}
     <p class="clean-note">Hit rates grade the model’s most likely outcome, including matches we passed on. Scores without a saved forecast don’t count.</p>
     ${leagueForecasts(data, "premier_league", "Premier League", "Matchweek", "premier-league-forecasts")}
     ${leagueForecasts(data, "ucl", "Champions League", "Matchday", "ucl-forecasts")}

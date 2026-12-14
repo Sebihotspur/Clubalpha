@@ -10,6 +10,7 @@ import re
 from zoneinfo import ZoneInfo
 
 from clubalpha.research_cycle import load_registered_cycle
+from web.scripts.fixture_audit_data import load_public_audit
 
 LEDGER_MARKETS = ("one_x_two", "over_under_2_5")
 SIDES = ("home_win", "draw", "away_win")
@@ -29,7 +30,7 @@ def scoreline(result):
     return f"{result['final_home_goals']}–{result['final_away_goals']}"
 
 
-def fixture_slates(artifacts):
+def fixture_slates(artifacts, audit=None):
     """Use the newest saved pre-kickoff decision per fixture and append results."""
     slates = {}
     results = {}
@@ -67,6 +68,7 @@ def fixture_slates(artifacts):
             if scoreline(old) != scoreline(result):
                 raise ValueError(f"conflicting settled score for {match_id}")
     output = []
+    audit = audit or {}
     for round_number, fixtures in sorted(slates.items(), reverse=True):
         if not fixtures:
             continue
@@ -74,6 +76,13 @@ def fixture_slates(artifacts):
         for match_id, (freeze, row, final) in fixtures.items():
             side, total = row["side_decision"], row["total_decision"]
             result = results.get(match_id)
+            proof = audit.get(match_id)
+            if proof and proof.get("official_result"):
+                official = proof["official_result"]
+                if result and scoreline(result) != scoreline(official) and proof.get("replay"):
+                    raise ValueError(f"official reconciliation conflicts with archived score for {match_id}")
+                home, away = official["final_home_goals"], official["final_away_goals"]
+                result = {**official, "outcome": "home_win" if home > away else "away_win" if home < away else "draw"}
             rows.append({
                 **{key: row[key] for key in ("home_team", "away_team", "kickoff_utc")},
                 "match_id": match_id,
@@ -90,6 +99,7 @@ def fixture_slates(artifacts):
                 "actual_side": result["outcome"] if result else None,
                 "actual_over": (result["final_home_goals"] + result["final_away_goals"] > 2)
                 if result else None,
+                **({"audit": proof} if proof else {}),
             })
         rows.sort(key=lambda row: (row["kickoff_utc"], row["home_team"]))
         settled = [row for row in rows if row["score"] is not None]
@@ -481,7 +491,8 @@ def matchweek_record(weeks, official):
 
 def build_dashboard(root, legacy):
     artifacts = root / "artifacts"
-    slates = fixture_slates(artifacts)
+    audit, audit_metrics = load_public_audit(root)
+    slates = fixture_slates(artifacts, audit)
     # Keep all earlier published hit-rate records, including their original denominators.
     weeks = {row["matchweek"]: row for row in legacy["ledger"]["matchweeks"]}
     for slate in slates:
@@ -554,6 +565,7 @@ def build_dashboard(root, legacy):
         "matchweeks": matchweeks,
         "forecast_record": record,
         "forecasts": forecasts,
+        "premier_league_audit": audit_metrics,
         "paper": {
             "positions": positions,
             "standardized_bankroll": simulation["ending_bankroll"] if simulation else None,
