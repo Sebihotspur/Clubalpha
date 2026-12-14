@@ -233,6 +233,9 @@ def validate(events):
                             for k in ("final_home_goals", "final_away_goals"))
                     and kickoff < utc(data["final_observed_at_utc"]) <= now,
                     "unverified result or chronology")
+            if data.get("official_final_at_utc"):
+                require(kickoff < utc(data["official_final_at_utc"]) <= utc(data["final_observed_at_utc"]),
+                        "invalid official full-time timestamp")
             require((kind == "final" and result is None) or
                     (kind == "correction" and result and data.get("supersedes") == result["event_id"]
                      and data.get("reason")), "duplicate result or correction missing parent")
@@ -395,6 +398,9 @@ def summary(events, now, lock=None):
         "lineup": lineup_status, "notification": notification,
         "official_result": result["data"] if result else None,
         "settlement_lag_seconds": (utc(result["recorded_at_utc"]) -
+            utc(result["data"]["official_final_at_utc"])).total_seconds()
+            if result and result["data"].get("official_final_at_utc") else None,
+        "result_recording_lag_seconds": (utc(result["recorded_at_utc"]) -
             utc(result["data"]["final_observed_at_utc"])).total_seconds() if result else None,
         "closing_over_probability": (closing["data"]["over_implied"] /
             (closing["data"]["over_implied"] + closing["data"]["under_implied"])) if closing else None,

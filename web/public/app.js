@@ -166,8 +166,11 @@ function fixtureList(slate, competition, papers, { showDecision = true } = {}) {
         <div class="fixture-call"><small>1X2</small>${ledgerMarket(row, "one_x_two", papers.get(`${row.match_id}:one_x_two`), showDecision)}</div>
         <div class="fixture-call"><small>Goals</small>${ledgerMarket(row, "over_under_2_5", papers.get(`${row.match_id}:over_under_2_5`), showDecision)}</div>
         <div class="fixture-score"><small>Result</small><strong>${esc(row.score ?? "—")}</strong>
-        ${row.audit?.official_result ? `<small class="ledger-market-note">Official final${row.audit.settlement_lag_seconds == null
-          ? "" : ` · logged ${Math.round(row.audit.settlement_lag_seconds / 60)}m after source check`}</small>` :
+        ${row.audit?.official_result ? `<small class="ledger-market-note">Official final${row.audit.settlement_lag_seconds != null
+          ? ` · settled ${Math.round(row.audit.settlement_lag_seconds / 60)}m after full time`
+          : row.audit.result_recording_lag_seconds != null
+            ? ` · logged ${Math.round(row.audit.result_recording_lag_seconds / 60)}m after source check`
+            : " · full-time lag unknown"}</small>` :
           row.audit ? '<small class="ledger-market-note">Awaiting official final</small>' : ""}</div>
       </li>`;
     }).join("")}

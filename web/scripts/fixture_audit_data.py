@@ -65,9 +65,12 @@ def load_public_audit(root):
         })
     public = {
         key: {**{field: row[field] for field in ("match_id", "round", "kickoff_utc",
-                "home_team", "away_team", "calls", "official_result", "team_news", "lineup",
-                "notification", "settlement_lag_seconds", "job_statuses", "forecast_stage", "test_status")},
+                "home_team", "away_team", "calls", "team_news", "lineup",
+                "notification", "settlement_lag_seconds", "result_recording_lag_seconds",
+                "job_statuses", "forecast_stage", "test_status")},
               "closing_status": "verified" if row["closing_over_probability"] is not None else "missing",
+              "official_result": {field: row["official_result"][field] for field in (
+                  "final_home_goals", "final_away_goals", "source_url")} if row["official_result"] else None,
               "result_status": "official_final" if row["official_result"] else "awaiting_official_final"}
         for key, row in live.items()
     }

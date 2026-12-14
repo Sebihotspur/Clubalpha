@@ -84,7 +84,8 @@ authorized source access or verified cache-only inputs.
    `research/current_premier_league_alpha.py` to capture complete projected
    minutes and metric keys from the **actual** grade rows. A null means the
    player was ungraded. The main Alpha output and model remain unchanged.
-3. Use the existing baseline/contextual builders and
+3. Use the existing baseline/contextual builders (pass `--audit-manifest`
+   to `research/run_contextual_next_round_v1.py`) and
    `research/build_matchweek_decisions_v1.py --audit-inputs INPUT.json`
    for the original PL slate. The input bundle has `schedule`, `sources`
    (each `name`, repo-relative `path`, `sha256`, `source_url`, `source_at_utc`),

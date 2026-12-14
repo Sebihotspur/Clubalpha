@@ -88,12 +88,20 @@ def freeze_from_builder(root, journal, schedule, evidence, packet, calibration, 
     require(utc(schedule["observed_at_utc"]) <= as_of, "schedule was observed after the forecast")
     sources = unique(evidence["sources"], lambda row: row["path"])
     refs = dict(packet["provenance"])
+    forecast_hashes = {checksum for path, checksum in refs.items() if path.endswith("/predictions.jsonl")}
+    verified_outputs = set()
     # Expand source closure to the exact baseline state files, not just its derived forecast.
     for entry in evidence["manifests"]:
         manifest = read_json(verify_path(root, entry["path"], entry["sha256"]))
+        prediction_hash = manifest["outputs"]["predictions"]
+        require(prediction_hash in forecast_hashes and prediction_hash not in verified_outputs,
+                "manifest does not uniquely bind to a decision input")
+        verified_outputs.add(prediction_hash)
         refs[entry["path"]] = entry["sha256"]
         for item in manifest["inputs"].values():
             refs[item["path"]] = item["sha256"]
+    require(len(forecast_hashes) == 2 and verified_outputs == forecast_hashes,
+            "both baseline and contextual manifests must be verified")
     require(set(refs) <= set(sources), "unrecorded source or pull time in inference closure")
     for path, source in sources.items():
         verify_path(root, path, refs.get(path, source["sha256"]))

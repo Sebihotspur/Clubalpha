@@ -1,5 +1,6 @@
 import copy
 from pathlib import Path
+import shutil
 from tempfile import TemporaryDirectory
 import unittest
 
@@ -97,7 +98,9 @@ class FixtureAuditTests(unittest.TestCase):
         correction = {**result, "supersedes": first["event_id"], "reason": "corrected league report",
                       "final_home_goals": 2, "final_observed_at_utc": "2026-12-19T17:05:00Z"}
         self.log("correction", correction, "2026-12-19T17:06:00Z")
-        self.assertEqual(self.view("2026-12-19T17:09:00Z")["settlement_lag_seconds"], 60)
+        looked_up = self.view("2026-12-19T17:09:00Z")
+        self.assertEqual(looked_up["result_recording_lag_seconds"], 60)
+        self.assertIsNone(looked_up["settlement_lag_seconds"])
         self.assertEqual(index_journals(self.root)[1][2], first)
 
     def test_mismatch_and_no_retroactive_test_enrollment(self):
@@ -135,6 +138,13 @@ class FixtureAuditTests(unittest.TestCase):
              "binding": binding, "channel": "private_dot", "approval_reference": "a" * 64,
              "approved_at_utc": "2026-12-19T14:43:00Z"}, "2026-12-19T14:44:00Z")
         payload["approval_id"] = approval["event_id"]
+        # A separate branch of this synthetic test exercises a valid approval,
+        # without obscuring the re-quote path on the original journal.
+        with TemporaryDirectory() as sibling:
+            copy_root = Path(sibling)
+            shutil.copyfile(self.root / "1.jsonl", copy_root / "1.jsonl")
+            append(copy_root, 1, "entry", payload, now=utc("2026-12-19T14:46:00Z"))
+            self.assertTrue(approved_gate(copy_root, copy.deepcopy(gate))["fixtures"][0]["total"]["paper_eligible"])
         self.log("price", {**price, "ask": .52, "source_at_utc": "2026-12-19T14:48:00Z"},
                  "2026-12-19T14:48:00Z")
         with self.assertRaisesRegex(ValueError, "current evidence"):
