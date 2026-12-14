@@ -7,6 +7,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 import re
+from urllib.parse import urlparse
 from zoneinfo import ZoneInfo
 
 from clubalpha.research_cycle import load_registered_cycle
@@ -27,6 +28,44 @@ def timestamp(value):
 
 def scoreline(result):
     return f"{result['final_home_goals']}–{result['final_away_goals']}"
+
+
+def append_website_scores(artifacts, slates, results):
+    """Reconcile league score-only evidence for display, not training or paper."""
+    league_hosts = {"premierleague.com", "www.premierleague.com", "fantasy.premierleague.com"}
+    for path in sorted((artifacts / "pl_website_scores").glob("*.json")):
+        packet = read_json(path)
+        source = urlparse(packet["source_url"])
+        if (packet["version"] != "clubalpha_pl_website_scores_v1"
+                or packet["competition"] != "Premier League"
+                or source.scheme != "https" or source.hostname not in league_hosts):
+            raise ValueError(f"unverified Premier League score source: {path}")
+        observed = timestamp(packet["observed_at_utc"])
+        scheduled = slates.get(int(packet["round"]), {})
+        ids = [row["match_id"] for row in packet["fixtures"]]
+        if len(ids) != len(set(ids)) or set(ids) != set(scheduled):
+            raise ValueError(f"duplicate or unmatched Premier League fixture IDs: {path}")
+        for row in packet["fixtures"]:
+            match_id = row["match_id"]
+            frozen_at, forecast, _ = scheduled[match_id]
+            kickoff = timestamp(row["kickoff_utc"])
+            if (any(row[key] != forecast[key] for key in ("home_team", "away_team", "kickoff_utc"))
+                    or frozen_at >= kickoff):
+                raise ValueError(f"score evidence does not join the frozen fixture {match_id}")
+            if row["status"] in {"scheduled", "pending"} and row["score"] is None:
+                continue
+            score = row["score"]
+            if (row["status"] != "final" or observed <= kickoff or not isinstance(score, list)
+                    or len(score) != 2 or not all(type(goals) is int and goals >= 0 for goals in score)):
+                raise ValueError(f"unverified final for Premier League fixture {match_id}")
+            home, away = score
+            result = {
+                "final_home_goals": home, "final_away_goals": away,
+                "outcome": "home_win" if home > away else "away_win" if home < away else "draw",
+            }
+            old = results.setdefault(match_id, result)
+            if scoreline(old) != scoreline(result):
+                raise ValueError(f"conflicting official scores for fixture {match_id}")
 
 
 def fixture_slates(artifacts):
@@ -66,6 +105,7 @@ def fixture_slates(artifacts):
             old = results.setdefault(match_id, result)
             if scoreline(old) != scoreline(result):
                 raise ValueError(f"conflicting settled score for {match_id}")
+    append_website_scores(artifacts, slates, results)
     output = []
     for round_number, fixtures in sorted(slates.items(), reverse=True):
         if not fixtures:

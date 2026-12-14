@@ -39,6 +39,14 @@ linked Vercel project. The display discovers dated artifacts on rebuild; it
 does not place wagers, generate predictions, or treat score-only fixtures as
 scored forecasts.
 
+When a Premier League final is independently verified but detailed process
+data is unavailable, record a new dated snapshot in
+`artifacts/pl_website_scores/`. Include the full round fixture list from the
+league and leave any unverified score pending. The website matches venue
+order, fixture ID, kickoff and final score to the saved forecast before
+scoring it. This display stream is separate from the model's results and
+calibration inputs and does not create or settle a paper position.
+
 The scheduled research run calls `web/scripts/publish_if_changed.py` after
 committing verified updates. The publisher compares the rebuilt dashboard and
 matchups with production, skips timestamp-only scoreboard checks, and runs the
