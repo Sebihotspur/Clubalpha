@@ -444,6 +444,31 @@ def accuracy(hits, settled):
     }
 
 
+def overall_forecast_record(forecasts):
+    """Pool the displayed frozen directions, not selective calls or paper positions."""
+    def summarize(rounds):
+        return {
+            "forecast_count": sum(round_["forecast_count"] for round_ in rounds),
+            "settled": sum(round_["settled"] for round_ in rounds),
+            "markets": {
+                key: accuracy(
+                    sum(round_["markets"][key]["hits"] for round_ in rounds),
+                    sum(round_["markets"][key]["settled"] for round_ in rounds),
+                )
+                for key in LEDGER_MARKETS
+            },
+        }
+
+    return {
+        "overall": summarize([round_ for rounds in forecasts.values() for round_ in rounds]),
+        "competitions": {
+            key: {**summarize(rounds),
+                  "rounds": sorted(round_["round"] for round_ in rounds if round_["forecast_count"])}
+            for key, rounds in forecasts.items()
+        },
+    }
+
+
 def pnl_history(positions, pnl_key):
     """Group settled P&L by fixture day, without mixing paper and benchmark."""
     by_day = defaultdict(lambda: [Decimal(0), 0])
@@ -593,6 +618,7 @@ def build_dashboard(root, legacy):
         "premier_league": slates[:2],
         "matchweeks": matchweeks,
         "forecast_record": record,
+        "overall_forecast_record": overall_forecast_record(forecasts),
         "forecasts": forecasts,
         "paper": {
             "positions": positions,
@@ -600,10 +626,14 @@ def build_dashboard(root, legacy):
             "pnl": {
                 "moving_average_days": PNL_AVERAGE_DAYS,
                 "official": pnl_history(positions, "official_gross_pnl_units"),
-                "simulation": pnl_history(
-                    simulation["positions"] + simulation.get("pending", []),
-                    "gross_pnl_units",
-                ) if simulation else None,
+                "simulation": {
+                    **pnl_history(
+                        simulation["positions"] + simulation.get("pending", []),
+                        "gross_pnl_units",
+                    ),
+                    "starting_bankroll": simulation["starting_bankroll"],
+                    "ending_bankroll": simulation["ending_bankroll"],
+                } if simulation else None,
             },
         },
         "ucl": {

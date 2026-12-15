@@ -119,7 +119,8 @@ function overview(data) {
     </aside>` : ""}
   </section>
   ${homePaperPositions(data.paper.positions)}
-  ${homePnlChart(data.paper.pnl)}
+  ${homeBankrollChart(data.paper.pnl)}
+  ${overallForecastRecord(data.overall_forecast_record)}
   <section class="home-links" aria-label="Explore Clubalpha">
     <a href="/predictions/"><span>Premier League</span><strong>Matchweek ${esc(latest?.round ?? "—")}</strong><small>Approved paper positions</small></a>
     <a href="/ucl/"><span>Champions League</span><strong>${europe ? `Matchday ${esc(europe.round)}` : "Paper positions"}</strong><small>${europe ? "Match forecasts and paper positions" : "Approved positions"}</small></a>
@@ -207,6 +208,37 @@ const ledgerMarkets = [
 const hitMiss = (hits, misses) =>
   `${hits} ${hits === 1 ? "hit" : "hits"} · ${misses} ${misses === 1 ? "miss" : "misses"}`;
 
+function overallForecastRecord(record) {
+  if (!record) return "";
+  const { overall, competitions } = record;
+  const pending = overall.forecast_count - overall.settled;
+  const roundLabel = (label, rounds) => {
+    if (!rounds.length) return "No frozen forecasts";
+    const contiguous = rounds.every((round, i) => round === rounds[0] + i);
+    return label + " " + (contiguous && rounds.length > 1 ?
+      `${rounds[0]}–${rounds.at(-1)}` : rounds.join(", "));
+  };
+  const line = (name, note, row) => `<tr><th scope="row">${name}${note ? `<small>${note}</small>` : ""}</th>
+    ${ledgerMarkets.map(([key]) => {
+      const { hits, misses, settled, hit_rate: rate } = row.markets[key];
+      return `<td><strong>${settled ? pct(rate) : "—"}</strong>
+        <small>${settled ? `${hits}/${settled} · ${misses} missed` : "No scored forecasts"}</small></td>`;
+    }).join("")}</tr>`;
+  return `<section class="clean-section" aria-labelledby="overall-forecast-title">
+    <div class="clean-section-head"><h2 id="overall-forecast-title">Overall forecast record</h2>
+      <span>${overall.settled} scored${pending ? ` · ${pending} pending` : ""}</span></div>
+    <div class="table-shell overall-record"><table aria-label="Hit rates for all frozen forecasts">
+      <thead><tr><th scope="col">Competition</th><th scope="col">Win/draw/loss</th><th scope="col">Over/under 2.5</th></tr></thead>
+      <tbody>
+        ${line("Overall", "", overall)}
+        ${line("Premier League", roundLabel("Matchweeks", competitions.premier_league.rounds), competitions.premier_league)}
+        ${line("Champions League", roundLabel("Matchdays", competitions.ucl.rounds), competitions.ucl)}
+      </tbody>
+    </table></div>
+    <p class="clean-note">Grades the model’s most likely outcome for every frozen forecast with a final, including passes.</p>
+  </section>`;
+}
+
 function forecastRecord(record) {
   if (!record) return "";
   const archive = record.official_archive_1x2;
@@ -262,7 +294,7 @@ function pnlAmount(value, unit) {
   return `${value > 0 ? "+" : ""}${dec(value)}u`;
 }
 
-function pnlPlot(track, unit, window, { showDailyNumbers = true } = {}) {
+function pnlPlot(track, unit, window, { showDailyNumbers = true, startingBalance = null } = {}) {
   const { points } = track;
   const last = points.at(-1);
   if (!last) return '<p class="pnl-empty">No settled positions yet. Pending positions don’t count toward P&amp;L.</p>';
@@ -283,10 +315,12 @@ function pnlPlot(track, unit, window, { showDailyNumbers = true } = {}) {
   const cumulative = [[0, 0], ...points.map((point, i) => [i + 1, point.running_pnl])];
   const tickLabel = (value) => unit === "USD" ?
     new Intl.NumberFormat("en-US", { style: "currency", currency: "USD",
-      notation: "compact", maximumFractionDigits: 2 }).format(value || 0) :
+      notation: "compact", maximumFractionDigits: 2 }).format((startingBalance ?? 0) + value) :
     `${Number(value.toFixed(3))}u`;
   const averagePoint = averages.length === 1 ? averages[0] : null;
-  const summary = `Running profit and loss through ${dateOnly(last.date)}: ${pnlAmount(last.running_pnl, unit)} across ${points.length} match days.`;
+  const summary = startingBalance == null ?
+    `Running profit and loss through ${dateOnly(last.date)}: ${pnlAmount(last.running_pnl, unit)} across ${points.length} match days.` :
+    `Simulated balance through ${dateOnly(last.date)}: ${money(track.ending_bankroll)} from ${money(startingBalance)} across ${points.length} match days.`;
   return `<figure class="pnl-figure">
     <div class="pnl-chart">
       <div class="pnl-y-axis" aria-hidden="true">${ticks.map((value) =>
@@ -303,7 +337,7 @@ function pnlPlot(track, unit, window, { showDailyNumbers = true } = {}) {
     </div>
     <div class="pnl-x-axis" aria-hidden="true"><span>Start</span><span>${points.length} match ${points.length === 1 ? "day" : "days"}</span><span>${esc(dateOnly(last.date))}</span></div>
     <figcaption class="pnl-legend">
-      <span><i aria-hidden="true"></i>Running P&amp;L</span>
+      <span><i aria-hidden="true"></i>${startingBalance == null ? "Running P&amp;L" : "Simulated balance"}</span>
       ${averages.length ? `<span class="pnl-average-key"><i aria-hidden="true"></i>${window}-match-day moving average</span>` : ""}
     </figcaption>
     ${showDailyNumbers ? pnlDailyNumbers(points, unit, window) : ""}
@@ -324,16 +358,22 @@ function pnlDailyNumbers(points, unit, window) {
     </details>`;
 }
 
-function homePnlChart(pnl) {
+function homeBankrollChart(pnl) {
   if (!pnl) return "";
-  const { official, simulation, moving_average_days: window } = pnl;
-  const hasPaperHistory = official.points.length > 0;
-  const track = hasPaperHistory ? official : simulation;
-  if (!track?.points.length) return "";
-  const title = hasPaperHistory ? "Paper P&L" : "$100k simulation P&L (partly reconstructed)";
+  const { simulation, moving_average_days: window } = pnl;
+  if (simulation?.starting_bankroll == null) return "";
+  const starting = simulation.starting_bankroll;
+  const current = simulation.ending_bankroll;
+  const change = current - starting;
   return `<section class="clean-section pnl-section" aria-labelledby="pnl-title">
-    <div class="clean-section-head"><h2 id="pnl-title">${esc(title)}</h2></div>
-    <div class="pnl-card">${pnlPlot(track, hasPaperHistory ? "units" : "USD", window, { showDailyNumbers: false })}</div>
+    <div class="clean-section-head"><h2 id="pnl-title">Simulated bankroll</h2>
+      <span>Started at ${esc(money(starting).replace(/\.00$/, ""))}</span></div>
+    <div class="pnl-card">
+      <div class="pnl-head"><strong>${esc(money(current))}</strong>
+        <span>${esc(pnlAmount(change, "USD"))} (${signed(100 * change / starting)}%)</span></div>
+      ${pnlPlot(simulation, "USD", window, { showDailyNumbers: false, startingBalance: starting })}
+      <p class="clean-note">Before fees · Early history partly reconstructed · Separate from official paper positions.</p>
+    </div>
   </section>`;
 }
 
@@ -363,7 +403,7 @@ function ledger(data) {
   const pnl = settled.reduce((sum, row) => sum + (row.official_gross_pnl_units ?? 0), 0);
   return `${pageHead("Paper only", "Ledger", "Frozen forecasts, match results, and simulated positions.")}
     ${paperPerformance(data.paper.pnl)}
-    <p class="clean-note">Hit rates grade the model’s most likely outcome, including matches we passed on. Scores without a saved forecast don’t count.</p>
+    ${overallForecastRecord(data.overall_forecast_record)}
     ${leagueForecasts(data, "premier_league", "Premier League", "Matchweek", "premier-league-forecasts")}
     ${leagueForecasts(data, "ucl", "Champions League", "Matchday", "ucl-forecasts")}
     ${forecastRecord(data.forecast_record)}
