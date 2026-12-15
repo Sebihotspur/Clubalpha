@@ -10,7 +10,23 @@ def timestamp(value):
     return parsed
 
 
-def audit_flags(snapshot, gate=None, *, observed_at):
+def football_first_reason(gate, item):
+    """Only football and executability decide what can be offered for approval."""
+    checks = item["gates"]
+    if not checks.get("football_call"):
+        return "football_layer_pass"
+    if gate["stage"] != "final" or not checks.get("final_refresh"):
+        return "final_refresh_incomplete"
+    if not checks.get("price_available") or not item.get("best_execution"):
+        return "no_executable_price"
+    if not checks.get("spread"):
+        return "spread_above_gate"
+    if not checks.get("top_ask_depth"):
+        return "top_ask_depth_below_gate"
+    return "model_cleared_for_approval"
+
+
+def audit_flags(snapshot, gate=None, *, observed_at, football_first=False):
     """Compare a saved forecast snapshot with a contemporaneously observed gate."""
     captured = timestamp(snapshot["captured_at_utc"])
     observed = timestamp(observed_at)
@@ -72,11 +88,15 @@ def audit_flags(snapshot, gate=None, *, observed_at):
                                   or not timestamp(price_time) < kickoff):
                         result["reason"] = "price_timestamp_unverified"
                     else:
-                        eligible = item["paper_eligible"]
+                        reason = football_first_reason(gate, item) if football_first else item["reason"]
+                        eligible = (
+                            reason == "model_cleared_for_approval" if football_first else item["paper_eligible"]
+                        )
                         result.update(
                             status="paper_eligible" if eligible else "pass",
-                            reason=item["reason"], best_ask=price.get("best_ask"),
+                            reason=reason, best_ask=price.get("best_ask"),
                             price_source=price.get("source"), price_captured_at_utc=price_time,
+                            quote_bid=price.get("best_bid"), quote_ask_notional=price.get("top_ask_notional"),
                             failed_checks=[key for key, ok in item["gates"].items() if not ok],
                         )
             rows.append(result)

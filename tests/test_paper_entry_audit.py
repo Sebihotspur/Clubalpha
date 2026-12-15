@@ -69,3 +69,18 @@ class EntryAuditTests(unittest.TestCase):
             gates={"price_available": False, "final_refresh": False})
         row, = self.audit(self.gate)["rows"]
         self.assertEqual((row["status"], row["reason"]), ("pass", "no_executable_price"))
+
+    def test_football_first_never_substitutes_for_final_check_or_executable_quote(self):
+        self.gate["stage"] = "final"
+        item = self.gate["fixtures"][0]["total"]
+        item["gates"].update(football_call=True, price_available=True, spread=True, top_ask_depth=True)
+        def reason():
+            return audit_flags(self.snapshot, self.gate, observed_at=self.observed,
+                               football_first=True)["rows"][0]["reason"]
+        self.assertEqual(reason(), "final_refresh_incomplete")
+        item["gates"]["final_refresh"] = True
+        self.assertEqual(reason(), "model_cleared_for_approval")
+        item["gates"]["top_ask_depth"] = False
+        self.assertEqual(reason(), "top_ask_depth_below_gate")
+        item["gates"]["price_available"] = False
+        self.assertEqual(reason(), "no_executable_price")

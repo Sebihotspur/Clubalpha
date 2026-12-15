@@ -13,6 +13,7 @@ sys.path.insert(0, str(ROOT))
 from clubalpha.audit_workflow import model_pin, read_json, register_schedule, write_new
 from clubalpha.fixture_audit import (alert_batches, append, digest, index_journals, metrics,
                                      publication_metrics, require, summary, validate_lock)
+from clubalpha.paper_entry_audit import football_first_reason
 
 
 def main():
@@ -49,8 +50,9 @@ def main():
             require(gate["stage"] == "final", "gate did not run with final evidence")
             fixture = next(row for row in gate["fixtures"] if row["match_id"] == args.match_id)
             item = fixture["side" if data["market"] == "one_x_two" else "total"]
-            require(item["market"] == data["market"] and item["paper_eligible"]
-                    and item["football_call"] == data["outcome"], "final gate did not clear this call")
+            require(item["market"] == data["market"] and item["football_call"] == data["outcome"]
+                    and football_first_reason(gate, item) == "model_cleared_for_approval",
+                    "the model call or executable quote did not clear pre-kickoff review")
             data = {**data, "gate_sha256": digest(gate), "final_gate_passed": True, "paper_only": True}
         print(json.dumps(append(args.journal, args.match_id, args.kind, data)))
     elif args.action == "lock-test":

@@ -159,11 +159,11 @@ def gate_report(packet, gate, observed):
             for row in packet["fixtures"]
         ],
     }
-    return audit_flags(snapshot, gate, observed_at=iso(observed))
+    return audit_flags(snapshot, gate, observed_at=iso(observed), football_first=True)
 
 
 def record_gate(journal, packet, gate, now=None):
-    """The existing risk gate is authoritative; this layer never changes it."""
+    """Record a football-led approval request without changing price diagnostics."""
     now = now or datetime.now(timezone.utc)
     report = gate_report(packet, gate, now)
     capture = (gate or {}).get("audit_capture")
@@ -203,6 +203,8 @@ def record_gate(journal, packet, gate, now=None):
             status, reason = "unverified", "missing_market_price"
         elif (price["data"]["outcome"] != flag or price["data"]["ask"] != row["best_ask"]
               or price["data"]["venue"] != row["price_source"]
+              or price["data"]["bid"] != row["quote_bid"]
+              or price["data"]["ask_notional"] != row["quote_ask_notional"]
               or utc(price["data"]["source_at_utc"]) != utc(row["price_captured_at_utc"])):
             status, reason = "unverified", "market_price_mismatch"
         elif (now - utc(price["data"]["source_at_utc"])).total_seconds() > 900:
@@ -217,10 +219,15 @@ def record_gate(journal, packet, gate, now=None):
                 status, reason = "unverified", "final_refresh_unverified"
         elif status == "pass" and reason in {"final_refresh_incomplete", "no_executable_price"}:
             status = "unverified"
-        append(journal, row["match_id"], "decision",
-               {"market": market, "outcome": flag, "status": status, "reason": reason,
-                "binding": binding, "gate_sha256": digest(gate) if gate else None}, now=now)
-        row.update(status=status, reason=reason)
+        previous = next((e for e in reversed(events) if e["kind"] == "decision"
+                         and e["data"]["market"] == market), None)
+        decision = (previous if status == "eligible" and previous
+                    and previous["data"]["status"] == status and previous["data"]["binding"] == binding
+                    else append(journal, row["match_id"], "decision",
+                                {"market": market, "outcome": flag, "status": status, "reason": reason,
+                                 "binding": binding, "gate_sha256": digest(gate) if gate else None}, now=now))
+        row.update(status=status, reason=reason, decision_id=decision["event_id"],
+                   decision_gate_sha256=decision["data"]["gate_sha256"])
     report["summary"] = {status: sum(r["status"] == status for r in report["rows"])
                          for status in ("eligible", "pass", "unverified")}
     return report
@@ -240,6 +247,11 @@ def approved_gate(journal, gate):
         }
         for field in ("side", "total"):
             row = fixture[field]
-            if (row["market"], row["football_call"]) not in approved:
-                row["paper_eligible"] = False
+            entered = (row["market"], row["football_call"]) in approved
+            if entered and not row["paper_eligible"]:
+                # The human-approved model track uses the configured standard paper unit
+                # when the separate value gate did not suggest a stake.
+                row["position_size_multiplier"] = 1.0
+                row["paper_tier"] = "model_approved"
+            row["paper_eligible"] = entered
     return gate

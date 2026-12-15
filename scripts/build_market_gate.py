@@ -25,14 +25,17 @@ def load_json(path: Path) -> Any:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--decisions", type=Path, required=True)
-    parser.add_argument("--polymarket", type=Path, required=True)
-    parser.add_argument("--kalshi", type=Path, required=True)
+    parser.add_argument("--polymarket", type=Path)
+    parser.add_argument("--kalshi", type=Path)
     parser.add_argument("--config", type=Path, required=True)
     parser.add_argument("--discretionary", type=Path)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--fixture-audit", type=Path)
     parser.add_argument("--audit-report", type=Path)
     args = parser.parse_args()
+    snapshots = [path for path in (args.polymarket, args.kalshi) if path is not None]
+    if not snapshots and not args.fixture_audit:
+        parser.error("supply at least one market snapshot")
     if bool(args.fixture_audit) != bool(args.audit_report):
         parser.error("--fixture-audit and --audit-report must be used together")
     if args.audit_report and (args.audit_report.exists() or args.output.exists()):
@@ -41,7 +44,7 @@ def main() -> None:
     decisions = load_json(args.decisions)
     artifact = build_market_gate(
         decisions,
-        [load_json(args.polymarket), load_json(args.kalshi)],
+        [load_json(path) for path in snapshots],
         load_json(args.config),
         load_json(args.discretionary) if args.discretionary else None,
     )
@@ -50,7 +53,7 @@ def main() -> None:
             "at_utc": datetime.now(timezone.utc).isoformat(),
             "decision_sha256": digest(decisions),
             "config_sha256": file_hash(args.config),
-            "price_snapshots_sha256": [file_hash(path) for path in (args.polymarket, args.kalshi)],
+            "price_snapshots_sha256": [file_hash(path) for path in snapshots],
         }
         write_new(args.output, artifact)
         report = record_gate(args.fixture_audit, decisions, artifact)

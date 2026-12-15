@@ -107,27 +107,28 @@ authorized source access or verified cache-only inputs.
    not accessible, so it is **not yet verified to read this payload or
    return receipts**. Do not start a parallel notifier. Test one batch on
    the existing job after review, including the no-lineup/no-call path.
-5. Append official lineups for both sides separately from the projection and
-   save a timestamped executable quote for the specific call. Run the existing
-   `scripts/build_market_gate.py` with `--fixture-audit <journal-dir>
-   --audit-report <new-file>` on verified final inputs. It records
-   `eligible`, `pass`, or `unverified` against the immutable call, using
-   the existing gate and the same frozen probabilities. If the refreshed
-   probability or call changes, the original flag can't be silently promoted.
-   Gate failures remain distinct from missing inputs and an absent run.
-   The supplied patch's `scripts/audit_paper_entries.py` also supports a
-   read-only decision/gate report and exits 2 for an unverified flag.
-6. Only a specific, timely human approval from private Dot may be recorded
-   as an `approval`. Supply the exact `decision_id` and `binding`,
-   `approved_at_utc`, and a SHA-256 reference to the private approval receipt.
-   No receipt, no entry. The existing final gate must clear; the journal
-   verifies the gate hash and the current confirmed-lineup/quote event IDs
-   before an `entry` can be appended. A replaced quote or lineup invalidates
-   the old review (including a re-quote; deliberately conservative). This
-   audit uses a 15-minute quote recency and 90-minute lineup check freshness
-   limit. Neither changes the existing size/edge thresholds. The forward
-   paper ledger filters gate output through the verified entry journal;
-   earlier accounting and the independent bankroll simulation are unaltered.
+5. Clubalpha picks; the market does not vote. The existing job reports the
+   frozen model flags at T−75 even if the official XIs are pending. Once both
+   XIs and **one** executable pre-kickoff quote are verified, run
+   `scripts/build_market_gate.py --fixture-audit <journal-dir> --audit-report <new-file>`
+   on the final model check. Either venue alone is enough. An unchanged
+   model-cleared call can be offered for approval even if the raw edge is
+   negative or the books disagree. Spread, depth and timestamps still verify
+   that the quote is executable; the old edge and agreement checks remain
+   separate diagnostics. A missing check is not a pass, and a changed call
+   cannot silently replace the immutable forecast.
+6. Ask once per call, with the pick, model probability and venue/ask. The
+   existing Dot flow can read `approval_requests` from the status command
+   when the final evidence is ready, including after the T−75 update;
+   deduplicate by `decision_id`. Record the timely private approval with its
+   `decision_id`, `binding`, timestamp and hashed receipt. No reply, no
+   entry. The journal only books the approved call with the same checked
+   lineup/quote evidence before kickoff; a replaced lineup or quote requires
+   a new review. The clocks remain 15 minutes for a quote and 90 for an XI.
+   The official ledger uses the existing suggested paper stake when available
+   and the configured standard paper unit for other model-approved calls.
+   The old ledger, value thresholds, standardized bankroll, and live risk
+   rules are unchanged. No order is placed.
 7. Record league-verified regulation finals separately from closing prices
    and append corrections with the preceding result event ID and a reason.
    Do not add a late forecast or infer a missing closing leg. The dashboard

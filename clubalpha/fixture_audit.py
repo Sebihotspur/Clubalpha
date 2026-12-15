@@ -357,6 +357,7 @@ def summary(events, now, lock=None):
         elif notification == "delivered" and utc(data["delivered_at_utc"]) > kickoff - timedelta(minutes=74):
             notification = "delivered_after_target"
     calls = {}
+    approval_requests = []
     for market, outcome in (forecast["calls"].items() if forecast else []):
         if outcome == "pass":
             continue
@@ -383,18 +384,30 @@ def summary(events, now, lock=None):
             if current != decision["data"]["binding"]:
                 blockers.append("changed_lineup_or_price_requires_new_approval")
         calls[market] = {
-            "outcome": outcome, "status": ("unverified" if not decision or
+            "outcome": outcome, "model_probability": (1 - forecast["probabilities"]["over_2_5"]
+                                         if outcome == "under_2_5" else forecast["probabilities"][outcome]),
+            "status": ("unverified" if not decision or
                 ("changed_lineup_or_price_requires_new_approval" in blockers) else decision["data"]["status"]),
             "reason": decision["data"]["reason"] if decision else None,
             "decision_at_utc": decision["recorded_at_utc"] if decision else None,
             "blockers": blockers, "paper_entry": bool(entry),
         }
+        approval = market_events.get(("approval", market))
+        if (now < kickoff and decision and not blockers and not entry
+                and decision["data"]["status"] == "eligible"
+                and (not approval or approval["data"]["decision_id"] != decision["event_id"])):
+            approval_requests.append({
+                "market": market, "outcome": outcome, "model_probability": calls[market]["model_probability"],
+                "decision_id": decision["event_id"], "binding": decision["data"]["binding"],
+                "price": {key: price["data"][key] for key in ("venue", "ask", "source_at_utc")},
+            })
     return {
         **fixture, "forecast_at_utc": original["recorded_at_utc"] if original else None,
         "forecast_stage": forecast["stage"] if forecast else None,
         "model": forecast["model"] if forecast else None,
         "probabilities": forecast["probabilities"] if forecast else None,
-        "test_status": lock_status, "calls": calls, "team_news": news_status,
+        "test_status": lock_status, "calls": calls, "approval_requests": approval_requests,
+        "team_news": news_status,
         "lineup": lineup_status, "notification": notification,
         "official_result": result["data"] if result else None,
         "settlement_lag_seconds": (utc(result["recorded_at_utc"]) -
@@ -416,7 +429,8 @@ def alert_batches(rows, now):
         due = kickoff - timedelta(minutes=75)
         if due <= now < kickoff and row["notification"] not in {"delivered", "delivered_after_target"}:
             groups.setdefault(iso(due), []).append({key: row[key] for key in (
-                "match_id", "home_team", "away_team", "team_news", "lineup", "calls", "job_statuses")})
+                "match_id", "home_team", "away_team", "team_news", "lineup", "calls",
+                "approval_requests", "job_statuses")})
     return [{"batch_id": "PL:" + due, "scheduled_for_utc": due,
              "fixtures": sorted(fixtures, key=lambda row: row["match_id"])}
             for due, fixtures in sorted(groups.items())]
