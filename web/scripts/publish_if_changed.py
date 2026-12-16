@@ -2,6 +2,7 @@
 """Refresh the linked production site only when its public football data changes."""
 
 import argparse
+from hashlib import sha256
 import json
 from pathlib import Path
 import shutil
@@ -77,11 +78,21 @@ def main():
         shutil.copy2(link, staging / ".vercel/project.json")
         shutil.copy2(ROOT / "vercel.json", staging / "vercel.json")
         expected = local_data(staging / "web/public")
+        release_commit = subprocess.check_output(("git", "rev-parse", "HEAD"), cwd=ROOT, text=True).strip()
+        release_hashes = {
+            name: sha256((staging / f"web/public/data/{name}.json").read_bytes()).hexdigest()
+            for name in PUBLIC_DATA
+        }
         run(str(args.node), str(args.vercel_cli), "deploy", "--prod", "--yes", cwd=staging)
 
     for attempt in range(3):
         if all(live_data(name) == expected[name] for name in PUBLIC_DATA):
             print(f"Verified updated production data at {PRODUCTION}")
+            print(json.dumps({
+                "source_commit": release_commit,
+                "verified_production_alias": PRODUCTION,
+                "local_asset_sha256": release_hashes,
+            }))
             return
         if attempt < 2:
             time.sleep(2)

@@ -44,6 +44,9 @@ def parse_args() -> argparse.Namespace:
         default=ROOT / "config/decision-policy-v1.json",
     )
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--audit-inputs", type=Path,
+                        help="Verified PL schedule and source/lineup provenance for the original freeze")
+    parser.add_argument("--audit-dir", type=Path, default=ROOT / "artifacts/fixture_audit/premier-league")
     return parser.parse_args()
 
 
@@ -86,7 +89,8 @@ def main() -> int:
     contextual_by_id = {
         int(row["fixture"]["match_id"]): row for row in contextual_rows
     }
-    if set(baseline_by_id) != set(contextual_by_id) or len(baseline_by_id) != 10:
+    if (len(baseline_rows) != len(baseline_by_id) or len(contextual_rows) != len(contextual_by_id)
+            or set(baseline_by_id) != set(contextual_by_id) or len(baseline_by_id) != 10):
         raise ValueError("baseline and contextual slates must reconcile to ten fixtures")
     if any(int(row["fixture"]["round"]) != args.round for row in baseline_rows):
         raise ValueError("decision packet contains a different matchweek round")
@@ -177,11 +181,15 @@ def main() -> int:
         },
         "locked_boundaries": decision_config["locked_boundaries"],
     }
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(
-        json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
-        encoding="utf-8",
-    )
+    from clubalpha.audit_workflow import freeze_from_builder, write_new
+    if args.audit_inputs:
+        evidence = load_json(args.audit_inputs)
+        freeze_from_builder(ROOT, args.audit_dir, evidence["schedule"], evidence,
+                            payload, args.calibration, sys.argv)
+    elif (args.round >= 16 and args.stage == "provisional"
+          and args.output.resolve().is_relative_to(ROOT / "artifacts/matchweek_research")):
+        raise ValueError("published PL forecasts require --audit-inputs; make an offline replay outside the archive")
+    write_new(args.output, payload)
     print(
         json.dumps(
             {

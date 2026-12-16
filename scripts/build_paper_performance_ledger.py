@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from clubalpha.paper_performance import build_paper_ledger  # noqa: E402
+from clubalpha.audit_workflow import approved_gate  # noqa: E402
 
 
 def load_json(path: Path) -> Any:
@@ -33,10 +34,12 @@ def main() -> None:
     parser.add_argument("--results", type=Path, required=True)
     parser.add_argument("--config", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--fixture-journal", type=Path,
+                        default=ROOT / "artifacts/fixture_audit/premier-league")
     args = parser.parse_args()
     ledger = build_paper_ledger(
         load_json(args.decisions),
-        load_json(args.market_gate),
+        approved_gate(args.fixture_journal, load_json(args.market_gate)),
         load_json(args.discretionary_queue),
         load_jsonl(args.results),
         load_json(args.config),

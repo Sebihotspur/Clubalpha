@@ -619,6 +619,24 @@ class WebHolyGrailTests(unittest.TestCase):
                             datetime.fromisoformat(row["kickoff_utc"].replace("Z", "+00:00")),
                         )
 
+    def test_mw15_ledger_combines_official_finals_and_unchanged_replay_blockers(self):
+        slate = next(week for week in self.dashboard["forecasts"]["premier_league"]
+                     if week["round"] == 15)
+        replay, = self.dashboard["premier_league_audit"]["replays"]
+        self.assertEqual((slate["forecast_count"], slate["final_count"], slate["settled"]), (10, 10, 10))
+        self.assertEqual((replay["official_finals"], replay["displayed_official_finals"]), (9, 10))
+        self.assertEqual(replay["timestamped_decisions"], 0)
+        for row in slate["fixtures"]:
+            self.assertEqual(row["audit"]["result_status"], "official_final")
+            self.assertIsNotNone(row["audit"]["official_result"])
+        hull = next(row for row in slate["fixtures"] if row["match_id"] == 5795560)
+        self.assertEqual(hull["score"], "2–0")
+        flags = [call for row in slate["fixtures"] for call in row["audit"]["calls"].values()]
+        self.assertEqual(len(flags), 3)
+        self.assertTrue(all(call["status"] == "unverified" and not call["paper_entry"]
+                            and call["decision_at_utc"] is None for call in flags))
+        self.assertFalse(self.dashboard["premier_league_audit"]["prospective_locked"])
+
     def test_overall_record_counts_frozen_directions_not_selective_calls(self):
         record = self.dashboard["overall_forecast_record"]
         totals = {"one_x_two": 0, "over_under_2_5": 0}

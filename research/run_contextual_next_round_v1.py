@@ -74,6 +74,8 @@ def parse_args() -> argparse.Namespace:
         default=ROOT / "artifacts/contextual_interaction/2026-08-26",
     )
     parser.add_argument("--competition", default="Premier League")
+    parser.add_argument("--audit-manifest", type=Path,
+                        help="Write input/output hashes for the PL decision audit")
     return parser.parse_args()
 
 
@@ -183,6 +185,16 @@ def main() -> int:
     }
     write_jsonl(args.output_dir / "predictions.jsonl", outputs)
     write_json(args.output_dir / "report.json", report)
+    if args.audit_manifest:
+        from clubalpha.audit_workflow import write_new
+        inputs = {}
+        for key, path in (("baseline", args.baseline), ("style_snapshot", args.style_snapshot),
+                          ("context_config", args.config)):
+            inputs[key] = {"path": str(path.resolve().relative_to(ROOT)), "sha256": sha256(path)}
+        write_new(args.audit_manifest, {
+            "version": "clubalpha_contextual_inference_audit_v1", "inputs": inputs,
+            "outputs": {"predictions": sha256(args.output_dir / "predictions.jsonl")},
+        })
     print(
         json.dumps(
             {

@@ -11,6 +11,7 @@ from urllib.parse import urlparse
 from zoneinfo import ZoneInfo
 
 from clubalpha.research_cycle import load_registered_cycle
+from web.scripts.fixture_audit_data import load_public_audit
 
 LEDGER_MARKETS = ("one_x_two", "over_under_2_5")
 SIDES = ("home_win", "draw", "away_win")
@@ -33,6 +34,7 @@ def scoreline(result):
 def append_website_scores(artifacts, slates, results):
     """Reconcile league score-only evidence for display, not training or paper."""
     league_hosts = {"premierleague.com", "www.premierleague.com", "fantasy.premierleague.com"}
+    official = {}
     for path in sorted((artifacts / "pl_website_scores").glob("*.json")):
         packet = read_json(path)
         source = urlparse(packet["source_url"])
@@ -66,9 +68,14 @@ def append_website_scores(artifacts, slates, results):
             old = results.setdefault(match_id, result)
             if scoreline(old) != scoreline(result):
                 raise ValueError(f"conflicting official scores for fixture {match_id}")
+            official.setdefault(match_id, {
+                "final_home_goals": home, "final_away_goals": away,
+                "source_url": packet["source_url"], "observed_at_utc": packet["observed_at_utc"],
+            })
+    return official
 
 
-def fixture_slates(artifacts):
+def fixture_slates(artifacts, audit=None):
     """Use the newest saved pre-kickoff decision per fixture and append results."""
     slates = {}
     results = {}
@@ -105,8 +112,9 @@ def fixture_slates(artifacts):
             old = results.setdefault(match_id, result)
             if scoreline(old) != scoreline(result):
                 raise ValueError(f"conflicting settled score for {match_id}")
-    append_website_scores(artifacts, slates, results)
+    website_finals = append_website_scores(artifacts, slates, results)
     output = []
+    audit = audit or {}
     for round_number, fixtures in sorted(slates.items(), reverse=True):
         if not fixtures:
             continue
@@ -114,6 +122,19 @@ def fixture_slates(artifacts):
         for match_id, (freeze, row, final) in fixtures.items():
             side, total = row["side_decision"], row["total_decision"]
             result = results.get(match_id)
+            proof = audit.get(match_id)
+            # Keep the replay's point-in-time evidence intact. Later league
+            # scores can complete the display, not the pre-kickoff audit.
+            if (proof and proof.get("replay") and not proof.get("official_result")
+                    and match_id in website_finals):
+                proof = {**proof, "official_result": website_finals[match_id],
+                         "result_status": "official_final"}
+            if proof and proof.get("official_result"):
+                official = proof["official_result"]
+                if result and scoreline(result) != scoreline(official) and proof.get("replay"):
+                    raise ValueError(f"official reconciliation conflicts with archived score for {match_id}")
+                home, away = official["final_home_goals"], official["final_away_goals"]
+                result = {**official, "outcome": "home_win" if home > away else "away_win" if home < away else "draw"}
             rows.append({
                 **{key: row[key] for key in ("home_team", "away_team", "kickoff_utc")},
                 "match_id": match_id,
@@ -130,6 +151,7 @@ def fixture_slates(artifacts):
                 "actual_side": result["outcome"] if result else None,
                 "actual_over": (result["final_home_goals"] + result["final_away_goals"] > 2)
                 if result else None,
+                **({"audit": proof} if proof else {}),
             })
         rows.sort(key=lambda row: (row["kickoff_utc"], row["home_team"]))
         settled = [row for row in rows if row["score"] is not None]
@@ -546,7 +568,18 @@ def matchweek_record(weeks, official):
 
 def build_dashboard(root, legacy):
     artifacts = root / "artifacts"
-    slates = fixture_slates(artifacts)
+    audit, audit_metrics = load_public_audit(root)
+    slates = fixture_slates(artifacts, audit)
+    displayed_replay_finals = {
+        slate["round"]: sum(1 for row in slate["fixtures"]
+                            if row.get("audit", {}).get("replay")
+                            and row["audit"].get("official_result"))
+        for slate in slates
+    }
+    audit_metrics["replays"] = [
+        {**week, "displayed_official_finals": displayed_replay_finals.get(week["round"], 0)}
+        for week in audit_metrics["replays"]
+    ]
     # Keep all earlier published hit-rate records, including their original denominators.
     weeks = {row["matchweek"]: row for row in legacy["ledger"]["matchweeks"]}
     for slate in slates:
@@ -620,6 +653,7 @@ def build_dashboard(root, legacy):
         "forecast_record": record,
         "overall_forecast_record": overall_forecast_record(forecasts),
         "forecasts": forecasts,
+        "premier_league_audit": audit_metrics,
         "paper": {
             "positions": positions,
             "standardized_bankroll": simulation["ending_bankroll"] if simulation else None,

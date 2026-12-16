@@ -69,6 +69,10 @@ existing settlement task. Do not merge, promote the champion or place trades
 as part of the research pass. After committing verified public data, use the
 publisher documented in `web/README.md` to update the existing Vercel site.
 
+For Premier League forecasting, follow [the fixture audit runbook](pl-fixture-audit.md)
+before freezing a slate. The audit reads the exact decision packet and does not
+make or promote an entry. Use the existing Dot job, not a second notifier.
+
 For UCL market benchmarks, capture the public order books after a slate is
 frozen and before kickoff:
 

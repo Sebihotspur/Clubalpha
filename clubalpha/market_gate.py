@@ -472,6 +472,7 @@ def build_market_gate(
                 "match_id": decision["match_id"],
                 "fixture": decision["fixture"],
                 "kickoff_utc": decision["kickoff_utc"],
+                "decision_frozen_at_utc": decisions.get("generated_at_utc"),
                 "side": side_gate,
                 "total": total_gate,
                 "paper_positions": [
