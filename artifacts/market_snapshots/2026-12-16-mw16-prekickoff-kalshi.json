@@ -1,0 +1,895 @@
+{
+  "version": "clubalpha_kalshi_readonly_v1",
+  "status": "read_only_market_observation",
+  "captured_at_utc": "2026-12-16T13:13:53.304622+00:00",
+  "sources": {
+    "api": "https://api.elections.kalshi.com/trade-api/v2",
+    "game_series": "KXEPLGAME",
+    "total_series": "KXEPLTOTAL",
+    "authentication": "none",
+    "settlement_sources": [
+      {
+        "name": "ESPN",
+        "url": "https://www.espn.com/"
+      },
+      {
+        "name": "Fox Sports",
+        "url": "https://www.foxsports.com/"
+      }
+    ],
+    "fee_type": "quadratic_with_maker_fees",
+    "fee_multiplier": 1
+  },
+  "totals_status": {
+    "open_markets_found": 60,
+    "message": "Open Kalshi EPL total-goals markets require fixture matching."
+  },
+  "fixtures": [
+    {
+      "fixture": {
+        "match_id": 5795567,
+        "fixture": "Brentford vs Newcastle United",
+        "kickoff_utc": "2026-12-19T12:30:00Z",
+        "home_team": "Brentford",
+        "away_team": "Newcastle United"
+      },
+      "model": {
+        "home_win": 0.45234,
+        "draw": 0.297844,
+        "away_win": 0.249816
+      },
+      "market_available": true,
+      "one_x_two": {
+        "event_ticker": "KXEPLGAME-26DEC19BRENEW",
+        "event_volume_contracts": 11514.62,
+        "event_open_interest_contracts": 9378.54,
+        "outcomes": {
+          "home_win": {
+            "book": {
+              "ticker": "KXEPLGAME-26DEC19BRENEW-BRE",
+              "best_bid": 0.49,
+              "best_ask": 0.5,
+              "midpoint": 0.495,
+              "spread": 0.010000000000000009,
+              "top_ask_contracts": 4729.35,
+              "top_ask_notional": 2364.675,
+              "volume_contracts": 4936.59,
+              "open_interest_contracts": 4400.11,
+              "close_time": "2026-12-21T12:30:00Z",
+              "status": "active"
+            },
+            "model_probability": 0.45234,
+            "market_no_vig_probability": 0.49253731343283585,
+            "edge_vs_best_ask_before_fees": -0.04765999999999998
+          },
+          "draw": {
+            "book": {
+              "ticker": "KXEPLGAME-26DEC19BRENEW-TIE",
+              "best_bid": 0.25,
+              "best_ask": 0.26,
+              "midpoint": 0.255,
+              "spread": 0.010000000000000009,
+              "top_ask_contracts": 22041.85,
+              "top_ask_notional": 5730.880999999999,
+              "volume_contracts": 855.85,
+              "open_interest_contracts": 845.85,
+              "close_time": "2026-12-21T12:30:00Z",
+              "status": "active"
+            },
+            "model_probability": 0.297844,
+            "market_no_vig_probability": 0.2537313432835821,
+            "edge_vs_best_ask_before_fees": 0.03784399999999999
+          },
+          "away_win": {
+            "book": {
+              "ticker": "KXEPLGAME-26DEC19BRENEW-NEW",
+              "best_bid": 0.25,
+              "best_ask": 0.26,
+              "midpoint": 0.255,
+              "spread": 0.010000000000000009,
+              "top_ask_contracts": 4596.13,
+              "top_ask_notional": 1194.9938,
+              "volume_contracts": 5722.18,
+              "open_interest_contracts": 4132.58,
+              "close_time": "2026-12-21T12:30:00Z",
+              "status": "active"
+            },
+            "model_probability": 0.249816,
+            "market_no_vig_probability": 0.2537313432835821,
+            "edge_vs_best_ask_before_fees": -0.010183999999999999
+          }
+        }
+      },
+      "over_under_2_5": null,
+      "decision_boundaries": {
+        "read_only": true,
+        "wallet_used": false,
+        "credentials_used": false,
+        "trading_endpoint_present": false,
+        "probability_validated": false,
+        "market_ready": false,
+        "capital_deployment_ready": false
+      }
+    },
+    {
+      "fixture": {
+        "match_id": 5795565,
+        "fixture": "AFC Bournemouth vs Coventry City",
+        "kickoff_utc": "2026-12-19T15:00:00Z",
+        "home_team": "AFC Bournemouth",
+        "away_team": "Coventry City"
+      },
+      "model": {
+        "home_win": 0.550865,
+        "draw": 0.271706,
+        "away_win": 0.177429
+      },
+      "market_available": true,
+      "one_x_two": {
+        "event_ticker": "KXEPLGAME-26DEC19BOUCOV",
+        "event_volume_contracts": 7053.790000000001,
+        "event_open_interest_contracts": 7032.650000000001,
+        "outcomes": {
+          "home_win": {
+            "book": {
+              "ticker": "KXEPLGAME-26DEC19BOUCOV-BOU",
+              "best_bid": 0.69,
+              "best_ask": 0.71,
+              "midpoint": 0.7,
+              "spread": 0.020000000000000018,
+              "top_ask_contracts": 20872.9,
+              "top_ask_notional": 14819.759,
+              "volume_contracts": 589.18,
+              "open_interest_contracts": 570.34,
+              "close_time": "2026-12-21T15:00:00Z",
+              "status": "active"
+            },
+            "model_probability": 0.550865,
+            "market_no_vig_probability": 0.7,
+            "edge_vs_best_ask_before_fees": -0.15913499999999992
+          },
+          "draw": {
+            "book": {
+              "ticker": "KXEPLGAME-26DEC19BOUCOV-TIE",
+              "best_bid": 0.18,
+              "best_ask": 0.19,
+              "midpoint": 0.185,
+              "spread": 0.010000000000000009,
+              "top_ask_contracts": 7879.1,
+              "top_ask_notional": 1497.029,
+              "volume_contracts": 1914.93,
+              "open_interest_contracts": 1914.63,
+              "close_time": "2026-12-21T15:00:00Z",
+              "status": "active"
+            },
+            "model_probability": 0.271706,
+            "market_no_vig_probability": 0.185,
+            "edge_vs_best_ask_before_fees": 0.081706
+          },
+          "away_win": {
+            "book": {
+              "ticker": "KXEPLGAME-26DEC19BOUCOV-COV",
+              "best_bid": 0.11,
+              "best_ask": 0.12,
+              "midpoint": 0.11499999999999999,
+              "spread": 0.009999999999999995,
+              "top_ask_contracts": 10258.52,
+              "top_ask_notional": 1231.0224,
+              "volume_contracts": 4549.68,
+              "open_interest_contracts": 4547.68,
+              "close_time": "2026-12-21T15:00:00Z",
+              "status": "active"
+            },
+            "model_probability": 0.177429,
+            "market_no_vig_probability": 0.11499999999999999,
+            "edge_vs_best_ask_before_fees": 0.05742900000000001
+          }
+        }
+      },
+      "over_under_2_5": null,
+      "decision_boundaries": {
+        "read_only": true,
+        "wallet_used": false,
+        "credentials_used": false,
+        "trading_endpoint_present": false,
+        "probability_validated": false,
+        "market_ready": false,
+        "capital_deployment_ready": false
+      }
+    },
+    {
+      "fixture": {
+        "match_id": 5795570,
+        "fixture": "Leeds United vs Fulham",
+        "kickoff_utc": "2026-12-19T15:00:00Z",
+        "home_team": "Leeds United",
+        "away_team": "Fulham"
+      },
+      "model": {
+        "home_win": 0.46127,
+        "draw": 0.3104,
+        "away_win": 0.22833
+      },
+      "market_available": true,
+      "one_x_two": {
+        "event_ticker": "KXEPLGAME-26DEC19LEEFUL",
+        "event_volume_contracts": 2862.09,
+        "event_open_interest_contracts": 2423.75,
+        "outcomes": {
+          "home_win": {
+            "book": {
+              "ticker": "KXEPLGAME-26DEC19LEEFUL-LEE",
+              "best_bid": 0.53,
+              "best_ask": 0.54,
+              "midpoint": 0.535,
+              "spread": 0.010000000000000009,
+              "top_ask_contracts": 7330.53,
+              "top_ask_notional": 3958.4862000000003,
+              "volume_contracts": 1142.71,
+              "open_interest_contracts": 1034.41,
+              "close_time": "2026-12-21T15:00:00Z",
+              "status": "active"
+            },
+            "model_probability": 0.46127,
+            "market_no_vig_probability": 0.5376884422110553,
+            "edge_vs_best_ask_before_fees": -0.07873000000000002
+          },
+          "draw": {
+            "book": {
+              "ticker": "KXEPLGAME-26DEC19LEEFUL-TIE",
+              "best_bid": 0.25,
+              "best_ask": 0.26,
+              "midpoint": 0.255,
+              "spread": 0.010000000000000009,
+              "top_ask_contracts": 8069.72,
+              "top_ask_notional": 2098.1272000000004,
+              "volume_contracts": 180.25,
+              "open_interest_contracts": 180.25,
+              "close_time": "2026-12-21T15:00:00Z",
+              "status": "active"
+            },
+            "model_probability": 0.3104,
+            "market_no_vig_probability": 0.2562814070351759,
+            "edge_vs_best_ask_before_fees": 0.0504
+          },
+          "away_win": {
+            "book": {
+              "ticker": "KXEPLGAME-26DEC19LEEFUL-FUL",
+              "best_bid": 0.2,
+              "best_ask": 0.21,
+              "midpoint": 0.20500000000000002,
+              "spread": 0.009999999999999981,
+              "top_ask_contracts": 4185.35,
+              "top_ask_notional": 878.9235,
+              "volume_contracts": 1539.13,
+              "open_interest_contracts": 1209.09,
+              "close_time": "2026-12-21T15:00:00Z",
+              "status": "active"
+            },
+            "model_probability": 0.22833,
+            "market_no_vig_probability": 0.20603015075376885,
+            "edge_vs_best_ask_before_fees": 0.018330000000000013
+          }
+        }
+      },
+      "over_under_2_5": null,
+      "decision_boundaries": {
+        "read_only": true,
+        "wallet_used": false,
+        "credentials_used": false,
+        "trading_endpoint_present": false,
+        "probability_validated": false,
+        "market_ready": false,
+        "capital_deployment_ready": false
+      }
+    },
+    {
+      "fixture": {
+        "match_id": 5795572,
+        "fixture": "Manchester City vs Hull City",
+        "kickoff_utc": "2026-12-19T15:00:00Z",
+        "home_team": "Manchester City",
+        "away_team": "Hull City"
+      },
+      "model": {
+        "home_win": 0.533918,
+        "draw": 0.272541,
+        "away_win": 0.193541
+      },
+      "market_available": true,
+      "one_x_two": {
+        "event_ticker": "KXEPLGAME-26DEC19MCIHUL",
+        "event_volume_contracts": 105417.93000000001,
+        "event_open_interest_contracts": 95578.51000000001,
+        "outcomes": {
+          "home_win": {
+            "book": {
+              "ticker": "KXEPLGAME-26DEC19MCIHUL-MCI",
+              "best_bid": 0.77,
+              "best_ask": 0.78,
+              "midpoint": 0.775,
+              "spread": 0.010000000000000009,
+              "top_ask_contracts": 44530.54,
+              "top_ask_notional": 34733.8212,
+              "volume_contracts": 12159.32,
+              "open_interest_contracts": 8654.29,
+              "close_time": "2026-12-21T15:00:00Z",
+              "status": "active"
+            },
+            "model_probability": 0.533918,
+            "market_no_vig_probability": 0.775,
+            "edge_vs_best_ask_before_fees": -0.24608200000000002
+          },
+          "draw": {
+            "book": {
+              "ticker": "KXEPLGAME-26DEC19MCIHUL-TIE",
+              "best_bid": 0.12,
+              "best_ask": 0.14,
+              "midpoint": 0.13,
+              "spread": 0.020000000000000018,
+              "top_ask_contracts": 45547.93,
+              "top_ask_notional": 6376.7102,
+              "volume_contracts": 5506.76,
+              "open_interest_contracts": 4581.72,
+              "close_time": "2026-12-21T15:00:00Z",
+              "status": "active"
+            },
+            "model_probability": 0.272541,
+            "market_no_vig_probability": 0.13,
+            "edge_vs_best_ask_before_fees": 0.13254099999999996
+          },
+          "away_win": {
+            "book": {
+              "ticker": "KXEPLGAME-26DEC19MCIHUL-HUL",
+              "best_bid": 0.09,
+              "best_ask": 0.1,
+              "midpoint": 0.095,
+              "spread": 0.010000000000000009,
+              "top_ask_contracts": 14387.13,
+              "top_ask_notional": 1438.713,
+              "volume_contracts": 87751.85,
+              "open_interest_contracts": 82342.5,
+              "close_time": "2026-12-21T15:00:00Z",
+              "status": "active"
+            },
+            "model_probability": 0.193541,
+            "market_no_vig_probability": 0.095,
+            "edge_vs_best_ask_before_fees": 0.09354099999999999
+          }
+        }
+      },
+      "over_under_2_5": null,
+      "decision_boundaries": {
+        "read_only": true,
+        "wallet_used": false,
+        "credentials_used": false,
+        "trading_endpoint_present": false,
+        "probability_validated": false,
+        "market_ready": false,
+        "capital_deployment_ready": false
+      }
+    },
+    {
+      "fixture": {
+        "match_id": 5795571,
+        "fixture": "Liverpool vs Tottenham Hotspur",
+        "kickoff_utc": "2026-12-19T17:30:00Z",
+        "home_team": "Liverpool",
+        "away_team": "Tottenham Hotspur"
+      },
+      "model": {
+        "home_win": 0.414075,
+        "draw": 0.313577,
+        "away_win": 0.272348
+      },
+      "market_available": true,
+      "one_x_two": {
+        "event_ticker": "KXEPLGAME-26DEC19LFCTOT",
+        "event_volume_contracts": 15380.099999999999,
+        "event_open_interest_contracts": 13967.66,
+        "outcomes": {
+          "home_win": {
+            "book": {
+              "ticker": "KXEPLGAME-26DEC19LFCTOT-LFC",
+              "best_bid": 0.51,
+              "best_ask": 0.52,
+              "midpoint": 0.515,
+              "spread": 0.010000000000000009,
+              "top_ask_contracts": 48553.72,
+              "top_ask_notional": 25247.934400000002,
+              "volume_contracts": 7969.94,
+              "open_interest_contracts": 6806.31,
+              "close_time": "2026-12-21T17:30:00Z",
+              "status": "active"
+            },
+            "model_probability": 0.414075,
+            "market_no_vig_probability": 0.5175879396984925,
+            "edge_vs_best_ask_before_fees": -0.10592499999999999
+          },
+          "draw": {
+            "book": {
+              "ticker": "KXEPLGAME-26DEC19LFCTOT-TIE",
+              "best_bid": 0.24,
+              "best_ask": 0.25,
+              "midpoint": 0.245,
+              "spread": 0.010000000000000009,
+              "top_ask_contracts": 43285.25,
+              "top_ask_notional": 10821.3125,
+              "volume_contracts": 924.8,
+              "open_interest_contracts": 924.8,
+              "close_time": "2026-12-21T17:30:00Z",
+              "status": "active"
+            },
+            "model_probability": 0.313577,
+            "market_no_vig_probability": 0.24623115577889446,
+            "edge_vs_best_ask_before_fees": 0.063577
+          },
+          "away_win": {
+            "book": {
+              "ticker": "KXEPLGAME-26DEC19LFCTOT-TOT",
+              "best_bid": 0.23,
+              "best_ask": 0.24,
+              "midpoint": 0.235,
+              "spread": 0.009999999999999981,
+              "top_ask_contracts": 21.78,
+              "top_ask_notional": 5.2272,
+              "volume_contracts": 6485.36,
+              "open_interest_contracts": 6236.55,
+              "close_time": "2026-12-21T17:30:00Z",
+              "status": "active"
+            },
+            "model_probability": 0.272348,
+            "market_no_vig_probability": 0.23618090452261306,
+            "edge_vs_best_ask_before_fees": 0.03234799999999999
+          }
+        }
+      },
+      "over_under_2_5": null,
+      "decision_boundaries": {
+        "read_only": true,
+        "wallet_used": false,
+        "credentials_used": false,
+        "trading_endpoint_present": false,
+        "probability_validated": false,
+        "market_ready": false,
+        "capital_deployment_ready": false
+      }
+    },
+    {
+      "fixture": {
+        "match_id": 5795568,
+        "fixture": "Brighton & Hove Albion vs Ipswich Town",
+        "kickoff_utc": "2026-12-20T14:00:00Z",
+        "home_team": "Brighton & Hove Albion",
+        "away_team": "Ipswich Town"
+      },
+      "model": {
+        "home_win": 0.548919,
+        "draw": 0.2705,
+        "away_win": 0.180581
+      },
+      "market_available": true,
+      "one_x_two": {
+        "event_ticker": "KXEPLGAME-26DEC20BRIIPS",
+        "event_volume_contracts": 5825.42,
+        "event_open_interest_contracts": 5817.68,
+        "outcomes": {
+          "home_win": {
+            "book": {
+              "ticker": "KXEPLGAME-26DEC20BRIIPS-BRI",
+              "best_bid": 0.74,
+              "best_ask": 0.75,
+              "midpoint": 0.745,
+              "spread": 0.010000000000000009,
+              "top_ask_contracts": 8042.36,
+              "top_ask_notional": 6031.7699999999995,
+              "volume_contracts": 543.37,
+              "open_interest_contracts": 535.63,
+              "close_time": "2026-12-22T14:00:00Z",
+              "status": "active"
+            },
+            "model_probability": 0.548919,
+            "market_no_vig_probability": 0.7412935323383084,
+            "edge_vs_best_ask_before_fees": -0.20108099999999995
+          },
+          "draw": {
+            "book": {
+              "ticker": "KXEPLGAME-26DEC20BRIIPS-TIE",
+              "best_bid": 0.16,
+              "best_ask": 0.17,
+              "midpoint": 0.165,
+              "spread": 0.010000000000000009,
+              "top_ask_contracts": 10455.83,
+              "top_ask_notional": 1777.4911000000002,
+              "volume_contracts": 80.93,
+              "open_interest_contracts": 80.93,
+              "close_time": "2026-12-22T14:00:00Z",
+              "status": "active"
+            },
+            "model_probability": 0.2705,
+            "market_no_vig_probability": 0.16417910447761194,
+            "edge_vs_best_ask_before_fees": 0.1005
+          },
+          "away_win": {
+            "book": {
+              "ticker": "KXEPLGAME-26DEC20BRIIPS-IPS",
+              "best_bid": 0.09,
+              "best_ask": 0.1,
+              "midpoint": 0.095,
+              "spread": 0.010000000000000009,
+              "top_ask_contracts": 4541.43,
+              "top_ask_notional": 454.14300000000003,
+              "volume_contracts": 5201.12,
+              "open_interest_contracts": 5201.12,
+              "close_time": "2026-12-22T14:00:00Z",
+              "status": "active"
+            },
+            "model_probability": 0.180581,
+            "market_no_vig_probability": 0.09452736318407959,
+            "edge_vs_best_ask_before_fees": 0.08058099999999999
+          }
+        }
+      },
+      "over_under_2_5": null,
+      "decision_boundaries": {
+        "read_only": true,
+        "wallet_used": false,
+        "credentials_used": false,
+        "trading_endpoint_present": false,
+        "probability_validated": false,
+        "market_ready": false,
+        "capital_deployment_ready": false
+      }
+    },
+    {
+      "fixture": {
+        "match_id": 5795573,
+        "fixture": "Nottingham Forest vs Everton",
+        "kickoff_utc": "2026-12-20T14:00:00Z",
+        "home_team": "Nottingham Forest",
+        "away_team": "Everton"
+      },
+      "model": {
+        "home_win": 0.346481,
+        "draw": 0.320388,
+        "away_win": 0.333131
+      },
+      "market_available": true,
+      "one_x_two": {
+        "event_ticker": "KXEPLGAME-26DEC20NFOEVE",
+        "event_volume_contracts": 2602.6000000000004,
+        "event_open_interest_contracts": 2134.07,
+        "outcomes": {
+          "home_win": {
+            "book": {
+              "ticker": "KXEPLGAME-26DEC20NFOEVE-NFO",
+              "best_bid": 0.45,
+              "best_ask": 0.46,
+              "midpoint": 0.455,
+              "spread": 0.010000000000000009,
+              "top_ask_contracts": 8269.68,
+              "top_ask_notional": 3804.0528000000004,
+              "volume_contracts": 2024.39,
+              "open_interest_contracts": 1556.32,
+              "close_time": "2026-12-22T14:00:00Z",
+              "status": "active"
+            },
+            "model_probability": 0.346481,
+            "market_no_vig_probability": 0.455,
+            "edge_vs_best_ask_before_fees": -0.11351900000000004
+          },
+          "draw": {
+            "book": {
+              "ticker": "KXEPLGAME-26DEC20NFOEVE-TIE",
+              "best_bid": 0.28,
+              "best_ask": 0.29,
+              "midpoint": 0.28500000000000003,
+              "spread": 0.009999999999999953,
+              "top_ask_contracts": 7664.84,
+              "top_ask_notional": 2222.8035999999997,
+              "volume_contracts": 272.91,
+              "open_interest_contracts": 272.91,
+              "close_time": "2026-12-22T14:00:00Z",
+              "status": "active"
+            },
+            "model_probability": 0.320388,
+            "market_no_vig_probability": 0.28500000000000003,
+            "edge_vs_best_ask_before_fees": 0.030388000000000026
+          },
+          "away_win": {
+            "book": {
+              "ticker": "KXEPLGAME-26DEC20NFOEVE-EVE",
+              "best_bid": 0.25,
+              "best_ask": 0.27,
+              "midpoint": 0.26,
+              "spread": 0.020000000000000018,
+              "top_ask_contracts": 9371.74,
+              "top_ask_notional": 2530.3698,
+              "volume_contracts": 305.3,
+              "open_interest_contracts": 304.84,
+              "close_time": "2026-12-22T14:00:00Z",
+              "status": "active"
+            },
+            "model_probability": 0.333131,
+            "market_no_vig_probability": 0.26,
+            "edge_vs_best_ask_before_fees": 0.06313099999999999
+          }
+        }
+      },
+      "over_under_2_5": null,
+      "decision_boundaries": {
+        "read_only": true,
+        "wallet_used": false,
+        "credentials_used": false,
+        "trading_endpoint_present": false,
+        "probability_validated": false,
+        "market_ready": false,
+        "capital_deployment_ready": false
+      }
+    },
+    {
+      "fixture": {
+        "match_id": 5795574,
+        "fixture": "Sunderland vs Crystal Palace",
+        "kickoff_utc": "2026-12-20T14:00:00Z",
+        "home_team": "Sunderland",
+        "away_team": "Crystal Palace"
+      },
+      "model": {
+        "home_win": 0.469898,
+        "draw": 0.290305,
+        "away_win": 0.239797
+      },
+      "market_available": true,
+      "one_x_two": {
+        "event_ticker": "KXEPLGAME-26DEC20SUNCRY",
+        "event_volume_contracts": 772.5,
+        "event_open_interest_contracts": 766.3399999999999,
+        "outcomes": {
+          "home_win": {
+            "book": {
+              "ticker": "KXEPLGAME-26DEC20SUNCRY-SUN",
+              "best_bid": 0.4,
+              "best_ask": 0.42,
+              "midpoint": 0.41000000000000003,
+              "spread": 0.019999999999999962,
+              "top_ask_contracts": 8447.54,
+              "top_ask_notional": 3547.9668,
+              "volume_contracts": 266.67,
+              "open_interest_contracts": 260.51,
+              "close_time": "2026-12-22T14:00:00Z",
+              "status": "active"
+            },
+            "model_probability": 0.469898,
+            "market_no_vig_probability": 0.4079601990049751,
+            "edge_vs_best_ask_before_fees": 0.049898
+          },
+          "draw": {
+            "book": {
+              "ticker": "KXEPLGAME-26DEC20SUNCRY-TIE",
+              "best_bid": 0.28,
+              "best_ask": 0.3,
+              "midpoint": 0.29000000000000004,
+              "spread": 0.019999999999999962,
+              "top_ask_contracts": 20337.04,
+              "top_ask_notional": 6101.112,
+              "volume_contracts": 112.51,
+              "open_interest_contracts": 112.51,
+              "close_time": "2026-12-22T14:00:00Z",
+              "status": "active"
+            },
+            "model_probability": 0.290305,
+            "market_no_vig_probability": 0.2885572139303483,
+            "edge_vs_best_ask_before_fees": -0.00969500000000001
+          },
+          "away_win": {
+            "book": {
+              "ticker": "KXEPLGAME-26DEC20SUNCRY-CRY",
+              "best_bid": 0.3,
+              "best_ask": 0.31,
+              "midpoint": 0.305,
+              "spread": 0.010000000000000009,
+              "top_ask_contracts": 8124.46,
+              "top_ask_notional": 2518.5826,
+              "volume_contracts": 393.32,
+              "open_interest_contracts": 393.32,
+              "close_time": "2026-12-22T14:00:00Z",
+              "status": "active"
+            },
+            "model_probability": 0.239797,
+            "market_no_vig_probability": 0.30348258706467657,
+            "edge_vs_best_ask_before_fees": -0.07020299999999999
+          }
+        }
+      },
+      "over_under_2_5": null,
+      "decision_boundaries": {
+        "read_only": true,
+        "wallet_used": false,
+        "credentials_used": false,
+        "trading_endpoint_present": false,
+        "probability_validated": false,
+        "market_ready": false,
+        "capital_deployment_ready": false
+      }
+    },
+    {
+      "fixture": {
+        "match_id": 5795566,
+        "fixture": "Arsenal vs Manchester United",
+        "kickoff_utc": "2026-12-20T16:30:00Z",
+        "home_team": "Arsenal",
+        "away_team": "Manchester United"
+      },
+      "model": {
+        "home_win": 0.600055,
+        "draw": 0.249612,
+        "away_win": 0.150333
+      },
+      "market_available": true,
+      "one_x_two": {
+        "event_ticker": "KXEPLGAME-26DEC20ARSMUN",
+        "event_volume_contracts": 127109.43000000001,
+        "event_open_interest_contracts": 97634.17000000001,
+        "outcomes": {
+          "home_win": {
+            "book": {
+              "ticker": "KXEPLGAME-26DEC20ARSMUN-ARS",
+              "best_bid": 0.7,
+              "best_ask": 0.71,
+              "midpoint": 0.705,
+              "spread": 0.010000000000000009,
+              "top_ask_contracts": 13385.27,
+              "top_ask_notional": 9503.5417,
+              "volume_contracts": 23037.79,
+              "open_interest_contracts": 20832.48,
+              "close_time": "2026-12-22T16:30:00Z",
+              "status": "active"
+            },
+            "model_probability": 0.600055,
+            "market_no_vig_probability": 0.7085427135678392,
+            "edge_vs_best_ask_before_fees": -0.10994499999999996
+          },
+          "draw": {
+            "book": {
+              "ticker": "KXEPLGAME-26DEC20ARSMUN-TIE",
+              "best_bid": 0.16,
+              "best_ask": 0.17,
+              "midpoint": 0.165,
+              "spread": 0.010000000000000009,
+              "top_ask_contracts": 19407.09,
+              "top_ask_notional": 3299.2053,
+              "volume_contracts": 6678.87,
+              "open_interest_contracts": 5506.37,
+              "close_time": "2026-12-22T16:30:00Z",
+              "status": "active"
+            },
+            "model_probability": 0.249612,
+            "market_no_vig_probability": 0.1658291457286432,
+            "edge_vs_best_ask_before_fees": 0.07961199999999999
+          },
+          "away_win": {
+            "book": {
+              "ticker": "KXEPLGAME-26DEC20ARSMUN-MUN",
+              "best_bid": 0.12,
+              "best_ask": 0.13,
+              "midpoint": 0.125,
+              "spread": 0.010000000000000009,
+              "top_ask_contracts": 4600.17,
+              "top_ask_notional": 598.0221,
+              "volume_contracts": 97392.77,
+              "open_interest_contracts": 71295.32,
+              "close_time": "2026-12-22T16:30:00Z",
+              "status": "active"
+            },
+            "model_probability": 0.150333,
+            "market_no_vig_probability": 0.12562814070351758,
+            "edge_vs_best_ask_before_fees": 0.02033299999999999
+          }
+        }
+      },
+      "over_under_2_5": null,
+      "decision_boundaries": {
+        "read_only": true,
+        "wallet_used": false,
+        "credentials_used": false,
+        "trading_endpoint_present": false,
+        "probability_validated": false,
+        "market_ready": false,
+        "capital_deployment_ready": false
+      }
+    },
+    {
+      "fixture": {
+        "match_id": 5795569,
+        "fixture": "Chelsea vs Aston Villa",
+        "kickoff_utc": "2026-12-21T20:00:00Z",
+        "home_team": "Chelsea",
+        "away_team": "Aston Villa"
+      },
+      "model": {
+        "home_win": 0.430191,
+        "draw": 0.290259,
+        "away_win": 0.27955
+      },
+      "market_available": true,
+      "one_x_two": {
+        "event_ticker": "KXEPLGAME-26DEC21CFCAVL",
+        "event_volume_contracts": 6342.99,
+        "event_open_interest_contracts": 5883.41,
+        "outcomes": {
+          "home_win": {
+            "book": {
+              "ticker": "KXEPLGAME-26DEC21CFCAVL-CFC",
+              "best_bid": 0.47,
+              "best_ask": 0.48,
+              "midpoint": 0.475,
+              "spread": 0.010000000000000009,
+              "top_ask_contracts": 19505.81,
+              "top_ask_notional": 9362.7888,
+              "volume_contracts": 4169.26,
+              "open_interest_contracts": 3766.94,
+              "close_time": "2026-12-23T20:00:00Z",
+              "status": "active"
+            },
+            "model_probability": 0.430191,
+            "market_no_vig_probability": 0.475,
+            "edge_vs_best_ask_before_fees": -0.04980899999999999
+          },
+          "draw": {
+            "book": {
+              "ticker": "KXEPLGAME-26DEC21CFCAVL-TIE",
+              "best_bid": 0.24,
+              "best_ask": 0.26,
+              "midpoint": 0.25,
+              "spread": 0.020000000000000018,
+              "top_ask_contracts": 17085.41,
+              "top_ask_notional": 4442.2066,
+              "volume_contracts": 735.42,
+              "open_interest_contracts": 713.49,
+              "close_time": "2026-12-23T20:00:00Z",
+              "status": "active"
+            },
+            "model_probability": 0.290259,
+            "market_no_vig_probability": 0.25,
+            "edge_vs_best_ask_before_fees": 0.03025899999999998
+          },
+          "away_win": {
+            "book": {
+              "ticker": "KXEPLGAME-26DEC21CFCAVL-AVL",
+              "best_bid": 0.27,
+              "best_ask": 0.28,
+              "midpoint": 0.275,
+              "spread": 0.010000000000000009,
+              "top_ask_contracts": 15454.24,
+              "top_ask_notional": 4327.1872,
+              "volume_contracts": 1438.31,
+              "open_interest_contracts": 1402.98,
+              "close_time": "2026-12-23T20:00:00Z",
+              "status": "active"
+            },
+            "model_probability": 0.27955,
+            "market_no_vig_probability": 0.275,
+            "edge_vs_best_ask_before_fees": -0.00045000000000000595
+          }
+        }
+      },
+      "over_under_2_5": null,
+      "decision_boundaries": {
+        "read_only": true,
+        "wallet_used": false,
+        "credentials_used": false,
+        "trading_endpoint_present": false,
+        "probability_validated": false,
+        "market_ready": false,
+        "capital_deployment_ready": false
+      }
+    }
+  ],
+  "decision_boundaries": {
+    "writes_external_state": false,
+    "can_place_orders": false,
+    "fees_included_in_edge": false,
+    "capital_deployment_ready": false
+  }
+}

@@ -1,0 +1,710 @@
+{
+  "version": "clubalpha_matchweek_decisions_v1",
+  "status": "provisional_shadow",
+  "generated_at_utc": "2026-12-16T13:13:09.140461+00:00",
+  "as_of": "2026-12-16",
+  "round": 16,
+  "refresh_gate": {
+    "stage": "provisional",
+    "pending_preleague_teams": [
+      "Brighton & Hove Albion",
+      "Everton"
+    ],
+    "final_refresh_required": true,
+    "final_refresh_complete": false,
+    "final_call_eligible": false
+  },
+  "fixtures": [
+    {
+      "match_id": 5795567,
+      "fixture": "Brentford vs Newcastle United",
+      "kickoff_utc": "2026-12-19T12:30:00Z",
+      "home_team": "Brentford",
+      "away_team": "Newcastle United",
+      "calibrated_predicted_xg": {
+        "home": 1.677375,
+        "away": 1.17892,
+        "total": 2.856295
+      },
+      "calibrated_probabilities": {
+        "home_win": 0.45234,
+        "draw": 0.297844,
+        "away_win": 0.249816,
+        "over": {
+          "2.5": 0.523808,
+          "3.5": 0.318249
+        },
+        "under": {
+          "2.5": 0.476192,
+          "3.5": 0.681751
+        },
+        "btts_yes": 0.578766,
+        "btts_no": 0.421234
+      },
+      "side_decision": {
+        "market": "one_x_two",
+        "leader": "home_win",
+        "leader_probability": 0.45234,
+        "leader_gap": 0.154496,
+        "call": "home_win",
+        "tier": "aligned",
+        "reason": "medium_probability_with_full_evidence_alignment",
+        "evidence": {
+          "base_leader": "home_win",
+          "contextual_leader": "home_win",
+          "calibrated_leader": "home_win",
+          "leaders_aligned": true,
+          "foundation_support": {
+            "club_form": true,
+            "player_quality_lineup": true
+          },
+          "foundation_aligned": true,
+          "context_verdict": "baseline_supported",
+          "lineup_reliability": 0.866025,
+          "draw_zone": false
+        },
+        "decision_boundaries": {
+          "player_alpha_changed": false,
+          "base_60_30_10_changed": false,
+          "capital_deployment_ready": false
+        }
+      },
+      "total_decision": {
+        "market": "over_under_2_5",
+        "over_probability": 0.523808,
+        "call": "pass",
+        "call_probability": 0.523808,
+        "reason": "inside_totals_pass_band",
+        "decision_boundaries": {
+          "goal_environment_calibration_applied": true,
+          "capital_deployment_ready": false
+        }
+      },
+      "final_call_eligible": false
+    },
+    {
+      "match_id": 5795565,
+      "fixture": "AFC Bournemouth vs Coventry City",
+      "kickoff_utc": "2026-12-19T15:00:00Z",
+      "home_team": "AFC Bournemouth",
+      "away_team": "Coventry City",
+      "calibrated_predicted_xg": {
+        "home": 1.951542,
+        "away": 1.010398,
+        "total": 2.961941
+      },
+      "calibrated_probabilities": {
+        "home_win": 0.550865,
+        "draw": 0.271706,
+        "away_win": 0.177429,
+        "over": {
+          "2.5": 0.549422,
+          "3.5": 0.341359
+        },
+        "under": {
+          "2.5": 0.450578,
+          "3.5": 0.658641
+        },
+        "btts_yes": 0.56084,
+        "btts_no": 0.43916
+      },
+      "side_decision": {
+        "market": "one_x_two",
+        "leader": "home_win",
+        "leader_probability": 0.550865,
+        "leader_gap": 0.279159,
+        "call": "home_win",
+        "tier": "strong",
+        "reason": "strong_probability_with_foundation_alignment",
+        "evidence": {
+          "base_leader": "home_win",
+          "contextual_leader": "home_win",
+          "calibrated_leader": "home_win",
+          "leaders_aligned": true,
+          "foundation_support": {
+            "club_form": true,
+            "player_quality_lineup": true
+          },
+          "foundation_aligned": true,
+          "context_verdict": "baseline_reinforced",
+          "lineup_reliability": 0.707107,
+          "draw_zone": false
+        },
+        "decision_boundaries": {
+          "player_alpha_changed": false,
+          "base_60_30_10_changed": false,
+          "capital_deployment_ready": false
+        }
+      },
+      "total_decision": {
+        "market": "over_under_2_5",
+        "over_probability": 0.549422,
+        "call": "pass",
+        "call_probability": 0.549422,
+        "reason": "inside_totals_pass_band",
+        "decision_boundaries": {
+          "goal_environment_calibration_applied": true,
+          "capital_deployment_ready": false
+        }
+      },
+      "final_call_eligible": false
+    },
+    {
+      "match_id": 5795570,
+      "fixture": "Leeds United vs Fulham",
+      "kickoff_utc": "2026-12-19T15:00:00Z",
+      "home_team": "Leeds United",
+      "away_team": "Fulham",
+      "calibrated_predicted_xg": {
+        "home": 1.555105,
+        "away": 1.02011,
+        "total": 2.575215
+      },
+      "calibrated_probabilities": {
+        "home_win": 0.46127,
+        "draw": 0.3104,
+        "away_win": 0.22833,
+        "over": {
+          "2.5": 0.456753,
+          "3.5": 0.256302
+        },
+        "under": {
+          "2.5": 0.543247,
+          "3.5": 0.743698
+        },
+        "btts_yes": 0.520142,
+        "btts_no": 0.479858
+      },
+      "side_decision": {
+        "market": "one_x_two",
+        "leader": "home_win",
+        "leader_probability": 0.46127,
+        "leader_gap": 0.15087,
+        "call": "pass",
+        "tier": "pass",
+        "reason": "club_form_and_player_alpha_do_not_both_support_side",
+        "evidence": {
+          "base_leader": "home_win",
+          "contextual_leader": "home_win",
+          "calibrated_leader": "home_win",
+          "leaders_aligned": true,
+          "foundation_support": {
+            "club_form": true,
+            "player_quality_lineup": false
+          },
+          "foundation_aligned": false,
+          "context_verdict": "baseline_supported",
+          "lineup_reliability": 0.5,
+          "draw_zone": false
+        },
+        "decision_boundaries": {
+          "player_alpha_changed": false,
+          "base_60_30_10_changed": false,
+          "capital_deployment_ready": false
+        }
+      },
+      "total_decision": {
+        "market": "over_under_2_5",
+        "over_probability": 0.456753,
+        "call": "pass",
+        "call_probability": 0.543247,
+        "reason": "inside_totals_pass_band",
+        "decision_boundaries": {
+          "goal_environment_calibration_applied": true,
+          "capital_deployment_ready": false
+        }
+      },
+      "final_call_eligible": false
+    },
+    {
+      "match_id": 5795572,
+      "fixture": "Manchester City vs Hull City",
+      "kickoff_utc": "2026-12-19T15:00:00Z",
+      "home_team": "Manchester City",
+      "away_team": "Hull City",
+      "calibrated_predicted_xg": {
+        "home": 1.919127,
+        "away": 1.050116,
+        "total": 2.969243
+      },
+      "calibrated_probabilities": {
+        "home_win": 0.533918,
+        "draw": 0.272541,
+        "away_win": 0.193541,
+        "over": {
+          "2.5": 0.553564,
+          "3.5": 0.343256
+        },
+        "under": {
+          "2.5": 0.446436,
+          "3.5": 0.656744
+        },
+        "btts_yes": 0.570259,
+        "btts_no": 0.429741
+      },
+      "side_decision": {
+        "market": "one_x_two",
+        "leader": "home_win",
+        "leader_probability": 0.533918,
+        "leader_gap": 0.261377,
+        "call": "pass",
+        "tier": "pass",
+        "reason": "projected_xi_reliability_below_gate",
+        "evidence": {
+          "base_leader": "home_win",
+          "contextual_leader": "home_win",
+          "calibrated_leader": "home_win",
+          "leaders_aligned": true,
+          "foundation_support": {
+            "club_form": true,
+            "player_quality_lineup": true
+          },
+          "foundation_aligned": true,
+          "context_verdict": "baseline_reinforced",
+          "lineup_reliability": 0.707107,
+          "draw_zone": false
+        },
+        "decision_boundaries": {
+          "player_alpha_changed": false,
+          "base_60_30_10_changed": false,
+          "capital_deployment_ready": false
+        }
+      },
+      "total_decision": {
+        "market": "over_under_2_5",
+        "over_probability": 0.553564,
+        "call": "pass",
+        "call_probability": 0.553564,
+        "reason": "inside_totals_pass_band",
+        "decision_boundaries": {
+          "goal_environment_calibration_applied": true,
+          "capital_deployment_ready": false
+        }
+      },
+      "final_call_eligible": false
+    },
+    {
+      "match_id": 5795571,
+      "fixture": "Liverpool vs Tottenham Hotspur",
+      "kickoff_utc": "2026-12-19T17:30:00Z",
+      "home_team": "Liverpool",
+      "away_team": "Tottenham Hotspur",
+      "calibrated_predicted_xg": {
+        "home": 1.498846,
+        "away": 1.168021,
+        "total": 2.666867
+      },
+      "calibrated_probabilities": {
+        "home_win": 0.414075,
+        "draw": 0.313577,
+        "away_win": 0.272348,
+        "over": {
+          "2.5": 0.480514,
+          "3.5": 0.278303
+        },
+        "under": {
+          "2.5": 0.519486,
+          "3.5": 0.721697
+        },
+        "btts_yes": 0.552341,
+        "btts_no": 0.447659
+      },
+      "side_decision": {
+        "market": "one_x_two",
+        "leader": "home_win",
+        "leader_probability": 0.414075,
+        "leader_gap": 0.100498,
+        "call": "pass",
+        "tier": "pass",
+        "reason": "leader_below_45_percent",
+        "evidence": {
+          "base_leader": "home_win",
+          "contextual_leader": "home_win",
+          "calibrated_leader": "home_win",
+          "leaders_aligned": true,
+          "foundation_support": {
+            "club_form": true,
+            "player_quality_lineup": true
+          },
+          "foundation_aligned": true,
+          "context_verdict": "baseline_supported",
+          "lineup_reliability": 0.612372,
+          "draw_zone": false
+        },
+        "decision_boundaries": {
+          "player_alpha_changed": false,
+          "base_60_30_10_changed": false,
+          "capital_deployment_ready": false
+        }
+      },
+      "total_decision": {
+        "market": "over_under_2_5",
+        "over_probability": 0.480514,
+        "call": "pass",
+        "call_probability": 0.519486,
+        "reason": "inside_totals_pass_band",
+        "decision_boundaries": {
+          "goal_environment_calibration_applied": true,
+          "capital_deployment_ready": false
+        }
+      },
+      "final_call_eligible": false
+    },
+    {
+      "match_id": 5795568,
+      "fixture": "Brighton & Hove Albion vs Ipswich Town",
+      "kickoff_utc": "2026-12-20T14:00:00Z",
+      "home_team": "Brighton & Hove Albion",
+      "away_team": "Ipswich Town",
+      "calibrated_predicted_xg": {
+        "home": 1.941597,
+        "away": 1.029994,
+        "total": 2.971591
+      },
+      "calibrated_probabilities": {
+        "home_win": 0.548919,
+        "draw": 0.2705,
+        "away_win": 0.180581,
+        "over": {
+          "2.5": 0.555697,
+          "3.5": 0.345106
+        },
+        "under": {
+          "2.5": 0.444303,
+          "3.5": 0.654894
+        },
+        "btts_yes": 0.56663,
+        "btts_no": 0.43337
+      },
+      "side_decision": {
+        "market": "one_x_two",
+        "leader": "home_win",
+        "leader_probability": 0.548919,
+        "leader_gap": 0.278419,
+        "call": "pass",
+        "tier": "pass",
+        "reason": "projected_xi_reliability_below_gate",
+        "evidence": {
+          "base_leader": "home_win",
+          "contextual_leader": "home_win",
+          "calibrated_leader": "home_win",
+          "leaders_aligned": true,
+          "foundation_support": {
+            "club_form": true,
+            "player_quality_lineup": true
+          },
+          "foundation_aligned": true,
+          "context_verdict": "baseline_supported",
+          "lineup_reliability": 0.612372,
+          "draw_zone": false
+        },
+        "decision_boundaries": {
+          "player_alpha_changed": false,
+          "base_60_30_10_changed": false,
+          "capital_deployment_ready": false
+        }
+      },
+      "total_decision": {
+        "market": "over_under_2_5",
+        "over_probability": 0.555697,
+        "call": "pass",
+        "call_probability": 0.555697,
+        "reason": "inside_totals_pass_band",
+        "decision_boundaries": {
+          "goal_environment_calibration_applied": true,
+          "capital_deployment_ready": false
+        }
+      },
+      "final_call_eligible": false
+    },
+    {
+      "match_id": 5795573,
+      "fixture": "Nottingham Forest vs Everton",
+      "kickoff_utc": "2026-12-20T14:00:00Z",
+      "home_team": "Nottingham Forest",
+      "away_team": "Everton",
+      "calibrated_predicted_xg": {
+        "home": 1.363406,
+        "away": 1.328818,
+        "total": 2.692224
+      },
+      "calibrated_probabilities": {
+        "home_win": 0.346481,
+        "draw": 0.320388,
+        "away_win": 0.333131,
+        "over": {
+          "2.5": 0.483619,
+          "3.5": 0.282243
+        },
+        "under": {
+          "2.5": 0.516381,
+          "3.5": 0.717757
+        },
+        "btts_yes": 0.558674,
+        "btts_no": 0.441326
+      },
+      "side_decision": {
+        "market": "one_x_two",
+        "leader": "home_win",
+        "leader_probability": 0.346481,
+        "leader_gap": 0.01335,
+        "call": "pass",
+        "tier": "pass",
+        "reason": "calibrated_draw_zone",
+        "evidence": {
+          "base_leader": "home_win",
+          "contextual_leader": "home_win",
+          "calibrated_leader": "home_win",
+          "leaders_aligned": true,
+          "foundation_support": {
+            "club_form": true,
+            "player_quality_lineup": false
+          },
+          "foundation_aligned": false,
+          "context_verdict": "no_clear_contextual_edge",
+          "lineup_reliability": 0.866025,
+          "draw_zone": true
+        },
+        "decision_boundaries": {
+          "player_alpha_changed": false,
+          "base_60_30_10_changed": false,
+          "capital_deployment_ready": false
+        }
+      },
+      "total_decision": {
+        "market": "over_under_2_5",
+        "over_probability": 0.483619,
+        "call": "pass",
+        "call_probability": 0.516381,
+        "reason": "inside_totals_pass_band",
+        "decision_boundaries": {
+          "goal_environment_calibration_applied": true,
+          "capital_deployment_ready": false
+        }
+      },
+      "final_call_eligible": false
+    },
+    {
+      "match_id": 5795574,
+      "fixture": "Sunderland vs Crystal Palace",
+      "kickoff_utc": "2026-12-20T14:00:00Z",
+      "home_team": "Sunderland",
+      "away_team": "Crystal Palace",
+      "calibrated_predicted_xg": {
+        "home": 1.747524,
+        "away": 1.197128,
+        "total": 2.944652
+      },
+      "calibrated_probabilities": {
+        "home_win": 0.469898,
+        "draw": 0.290305,
+        "away_win": 0.239797,
+        "over": {
+          "2.5": 0.543041,
+          "3.5": 0.338896
+        },
+        "under": {
+          "2.5": 0.456959,
+          "3.5": 0.661104
+        },
+        "btts_yes": 0.587921,
+        "btts_no": 0.412079
+      },
+      "side_decision": {
+        "market": "one_x_two",
+        "leader": "home_win",
+        "leader_probability": 0.469898,
+        "leader_gap": 0.179593,
+        "call": "pass",
+        "tier": "pass",
+        "reason": "club_form_and_player_alpha_do_not_both_support_side",
+        "evidence": {
+          "base_leader": "home_win",
+          "contextual_leader": "home_win",
+          "calibrated_leader": "home_win",
+          "leaders_aligned": true,
+          "foundation_support": {
+            "club_form": true,
+            "player_quality_lineup": false
+          },
+          "foundation_aligned": false,
+          "context_verdict": "no_clear_contextual_edge",
+          "lineup_reliability": 0.75,
+          "draw_zone": false
+        },
+        "decision_boundaries": {
+          "player_alpha_changed": false,
+          "base_60_30_10_changed": false,
+          "capital_deployment_ready": false
+        }
+      },
+      "total_decision": {
+        "market": "over_under_2_5",
+        "over_probability": 0.543041,
+        "call": "pass",
+        "call_probability": 0.543041,
+        "reason": "inside_totals_pass_band",
+        "decision_boundaries": {
+          "goal_environment_calibration_applied": true,
+          "capital_deployment_ready": false
+        }
+      },
+      "final_call_eligible": false
+    },
+    {
+      "match_id": 5795566,
+      "fixture": "Arsenal vs Manchester United",
+      "kickoff_utc": "2026-12-20T16:30:00Z",
+      "home_team": "Arsenal",
+      "away_team": "Manchester United",
+      "calibrated_predicted_xg": {
+        "home": 2.144175,
+        "away": 0.985288,
+        "total": 3.129463
+      },
+      "calibrated_probabilities": {
+        "home_win": 0.600055,
+        "draw": 0.249612,
+        "away_win": 0.150333,
+        "over": {
+          "2.5": 0.588898,
+          "3.5": 0.38012
+        },
+        "under": {
+          "2.5": 0.411102,
+          "3.5": 0.61988
+        },
+        "btts_yes": 0.565914,
+        "btts_no": 0.434086
+      },
+      "side_decision": {
+        "market": "one_x_two",
+        "leader": "home_win",
+        "leader_probability": 0.600055,
+        "leader_gap": 0.350443,
+        "call": "home_win",
+        "tier": "strong",
+        "reason": "strong_probability_with_foundation_alignment",
+        "evidence": {
+          "base_leader": "home_win",
+          "contextual_leader": "home_win",
+          "calibrated_leader": "home_win",
+          "leaders_aligned": true,
+          "foundation_support": {
+            "club_form": true,
+            "player_quality_lineup": true
+          },
+          "foundation_aligned": true,
+          "context_verdict": "baseline_reinforced",
+          "lineup_reliability": 1.0,
+          "draw_zone": false
+        },
+        "decision_boundaries": {
+          "player_alpha_changed": false,
+          "base_60_30_10_changed": false,
+          "capital_deployment_ready": false
+        }
+      },
+      "total_decision": {
+        "market": "over_under_2_5",
+        "over_probability": 0.588898,
+        "call": "over_2_5",
+        "call_probability": 0.588898,
+        "reason": "over_probability_clears_gate",
+        "decision_boundaries": {
+          "goal_environment_calibration_applied": true,
+          "capital_deployment_ready": false
+        }
+      },
+      "final_call_eligible": false
+    },
+    {
+      "match_id": 5795569,
+      "fixture": "Chelsea vs Aston Villa",
+      "kickoff_utc": "2026-12-21T20:00:00Z",
+      "home_team": "Chelsea",
+      "away_team": "Aston Villa",
+      "calibrated_predicted_xg": {
+        "home": 1.716655,
+        "away": 1.343357,
+        "total": 3.060012
+      },
+      "calibrated_probabilities": {
+        "home_win": 0.430191,
+        "draw": 0.290259,
+        "away_win": 0.27955,
+        "over": {
+          "2.5": 0.574242,
+          "3.5": 0.36635
+        },
+        "under": {
+          "2.5": 0.425758,
+          "3.5": 0.63365
+        },
+        "btts_yes": 0.622429,
+        "btts_no": 0.377571
+      },
+      "side_decision": {
+        "market": "one_x_two",
+        "leader": "home_win",
+        "leader_probability": 0.430191,
+        "leader_gap": 0.139932,
+        "call": "pass",
+        "tier": "pass",
+        "reason": "leader_below_45_percent",
+        "evidence": {
+          "base_leader": "home_win",
+          "contextual_leader": "home_win",
+          "calibrated_leader": "home_win",
+          "leaders_aligned": true,
+          "foundation_support": {
+            "club_form": true,
+            "player_quality_lineup": true
+          },
+          "foundation_aligned": true,
+          "context_verdict": "no_clear_contextual_edge",
+          "lineup_reliability": 0.5,
+          "draw_zone": false
+        },
+        "decision_boundaries": {
+          "player_alpha_changed": false,
+          "base_60_30_10_changed": false,
+          "capital_deployment_ready": false
+        }
+      },
+      "total_decision": {
+        "market": "over_under_2_5",
+        "over_probability": 0.574242,
+        "call": "pass",
+        "call_probability": 0.574242,
+        "reason": "inside_totals_pass_band",
+        "decision_boundaries": {
+          "goal_environment_calibration_applied": true,
+          "capital_deployment_ready": false
+        }
+      },
+      "final_call_eligible": false
+    }
+  ],
+  "summary": {
+    "side_calls": 3,
+    "side_passes": 7,
+    "totals_calls": 1,
+    "totals_passes": 9,
+    "capital_deployment_ready": false
+  },
+  "provenance": {
+    "artifacts/current_matchweek/2026-12-16-mw16-provisional/predictions.jsonl": "b1e058f638b9b6f7f74cfe2399305b78116bc3eb126a4dd4d45f72a73c9dc8ed",
+    "artifacts/contextual_interaction/2026-12-16-mw16-provisional/predictions.jsonl": "a4e694234858b56465528f2b885b3118a94323530f511e3ead94ff9d402d2fa4",
+    "artifacts/prematch_load/2026-12-16-mw16/prematch-load.json": "29433b0306717312200cb6ce57615772491bf87224c07885a2f7a46a41908f46",
+    "artifacts/fixture_calibration/2026-12-07-mw14-settled/calibration.json": "3f0582bb038db6936ba17ce4dd2a0db7f05fde0bf2bc9b3f67c41eec614a8c5c",
+    "config/fixture-calibration-v1.json": "d5e818b4b29beb3200814cda4ec488ae31a6d3864e47304c6d7d7ea332a82f50",
+    "config/decision-policy-v1.json": "267e5ae41783e1e12373a47c639f3f4124476928fa8516c56708d9e9f4c4a2e1"
+  },
+  "locked_boundaries": {
+    "player_alpha_formulas_mutable": false,
+    "base_60_30_10_weights_mutable": false,
+    "frozen_predictions_mutable": false,
+    "automatic_capital_authorization_allowed": false
+  }
+}

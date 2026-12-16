@@ -347,7 +347,7 @@ class WebHolyGrailTests(unittest.TestCase):
         index_html = (ROOT / "web/public/index.html").read_text(encoding="utf-8")
         self.assertNotIn('data-route="methodology"', index_html)
         self.assertNotIn('data-route="holy-grail"', index_html)
-        self.assertIn('/app.js?v=0.22.10-ucl-forecast', index_html)
+        self.assertIn('/app.js?v=0.22.11-overall-record', index_html)
 
     def test_premier_league_nav_keeps_existing_predictions_url(self):
         expected = '<a data-route="predictions" href="/predictions/">Premier League</a>'
@@ -488,6 +488,10 @@ class WebHolyGrailTests(unittest.TestCase):
         if not settled:
             self.assertEqual(timeline["official"]["points"], [])
         simulation = timeline["simulation"]
+        self.assertEqual(simulation["starting_bankroll"], self.standardized["starting_bankroll"])
+        self.assertEqual(simulation["ending_bankroll"], self.standardized["ending_bankroll"])
+        self.assertAlmostEqual(simulation["starting_bankroll"] + simulation["current_pnl"],
+                               simulation["ending_bankroll"], places=5)
         self.assertEqual(simulation["settled_positions"], self.standardized["settled_positions"])
         self.assertEqual(simulation["pending_positions"], self.standardized["pending_positions"])
         self.assertAlmostEqual(simulation["current_pnl"], self.standardized["gross_pnl_units"])
@@ -614,6 +618,49 @@ class WebHolyGrailTests(unittest.TestCase):
                             datetime.fromisoformat(row["frozen_at"]),
                             datetime.fromisoformat(row["kickoff_utc"].replace("Z", "+00:00")),
                         )
+
+    def test_mw15_ledger_combines_official_finals_and_unchanged_replay_blockers(self):
+        slate = next(week for week in self.dashboard["forecasts"]["premier_league"]
+                     if week["round"] == 15)
+        replay, = self.dashboard["premier_league_audit"]["replays"]
+        self.assertEqual((slate["forecast_count"], slate["final_count"], slate["settled"]), (10, 10, 10))
+        self.assertEqual((replay["official_finals"], replay["displayed_official_finals"]), (9, 10))
+        self.assertEqual(replay["timestamped_decisions"], 0)
+        for row in slate["fixtures"]:
+            self.assertEqual(row["audit"]["result_status"], "official_final")
+            self.assertIsNotNone(row["audit"]["official_result"])
+        hull = next(row for row in slate["fixtures"] if row["match_id"] == 5795560)
+        self.assertEqual(hull["score"], "2–0")
+        flags = [call for row in slate["fixtures"] for call in row["audit"]["calls"].values()]
+        self.assertEqual(len(flags), 3)
+        self.assertTrue(all(call["status"] == "unverified" and not call["paper_entry"]
+                            and call["decision_at_utc"] is None for call in flags))
+        self.assertFalse(self.dashboard["premier_league_audit"]["prospective_locked"])
+
+    def test_overall_record_counts_frozen_directions_not_selective_calls(self):
+        record = self.dashboard["overall_forecast_record"]
+        totals = {"one_x_two": 0, "over_under_2_5": 0}
+        total_scored = 0
+        for competition, rounds in self.dashboard["forecasts"].items():
+            saved = [row for slate in rounds for row in slate["fixtures"] if row.get("frozen_at")]
+            graded = [row for row in saved if row["score"] is not None]
+            row = record["competitions"][competition]
+            self.assertEqual(row["forecast_count"], len(saved))
+            self.assertEqual(row["settled"], len(graded))
+            self.assertEqual(row["rounds"], sorted(s["round"] for s in rounds if s["forecast_count"]))
+            by_market = {
+                "one_x_two": sum(r["side_leader"] == r["actual_side"] for r in graded),
+                "over_under_2_5": sum((r["over_probability"] >= .5) == r["actual_over"] for r in graded),
+            }
+            for key, hits in by_market.items():
+                self.assertEqual(row["markets"][key]["hits"], hits)
+                self.assertEqual(row["markets"][key]["misses"], len(graded) - hits)
+                totals[key] += hits
+            total_scored += len(graded)
+        self.assertEqual(record["overall"]["settled"], total_scored)
+        for key, hits in totals.items():
+            self.assertEqual(record["overall"]["markets"][key]["hits"], hits)
+            self.assertAlmostEqual(record["overall"]["markets"][key]["hit_rate"], hits / total_scored, places=6)
 
     def test_ledger_rejects_a_forecast_frozen_at_kickoff(self):
         kickoff = "2026-11-29T16:00:00+00:00"

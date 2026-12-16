@@ -57,6 +57,9 @@ nine totals directions were right; all three selective calls happened to hit.
 The Arsenal win and the two Overs have named missing final-check/gate evidence
 and no decision timestamps. No verified close or Dot delivery is claimed.
 The replay is explicitly not in the prospective test or the entry journal.
+The review build also reads the base branch's later official league score
+packet for Hull–Spurs. The Ledger shows all ten official finals while
+preserving the original nine-final replay and its three unverified calls.
 
 ## Next live slate, after review
 
