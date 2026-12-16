@@ -1,0 +1,522 @@
+{
+  "report_version": "clubalpha_contextual_next_round_2026_08_26_v1",
+  "generated_at_utc": "2026-12-16T13:13:08.633028+00:00",
+  "status": "shadow_sensitivity_not_validated",
+  "fixtures": 10,
+  "source_provenance": {
+    "baseline": {
+      "filename": "predictions.jsonl",
+      "sha256": "b1e058f638b9b6f7f74cfe2399305b78116bc3eb126a4dd4d45f72a73c9dc8ed"
+    },
+    "style_snapshot": {
+      "filename": "style-matchups.json",
+      "sha256": "fec51fd162de2bb4fbc07b892c6f155a23ed605ee2257dba01b83514ca3dbb54"
+    },
+    "config": {
+      "filename": "contextual-interaction-v1.json",
+      "sha256": "159888c285f53d7b29d9b9ebb4d0caf1ea593f899f61f971ec2dc9b716dbd924"
+    },
+    "competition": "Premier League",
+    "fixture_schedule_verified_against": "FotMob normalized competition schedule"
+  },
+  "method": {
+    "base_model_unchanged": true,
+    "archetype_labels_used_in_math": false,
+    "directional": true,
+    "continuous": true,
+    "reliability_shrunk": true,
+    "link": "contextual_xg = base_xg * exp(bounded_context_signal * reliability * maximum_log_sensitivity)",
+    "maximum_absolute_log_xg_adjustment": 0.1,
+    "simulations_per_fixture": 50000,
+    "same_deterministic_seed_as_baseline": true,
+    "common_random_numbers_with_baseline": false,
+    "probability_deltas_are_unpaired_monte_carlo_comparisons": true
+  },
+  "fixtures_summary": [
+    {
+      "match_id": 5795567,
+      "kickoff_utc": "2026-12-19T12:30:00Z",
+      "fixture": "Brentford vs Newcastle United",
+      "home_archetype": "Direct / wide / set-piece",
+      "away_archetype": "Direct / wide / set-piece",
+      "base_xg": {
+        "home": 1.695918,
+        "away": 1.202579,
+        "total": 2.898497
+      },
+      "contextual_xg": {
+        "home": 1.703675,
+        "away": 1.20208,
+        "total": 2.905755
+      },
+      "base_1x2": {
+        "home_win": 0.49154,
+        "draw": 0.24012,
+        "away_win": 0.26834
+      },
+      "contextual_1x2": {
+        "home_win": 0.49356,
+        "draw": 0.24006,
+        "away_win": 0.26638
+      },
+      "probability_change_percentage_points": {
+        "home_win": 0.202,
+        "draw": -0.006,
+        "away_win": -0.196,
+        "btts_yes": 0.074
+      },
+      "home_preferred_route": "Set pieces",
+      "away_preferred_route": "Box pressure",
+      "home_context_reliability": 0.648045,
+      "away_context_reliability": 0.614803,
+      "base_favorite_side": "home",
+      "base_favorite": "Brentford",
+      "favorite_probability_delta": 0.00202,
+      "verdict": "baseline_supported",
+      "goal_environment": "neutral",
+      "quality_flags": [
+        "context_coefficient_not_learned_from_residuals",
+        "context_shadow_sensitivity_only",
+        "projected_xi_alpha_provisional"
+      ]
+    },
+    {
+      "match_id": 5795565,
+      "kickoff_utc": "2026-12-19T15:00:00Z",
+      "fixture": "AFC Bournemouth vs Coventry City",
+      "home_archetype": "High-intensity direct",
+      "away_archetype": "Direct / wide / set-piece",
+      "base_xg": {
+        "home": 2.053272,
+        "away": 1.010719,
+        "total": 3.06399
+      },
+      "contextual_xg": {
+        "home": 2.07392,
+        "away": 0.984655,
+        "total": 3.058574
+      },
+      "base_1x2": {
+        "home_win": 0.61218,
+        "draw": 0.20766,
+        "away_win": 0.18016
+      },
+      "contextual_1x2": {
+        "home_win": 0.62268,
+        "draw": 0.20602,
+        "away_win": 0.1713
+      },
+      "probability_change_percentage_points": {
+        "home_win": 1.05,
+        "draw": -0.164,
+        "away_win": -0.886,
+        "btts_yes": -0.546
+      },
+      "home_preferred_route": "Box pressure",
+      "away_preferred_route": "Box pressure",
+      "home_context_reliability": 0.32131,
+      "away_context_reliability": 0.430533,
+      "base_favorite_side": "home",
+      "base_favorite": "AFC Bournemouth",
+      "favorite_probability_delta": 0.0105,
+      "verdict": "baseline_reinforced",
+      "goal_environment": "neutral",
+      "quality_flags": [
+        "context_coefficient_not_learned_from_residuals",
+        "context_shadow_sensitivity_only",
+        "pressing_evidence_missing",
+        "projected_xi_alpha_provisional"
+      ]
+    },
+    {
+      "match_id": 5795570,
+      "kickoff_utc": "2026-12-19T15:00:00Z",
+      "fixture": "Leeds United vs Fulham",
+      "home_archetype": "High-intensity direct",
+      "away_archetype": "Adaptive hybrid",
+      "base_xg": {
+        "home": 1.551935,
+        "away": 1.079617,
+        "total": 2.631552
+      },
+      "contextual_xg": {
+        "home": 1.552495,
+        "away": 1.058235,
+        "total": 2.61073
+      },
+      "base_1x2": {
+        "home_win": 0.47974,
+        "draw": 0.2567,
+        "away_win": 0.26356
+      },
+      "contextual_1x2": {
+        "home_win": 0.48456,
+        "draw": 0.2574,
+        "away_win": 0.25804
+      },
+      "probability_change_percentage_points": {
+        "home_win": 0.482,
+        "draw": 0.07,
+        "away_win": -0.552,
+        "btts_yes": -0.368
+      },
+      "home_preferred_route": "Set pieces",
+      "away_preferred_route": "Box pressure",
+      "home_context_reliability": 0.350048,
+      "away_context_reliability": 0.386527,
+      "base_favorite_side": "home",
+      "base_favorite": "Leeds United",
+      "favorite_probability_delta": 0.00482,
+      "verdict": "baseline_supported",
+      "goal_environment": "neutral",
+      "quality_flags": [
+        "context_coefficient_not_learned_from_residuals",
+        "context_shadow_sensitivity_only",
+        "projected_xi_alpha_provisional"
+      ]
+    },
+    {
+      "match_id": 5795572,
+      "kickoff_utc": "2026-12-19T15:00:00Z",
+      "fixture": "Manchester City vs Hull City",
+      "home_archetype": "Territorial controller",
+      "away_archetype": "Direct / wide / set-piece",
+      "base_xg": {
+        "home": 2.08991,
+        "away": 0.996374,
+        "total": 3.086284
+      },
+      "contextual_xg": {
+        "home": 2.136812,
+        "away": 0.976743,
+        "total": 3.113555
+      },
+      "base_1x2": {
+        "home_win": 0.62722,
+        "draw": 0.20166,
+        "away_win": 0.17112
+      },
+      "contextual_1x2": {
+        "home_win": 0.64164,
+        "draw": 0.19606,
+        "away_win": 0.1623
+      },
+      "probability_change_percentage_points": {
+        "home_win": 1.442,
+        "draw": -0.56,
+        "away_win": -0.882,
+        "btts_yes": -0.248
+      },
+      "home_preferred_route": "Box pressure",
+      "away_preferred_route": "Wide delivery",
+      "home_context_reliability": 0.352226,
+      "away_context_reliability": 0.417462,
+      "base_favorite_side": "home",
+      "base_favorite": "Manchester City",
+      "favorite_probability_delta": 0.01442,
+      "verdict": "baseline_reinforced",
+      "goal_environment": "neutral",
+      "quality_flags": [
+        "context_coefficient_not_learned_from_residuals",
+        "context_shadow_sensitivity_only",
+        "pressing_evidence_missing",
+        "projected_xi_alpha_provisional"
+      ]
+    },
+    {
+      "match_id": 5795571,
+      "kickoff_utc": "2026-12-19T17:30:00Z",
+      "fixture": "Liverpool vs Tottenham Hotspur",
+      "home_archetype": "Territorial controller",
+      "away_archetype": "Developing possession",
+      "base_xg": {
+        "home": 1.541576,
+        "away": 1.155239,
+        "total": 2.696815
+      },
+      "contextual_xg": {
+        "home": 1.570337,
+        "away": 1.15457,
+        "total": 2.724907
+      },
+      "base_1x2": {
+        "home_win": 0.46202,
+        "draw": 0.25294,
+        "away_win": 0.28504
+      },
+      "contextual_1x2": {
+        "home_win": 0.46894,
+        "draw": 0.25038,
+        "away_win": 0.28068
+      },
+      "probability_change_percentage_points": {
+        "home_win": 0.692,
+        "draw": -0.256,
+        "away_win": -0.436,
+        "btts_yes": 0.476
+      },
+      "home_preferred_route": "Box pressure",
+      "away_preferred_route": "Box pressure",
+      "home_context_reliability": 0.448877,
+      "away_context_reliability": 0.443943,
+      "base_favorite_side": "home",
+      "base_favorite": "Liverpool",
+      "favorite_probability_delta": 0.00692,
+      "verdict": "baseline_supported",
+      "goal_environment": "neutral",
+      "quality_flags": [
+        "context_coefficient_not_learned_from_residuals",
+        "context_shadow_sensitivity_only",
+        "projected_xi_alpha_provisional"
+      ]
+    },
+    {
+      "match_id": 5795568,
+      "kickoff_utc": "2026-12-20T14:00:00Z",
+      "fixture": "Brighton & Hove Albion vs Ipswich Town",
+      "home_archetype": "Territorial controller",
+      "away_archetype": "Promoted / forming",
+      "base_xg": {
+        "home": 2.088226,
+        "away": 1.004618,
+        "total": 3.092844
+      },
+      "contextual_xg": {
+        "home": 2.105065,
+        "away": 0.983861,
+        "total": 3.088926
+      },
+      "base_1x2": {
+        "home_win": 0.62328,
+        "draw": 0.20104,
+        "away_win": 0.17568
+      },
+      "contextual_1x2": {
+        "home_win": 0.63038,
+        "draw": 0.20114,
+        "away_win": 0.16848
+      },
+      "probability_change_percentage_points": {
+        "home_win": 0.71,
+        "draw": 0.01,
+        "away_win": -0.72,
+        "btts_yes": -0.472
+      },
+      "home_preferred_route": "Box pressure",
+      "away_preferred_route": "Box pressure",
+      "home_context_reliability": 0.216549,
+      "away_context_reliability": 0.361244,
+      "base_favorite_side": "home",
+      "base_favorite": "Brighton & Hove Albion",
+      "favorite_probability_delta": 0.0071,
+      "verdict": "baseline_supported",
+      "goal_environment": "neutral",
+      "quality_flags": [
+        "context_coefficient_not_learned_from_residuals",
+        "context_shadow_sensitivity_only",
+        "pressing_evidence_missing",
+        "projected_xi_alpha_provisional"
+      ]
+    },
+    {
+      "match_id": 5795573,
+      "kickoff_utc": "2026-12-20T14:00:00Z",
+      "fixture": "Nottingham Forest vs Everton",
+      "home_archetype": "Direct / wide / set-piece",
+      "away_archetype": "Adaptive hybrid",
+      "base_xg": {
+        "home": 1.520419,
+        "away": 1.238573,
+        "total": 2.758992
+      },
+      "contextual_xg": {
+        "home": 1.516972,
+        "away": 1.236855,
+        "total": 2.753827
+      },
+      "base_1x2": {
+        "home_win": 0.43742,
+        "draw": 0.2532,
+        "away_win": 0.30938
+      },
+      "contextual_1x2": {
+        "home_win": 0.43682,
+        "draw": 0.25402,
+        "away_win": 0.30916
+      },
+      "probability_change_percentage_points": {
+        "home_win": -0.06,
+        "draw": 0.082,
+        "away_win": -0.022,
+        "btts_yes": -0.064
+      },
+      "home_preferred_route": "Set pieces",
+      "away_preferred_route": "Set pieces",
+      "home_context_reliability": 0.60381,
+      "away_context_reliability": 0.616802,
+      "base_favorite_side": "home",
+      "base_favorite": "Nottingham Forest",
+      "favorite_probability_delta": -0.0006,
+      "verdict": "no_clear_contextual_edge",
+      "goal_environment": "neutral",
+      "quality_flags": [
+        "context_coefficient_not_learned_from_residuals",
+        "context_shadow_sensitivity_only",
+        "projected_xi_alpha_provisional"
+      ]
+    },
+    {
+      "match_id": 5795574,
+      "kickoff_utc": "2026-12-20T14:00:00Z",
+      "fixture": "Sunderland vs Crystal Palace",
+      "home_archetype": "Direct / wide / set-piece",
+      "away_archetype": "Direct / wide / set-piece",
+      "base_xg": {
+        "home": 1.690096,
+        "away": 1.300058,
+        "total": 2.990155
+      },
+      "contextual_xg": {
+        "home": 1.676606,
+        "away": 1.292225,
+        "total": 2.968831
+      },
+      "base_1x2": {
+        "home_win": 0.46796,
+        "draw": 0.23396,
+        "away_win": 0.29808
+      },
+      "contextual_1x2": {
+        "home_win": 0.4675,
+        "draw": 0.23556,
+        "away_win": 0.29694
+      },
+      "probability_change_percentage_points": {
+        "home_win": -0.046,
+        "draw": 0.16,
+        "away_win": -0.114,
+        "btts_yes": -0.3
+      },
+      "home_preferred_route": "Set pieces",
+      "away_preferred_route": "Set pieces",
+      "home_context_reliability": 0.530256,
+      "away_context_reliability": 0.54345,
+      "base_favorite_side": "home",
+      "base_favorite": "Sunderland",
+      "favorite_probability_delta": -0.00046,
+      "verdict": "no_clear_contextual_edge",
+      "goal_environment": "neutral",
+      "quality_flags": [
+        "context_coefficient_not_learned_from_residuals",
+        "context_shadow_sensitivity_only",
+        "projected_xi_alpha_provisional"
+      ]
+    },
+    {
+      "match_id": 5795566,
+      "kickoff_utc": "2026-12-20T16:30:00Z",
+      "fixture": "Arsenal vs Manchester United",
+      "home_archetype": "Territorial controller",
+      "away_archetype": "Developing possession",
+      "base_xg": {
+        "home": 1.926054,
+        "away": 1.12768,
+        "total": 3.053734
+      },
+      "contextual_xg": {
+        "home": 1.990673,
+        "away": 1.099079,
+        "total": 3.089752
+      },
+      "base_1x2": {
+        "home_win": 0.56056,
+        "draw": 0.21854,
+        "away_win": 0.2209
+      },
+      "contextual_1x2": {
+        "home_win": 0.58282,
+        "draw": 0.21236,
+        "away_win": 0.20482
+      },
+      "probability_change_percentage_points": {
+        "home_win": 2.226,
+        "draw": -0.618,
+        "away_win": -1.608,
+        "btts_yes": -0.004
+      },
+      "home_preferred_route": "Box pressure",
+      "away_preferred_route": "Box pressure",
+      "home_context_reliability": 0.667842,
+      "away_context_reliability": 0.754798,
+      "base_favorite_side": "home",
+      "base_favorite": "Arsenal",
+      "favorite_probability_delta": 0.02226,
+      "verdict": "baseline_reinforced",
+      "goal_environment": "expansive",
+      "quality_flags": [
+        "context_coefficient_not_learned_from_residuals",
+        "context_shadow_sensitivity_only"
+      ]
+    },
+    {
+      "match_id": 5795569,
+      "kickoff_utc": "2026-12-21T20:00:00Z",
+      "fixture": "Chelsea vs Aston Villa",
+      "home_archetype": "Developing possession",
+      "away_archetype": "Developing possession",
+      "base_xg": {
+        "home": 1.767053,
+        "away": 1.364954,
+        "total": 3.132007
+      },
+      "contextual_xg": {
+        "home": 1.761377,
+        "away": 1.3559,
+        "total": 3.117277
+      },
+      "base_1x2": {
+        "home_win": 0.47374,
+        "draw": 0.23316,
+        "away_win": 0.2931
+      },
+      "contextual_1x2": {
+        "home_win": 0.47274,
+        "draw": 0.234,
+        "away_win": 0.29326
+      },
+      "probability_change_percentage_points": {
+        "home_win": -0.1,
+        "draw": 0.084,
+        "away_win": 0.016,
+        "btts_yes": -0.298
+      },
+      "home_preferred_route": "Box pressure",
+      "away_preferred_route": "Set pieces",
+      "home_context_reliability": 0.366996,
+      "away_context_reliability": 0.378785,
+      "base_favorite_side": "home",
+      "base_favorite": "Chelsea",
+      "favorite_probability_delta": -0.001,
+      "verdict": "no_clear_contextual_edge",
+      "goal_environment": "neutral",
+      "quality_flags": [
+        "context_coefficient_not_learned_from_residuals",
+        "context_shadow_sensitivity_only",
+        "projected_xi_alpha_provisional"
+      ]
+    }
+  ],
+  "decision_boundaries": {
+    "archetype_label_used_in_math": false,
+    "base_60_30_10_modified": false,
+    "coefficient_learned_from_residuals": false,
+    "probability_validated": false,
+    "market_ready": false,
+    "capital_deployment_ready": false
+  },
+  "quality_flags": [
+    "first_live_contextual_shadow",
+    "context_coefficient_not_learned_from_residuals",
+    "do_not_use_for_capital_deployment"
+  ]
+}
