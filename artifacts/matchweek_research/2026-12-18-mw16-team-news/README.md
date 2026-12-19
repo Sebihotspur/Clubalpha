@@ -37,3 +37,19 @@ No new xG, minutes, official lineups or provider permissions were established.
 Use individual official team sheets and the existing pre-kickoff procedure,
 retaining actual observation timestamps. No changes to the engine, paper
 ledger, published probabilities, gates, alerts or prospective test.
+
+## Evening observation (22:16 UTC)
+
+The [league-hosted Dec. 18 predicted-XI article](https://www.premierleague.com/en/news/4797197/predicted-line-ups-for-premier-league-teams-in-matchweek-16)
+is an editorial projection, not the official matchday lineups. It reports:
+
+- Brentford–Newcastle: Ajer and Dedić are available again; Willock and
+  Elanga are training. Starting roles remain unknown.
+- Bournemouth–Coventry: potential tactical changes from both coaches,
+  especially after Coventry's heavy MW15 defeat. Recheck formation and
+  attacking personnel rather than assume the projected shape persists.
+- Arsenal–United: the extent of Cunha, Martínez and De Ligt's availability
+  remains uncertain. Reassess at the existing confirmed-XI review.
+
+No confirmed-XI observation or new forecast is inferred from this article.
+The Saturday kickoff schedule and previously frozen calls are unchanged.
