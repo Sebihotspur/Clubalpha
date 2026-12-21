@@ -154,3 +154,30 @@ Unapproved counterfactuals: raw-price diagnostics settled 1–1 for
 **+0.222222u**, and the discretionary review queue settled 1–0 for
 **+0.470588u**. The forecast-only record was 1/4 on 1X2 and 4/4 on totals.
 None of these results authorizes an entry or a change to the sizing rules.
+
+## Matchweek 16 — December 21 weekend reconciliation
+
+The nine individually verified club finals match the league fixture list and
+provisional scores. All nine join the Dec. 16 immutable forecast and both
+saved early exchange snapshots. Chelsea–Villa remains pending in this
+capture. The new score stream is separate from model training.
+
+There is no recorded MW16 official paper entry: season official P&L remains
+**+0.195439u gross**. The market gate and blank discretionary queue were
+replayed after the results solely from frozen inputs, not recorded as
+prematch review or approval evidence. Neither qualified an official entry;
+in particular, Arsenal's expired review was not reconstructed.
+
+The separately locked bankroll simulation appended three exposures at the
+cheapest saved executable asks, all Polymarket: Liverpool–Spurs Under 2.5
+at 42¢ lost $954.63; Sunderland win at 41¢ lost $445.67; Sunderland–Palace
+Over 2.5 at 48¢ won $574.95. The two Sunderland stakes were limited by
+saved depth, below the frozen 1% cap. MW16 change **−$825.35 gross**,
+bringing the balance to **$94,637.24** before fees and slippage. The earlier
+reconstructed simulation remains disclosed and unchanged; no position
+awaits settlement in this simulation capture.
+
+Unapproved counterfactuals only: the raw-price book settled 1/3 for
+**−0.916667u**, and the structural discretionary queue settled 4/6 for
+**−0.062435u**, with one candidate pending. The model-only record is
+6/9 sides and 5/9 totals. No actual entry or change in model/sizing follows.
