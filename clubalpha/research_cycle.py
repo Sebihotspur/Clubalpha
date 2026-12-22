@@ -213,15 +213,20 @@ def normalize_cycle_data(
 
 
 def load_registered_cycle(root: Path, cycle: dict[str, Any]) -> dict[str, Any]:
+    from clubalpha.forecast_boundary import require_operational_artifact
     prediction_format = str(cycle.get("prediction_format") or "contextual")
     archive_value = cycle.get("archive") or cycle.get("contextual_archive")
     if not archive_value:
         raise ValueError("research cycle has no archive")
     archive = root / str(archive_value)
+    predictions_path = archive / "predictions.jsonl"
+    base_path = root / cycle["base_predictions"]
+    predictions = require_operational_artifact(predictions_path, load_jsonl(predictions_path), boundary="registered cycle")
+    base = require_operational_artifact(base_path, load_jsonl(base_path), boundary="registered cycle baseline")
     normalized = normalize_cycle_data(
-        load_jsonl(archive / "predictions.jsonl"),
+        predictions,
         load_jsonl(archive / "results.jsonl"),
-        load_jsonl(root / cycle["base_predictions"]),
+        base,
         load_json(root / cycle["lineup_snapshot"]),
         prediction_format=prediction_format,
     )

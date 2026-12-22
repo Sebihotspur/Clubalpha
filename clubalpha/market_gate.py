@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from datetime import datetime
 from typing import Any
+from clubalpha.forecast_boundary import require_operational
 
 
 VERSION = "clubalpha_market_gate_v1"
@@ -372,6 +373,7 @@ def build_market_gate(
     config: dict[str, Any],
     discretionary_overlay: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
+    require_operational(decisions, boundary="market gate")
     validate_config(config)
     snapshots = snapshot_index(market_snapshots)
     source_captures = {

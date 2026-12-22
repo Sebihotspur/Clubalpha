@@ -11,6 +11,7 @@ from urllib.parse import urlparse
 from zoneinfo import ZoneInfo
 
 from clubalpha.research_cycle import load_registered_cycle
+from clubalpha.forecast_boundary import require_operational_artifact
 
 LEDGER_MARKETS = ("one_x_two", "over_under_2_5")
 SIDES = ("home_win", "draw", "away_win")
@@ -19,7 +20,7 @@ MATCH_DAY_ZONE = ZoneInfo("America/New_York")
 
 
 def read_json(path):
-    return json.loads(path.read_text(encoding="utf-8"))
+    return require_operational_artifact(path, json.loads(path.read_text(encoding="utf-8")), boundary="dashboard source")
 
 
 def timestamp(value):

@@ -10,6 +10,8 @@ from __future__ import annotations
 
 from typing import Any
 
+from clubalpha.forecast_boundary import require_operational
+
 
 POLICY_VERSION = "clubalpha_decision_policy_v1"
 OUTCOMES = ("home_win", "draw", "away_win")
@@ -80,6 +82,7 @@ def evaluate_side(
 ) -> dict[str, Any]:
     """Return a selective 1X2 call with an auditable refusal reason."""
 
+    require_operational([baseline, contextual, calibrated], boundary="side decision")
     validate_policy(config)
     side = config["side"]
     probabilities = calibrated["probabilities"]
@@ -171,6 +174,7 @@ def evaluate_total(
 ) -> dict[str, Any]:
     """Apply the explicit O/U 2.5 pass band to calibrated probabilities."""
 
+    require_operational(calibrated, boundary="total decision")
     validate_policy(config)
     over = float(calibrated["probabilities"]["over"]["2.5"])
     totals = config["totals"]

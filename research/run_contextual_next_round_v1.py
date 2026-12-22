@@ -17,6 +17,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from clubalpha.contextual_interaction import contextualize_prediction  # noqa: E402
+from clubalpha.forecast_boundary import artifact_has_restriction, inherit_restriction  # noqa: E402
 
 
 def load_json(path: Path) -> Any:
@@ -33,6 +34,15 @@ def load_jsonl(path: Path) -> list[dict[str, Any]]:
 
 def sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def source_receipt(path: Path) -> dict[str, str]:
+    resolved = path.resolve()
+    try:
+        name = str(resolved.relative_to(ROOT.resolve()))
+    except ValueError:
+        name = str(resolved)
+    return {"path": name, "sha256": sha256(path)}
 
 
 def write_json(path: Path, value: Any) -> None:
@@ -83,12 +93,18 @@ def main() -> int:
         raise FileExistsError(
             f"refusing to overwrite contextual archive: {args.output_dir}"
         )
+    sources = {"baseline_predictions": source_receipt(args.baseline),
+               "style_matchup": source_receipt(args.style_snapshot),
+               "contextual_config": source_receipt(args.config)}
     baseline = load_jsonl(args.baseline)
+    restricted = artifact_has_restriction(args.baseline, baseline)
     style_snapshot = load_json(args.style_snapshot)
     config = load_json(args.config)
     style_by_team = {row["team"]: row for row in style_snapshot["teams"]}
     outputs = []
     for row in baseline:
+        if restricted:
+            inherit_restriction(row, {"research_only": True})
         fixture = row["fixture"]
         home = style_by_team.get(fixture["home_team"])
         away = style_by_team.get(fixture["away_team"])
@@ -181,8 +197,18 @@ def main() -> int:
             "do_not_use_for_capital_deployment",
         ],
     }
+    inherit_restriction(report, outputs)
+    # Bind the same source bytes at the end of the transform, before writes.
+    if sources != {"baseline_predictions": source_receipt(args.baseline),
+                   "style_matchup": source_receipt(args.style_snapshot),
+                   "contextual_config": source_receipt(args.config)}:
+        raise ValueError("contextual_source_changed_during_build")
     write_jsonl(args.output_dir / "predictions.jsonl", outputs)
     write_json(args.output_dir / "report.json", report)
+    manifest = {"version": "clubalpha_contextual_source_manifest_v2", "generated_at_utc": report["generated_at_utc"],
+                "inputs": sources, "outputs": {"predictions": sha256(args.output_dir / "predictions.jsonl"),
+                "report": sha256(args.output_dir / "report.json")}}
+    write_json(args.output_dir / "manifest.json", inherit_restriction(manifest, outputs))
     print(
         json.dumps(
             {

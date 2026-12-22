@@ -4,7 +4,6 @@
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import sys
 from datetime import datetime, timezone
@@ -22,6 +21,7 @@ from clubalpha.decision_policy import (  # noqa: E402
     refresh_gate,
 )
 from clubalpha.fixture_calibration import calibrate_fixture_forecast  # noqa: E402
+from clubalpha.forecast_boundary import build_decision_provenance, require_operational_artifact  # noqa: E402
 
 
 def parse_args() -> argparse.Namespace:
@@ -59,35 +59,37 @@ def load_jsonl(path: Path) -> list[dict[str, Any]]:
     ]
 
 
-def sha256(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
-
-
-def display_path(path: Path) -> str:
-    try:
-        return str(path.resolve().relative_to(ROOT.resolve()))
-    except ValueError:
-        return str(path)
-
-
 def main() -> int:
     args = parse_args()
     if args.output.exists():
         raise FileExistsError(f"refusing to overwrite decision packet: {args.output}")
     baseline_rows = load_jsonl(args.baseline)
     contextual_rows = load_jsonl(args.contextual)
-    load = load_json(args.prematch_load)
-    calibration = load_json(args.calibration)
-    calibration_config = load_json(args.calibration_config)
-    decision_config = load_json(args.decision_config)
+    require_operational_artifact(args.baseline, baseline_rows, boundary="decision baseline")
+    require_operational_artifact(args.contextual, contextual_rows, boundary="decision contextual")
+    source_paths = {"baseline": args.baseline, "contextual": args.contextual, "prematch_load": args.prematch_load,
+                    "calibration": args.calibration, "calibration_config": args.calibration_config, "decision_config": args.decision_config}
+    provenance, verified_inputs = build_decision_provenance(ROOT, source_paths)
+    # Consume precisely the parsed bytes that the receipts verified.
+    baseline_rows, contextual_rows = verified_inputs["baseline"], verified_inputs["contextual"]
+    load = verified_inputs["prematch_load"]
+    calibration = verified_inputs["calibration"]
+    calibration_config = verified_inputs["calibration_config"]
+    decision_config = verified_inputs["decision_config"]
+    relative_output = args.output.absolute().relative_to(ROOT.resolve())
+    if args.output.absolute().resolve() != args.output.absolute() or len(relative_output.parts) != 4 or relative_output.parts[:2] != ("artifacts", "matchweek_research") or relative_output.name != "decisions.json":
+        raise ValueError("new_decision_packet_outside_verified_archive")
     baseline_by_id = {
         int(row["fixture"]["match_id"]): row for row in baseline_rows
     }
     contextual_by_id = {
         int(row["fixture"]["match_id"]): row for row in contextual_rows
     }
-    if set(baseline_by_id) != set(contextual_by_id) or len(baseline_by_id) != 10:
+    if len(baseline_rows) != 10 or len(contextual_rows) != 10 or set(baseline_by_id) != set(contextual_by_id) or len(baseline_by_id) != 10:
         raise ValueError("baseline and contextual slates must reconcile to ten fixtures")
+    if any(any(baseline_by_id[mid]["fixture"][key] != contextual_by_id[mid]["fixture"][key]
+               for key in ("home_team", "away_team", "kickoff_utc")) for mid in baseline_by_id):
+        raise ValueError("decision baseline and contextual fixture identity mismatch")
     if any(int(row["fixture"]["round"]) != args.round for row in baseline_rows):
         raise ValueError("decision packet contains a different matchweek round")
     if any(str(row.get("as_of")) != args.as_of for row in baseline_rows):
@@ -164,19 +166,11 @@ def main() -> int:
             ),
             "capital_deployment_ready": False,
         },
-        "provenance": {
-            display_path(path): sha256(path)
-            for path in (
-                args.baseline,
-                args.contextual,
-                args.prematch_load,
-                args.calibration,
-                args.calibration_config,
-                args.decision_config,
-            )
-        },
+        **provenance,
         "locked_boundaries": decision_config["locked_boundaries"],
     }
+    if build_decision_provenance(ROOT, source_paths)[0] != provenance:
+        raise ValueError("decision_source_changed_during_build")
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(
         json.dumps(payload, ensure_ascii=False, indent=2) + "\n",

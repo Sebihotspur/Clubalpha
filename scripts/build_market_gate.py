@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from clubalpha.market_gate import build_market_gate  # noqa: E402
+from clubalpha.forecast_boundary import require_operational_artifact  # noqa: E402
 
 
 def load_json(path: Path) -> Any:
@@ -30,7 +31,7 @@ def main() -> None:
     args = parser.parse_args()
 
     artifact = build_market_gate(
-        load_json(args.decisions),
+        require_operational_artifact(args.decisions, load_json(args.decisions), boundary="market decision source"),
         [load_json(args.polymarket), load_json(args.kalshi)],
         load_json(args.config),
         load_json(args.discretionary) if args.discretionary else None,

@@ -13,7 +13,7 @@ import argparse
 import hashlib
 import json
 import sys
-from datetime import date
+from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -23,6 +23,8 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from clubalpha.fixture_state import historical_residuals  # noqa: E402
+from clubalpha.club_form_refresh import utc, verify_form_manifest, verify_forecast_fixtures  # noqa: E402
+from clubalpha.forecast_boundary import inherit_restriction, require_operational  # noqa: E402
 from clubalpha.prediction_lab import build_prediction_slate  # noqa: E402
 
 
@@ -191,6 +193,13 @@ def parse_args() -> argparse.Namespace:
         type=Path,
         default=ROOT / "data/processed/club_form/club_form.jsonl",
     )
+    parser.add_argument("--cutoff-utc", help="Explicit cutoff for a refreshed PL forecast")
+    parser.add_argument("--form-refresh-manifest", type=Path,
+                        help="Dated refresh manifest matching --club-form; required for new PL forecasts")
+    parser.add_argument("--research-form-refresh", action="store_true",
+                        help="Allow a completed research-only refresh; never a paper forecast")
+    parser.add_argument("--replay-manifest", type=Path,
+                        help="Reproduce a previously frozen slate exactly using all its original input hashes")
     parser.add_argument(
         "--projected-xi-alpha",
         "--premier-league-alpha",
@@ -250,6 +259,38 @@ def main() -> int:
     if args.output_dir.exists() and any(args.output_dir.iterdir()):
         raise FileExistsError(f"refusing to overwrite dated slate: {args.output_dir}")
     as_of = date.fromisoformat(args.as_of)
+    input_paths = {
+        "fixtures": args.fixtures, "club_form": args.club_form,
+        "projected_xi_alpha": args.projected_xi_alpha,
+        "historical_fixtures": args.historical_fixtures, "scored_history": args.scored_history,
+        "component_scales": args.component_scales, "goal_model": args.goal_model,
+        "prediction_config": args.prediction_config, "fixture_config": args.fixture_config,
+        "historical_config": args.historical_config,
+    }
+    if args.replay_manifest:
+        if args.form_refresh_manifest or args.cutoff_utc or args.research_form_refresh:
+            raise ValueError("choose a frozen replay or a refreshed form run, not both")
+        original = load_json(args.replay_manifest)
+        if (original.get("as_of") != args.as_of or original.get("round") != args.round
+                or set(original["inputs"]) != set(input_paths)
+                or any(original["inputs"][key]["sha256"] != sha256(path)
+                       for key, path in input_paths.items())):
+            raise ValueError("frozen_replay_input_mismatch")
+    elif args.source_scope == "premier_league_current":
+        if not args.form_refresh_manifest or not args.cutoff_utc:
+            raise ValueError("PL forecast requires a dated Club Form refresh and explicit UTC cutoff; legacy replay requires --replay-manifest")
+        cutoff = utc(args.cutoff_utc)
+        if cutoff.date() != as_of:
+            raise ValueError("form_cutoff_date_mismatch")
+        if cutoff > datetime.now(timezone.utc):
+            raise ValueError("form_cutoff_in_future")
+        form_manifest = load_json(args.form_refresh_manifest)
+        verify_form_manifest(args.club_form, form_manifest, cutoff,
+                             research_only=args.research_form_refresh)
+        if form_manifest.get("config_sha256") != sha256(ROOT / "config/club-form-v1.json"):
+            raise ValueError("form_config_mismatch")
+        if form_manifest.get("league_policy_sha256") != sha256(ROOT / "config/player-quality-clubalpha-v2.json"):
+            raise ValueError("form_league_policy_mismatch")
     fixtures = [
         row
         for row in load_jsonl(args.fixtures)
@@ -267,6 +308,14 @@ def main() -> int:
         )
 
     forms = {row["team"]: row for row in load_jsonl(args.club_form)}
+    if not args.research_form_refresh:
+        require_operational(list(forms.values()), boundary="baseline form input")
+    if args.source_scope == "premier_league_current" and not args.replay_manifest:
+        if any(row.get("as_of") != args.as_of for row in forms.values()):
+            raise ValueError("stale_form_row_date")
+        verify_forecast_fixtures(fixtures, form_manifest, cutoff)
+        if not args.research_form_refresh and any(utc(row["kickoff_utc"]) <= datetime.now(timezone.utc) for row in fixtures):
+            raise ValueError("forecast_fixture_already_kicked_off")
     alpha_report = load_json(args.projected_xi_alpha)
     if alpha_report.get("as_of") != args.as_of:
         raise ValueError("projected-XI Alpha snapshot date does not match slate date")
@@ -318,6 +367,9 @@ def main() -> int:
         goal_artifact,
         prediction_config,
     )
+    if args.research_form_refresh:
+        for row in predictions:
+            inherit_restriction(row, {"research_only": True})
     summary = []
     for row in predictions:
         probabilities = row["probabilities"]
@@ -348,7 +400,7 @@ def main() -> int:
         args.output_dir / "report.json",
         {
             "version": "clubalpha_current_matchweek_v1",
-            "status": "shadow_only",
+            "status": "research_only_form_refresh" if args.research_form_refresh else "shadow_only",
             "as_of": args.as_of,
             "competition": args.competition,
             "source_scope": args.source_scope,
@@ -366,24 +418,19 @@ def main() -> int:
             },
         },
     )
-    input_paths = {
-        "fixtures": args.fixtures,
-        "club_form": args.club_form,
-        "projected_xi_alpha": args.projected_xi_alpha,
-        "historical_fixtures": args.historical_fixtures,
-        "scored_history": args.scored_history,
-        "component_scales": args.component_scales,
-        "goal_model": args.goal_model,
-        "prediction_config": args.prediction_config,
-        "fixture_config": args.fixture_config,
-        "historical_config": args.historical_config,
-    }
+    refresh_metadata = {}
+    if args.form_refresh_manifest and args.source_scope == "premier_league_current":
+        refresh_metadata = {"form_refresh": {"path": display_path(args.form_refresh_manifest),
+                                             "sha256": sha256(args.form_refresh_manifest),
+                                             "cutoff_utc": cutoff.isoformat(),
+                                             "research_only": bool(form_manifest["research_only"] or args.research_form_refresh)}}
     write_json(
         args.output_dir / "manifest.json",
         {
             "version": "clubalpha_current_matchweek_manifest_v1",
             "as_of": args.as_of,
             "round": args.round,
+            **refresh_metadata,
             "inputs": {
                 key: {"path": display_path(path), "sha256": sha256(path)}
                 for key, path in input_paths.items()
@@ -394,6 +441,10 @@ def main() -> int:
             },
         },
     )
+    if args.replay_manifest:
+        for key, filename in (("predictions", "predictions.jsonl"), ("report", "report.json")):
+            if original.get("outputs", {}).get(key) != sha256(args.output_dir / filename):
+                raise ValueError(f"frozen_replay_output_mismatch: {key}")
     print(
         json.dumps(
             {

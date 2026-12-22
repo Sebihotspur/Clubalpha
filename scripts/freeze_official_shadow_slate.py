@@ -17,6 +17,7 @@ if str(ROOT) not in sys.path:
 
 from clubalpha.contextual_interaction import contextualize_prediction  # noqa: E402
 from clubalpha.fixture_calibration import calibrate_fixture_forecast  # noqa: E402
+from clubalpha.forecast_boundary import require_operational_artifact  # noqa: E402
 from clubalpha.official_shadow import (  # noqa: E402
     picked_team,
     score_results,
@@ -105,6 +106,7 @@ def build_predictions(config: dict[str, Any]) -> list[dict[str, Any]]:
     inputs = {key: ROOT / value for key, value in config["inputs"].items()}
     schedule = load_json(inputs["fixture_schedule"])
     base_rows = load_jsonl(inputs["base_predictions"])
+    require_operational_artifact(inputs["base_predictions"], base_rows, boundary="official freeze")
     style_snapshot = load_json(inputs["style_snapshot"])
     context_config = load_json(inputs["context_config"])
     research = load_json(inputs["research_checkpoint"])
