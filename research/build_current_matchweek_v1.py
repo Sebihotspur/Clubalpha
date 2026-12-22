@@ -24,6 +24,7 @@ if str(ROOT) not in sys.path:
 
 from clubalpha.fixture_state import historical_residuals  # noqa: E402
 from clubalpha.club_form_refresh import utc, verify_form_manifest, verify_forecast_fixtures  # noqa: E402
+from clubalpha.forecast_boundary import inherit_restriction, require_operational  # noqa: E402
 from clubalpha.prediction_lab import build_prediction_slate  # noqa: E402
 
 
@@ -307,6 +308,8 @@ def main() -> int:
         )
 
     forms = {row["team"]: row for row in load_jsonl(args.club_form)}
+    if not args.research_form_refresh:
+        require_operational(list(forms.values()), boundary="baseline form input")
     if args.source_scope == "premier_league_current" and not args.replay_manifest:
         if any(row.get("as_of") != args.as_of for row in forms.values()):
             raise ValueError("stale_form_row_date")
@@ -366,7 +369,7 @@ def main() -> int:
     )
     if args.research_form_refresh:
         for row in predictions:
-            row["quality_flags"] = sorted(set(row["quality_flags"] + ["research_only_form_refresh"]))
+            inherit_restriction(row, {"research_only": True})
     summary = []
     for row in predictions:
         probabilities = row["probabilities"]

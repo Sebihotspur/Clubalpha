@@ -24,8 +24,8 @@ from scripts.build_club_form import load_json, load_jsonl, write_json, write_jso
 def run(captures: dict, cutoff_text: str, output: Path, *, research_only: bool,
         permission_reference: str | None = None) -> dict:
     cutoff = utc(cutoff_text)
-    if not research_only and not permission_reference:
-        raise ValueError("source_permission_unverified: research-only or documented permission required")
+    if not research_only:
+        raise ValueError("fpl_core_source_permission_unverified: research-only required; a free-text reference cannot clear the hold")
     if output.exists() and any(output.iterdir()):
         raise FileExistsError(f"refusing to overwrite {output}")
     output.mkdir(parents=True, exist_ok=True)
@@ -101,6 +101,10 @@ def run(captures: dict, cutoff_text: str, output: Path, *, research_only: bool,
         # never score only newly added clubs or modify any form weights.
         scored, scales = score_match_observations(rows, cutoff.date(), config, league_policy=league_policy)
         forms, reference = build_club_forms(scored, teams, squads, grades, cutoff.date(), config)
+        # Persist the restriction at the row level, not just in a removable
+        # sidecar. This adapter cannot issue operational inputs while on hold.
+        for row in [*scored, *forms]:
+            row["research_only"] = True
         write_jsonl(output / "team_match_observations.jsonl", scored)
         write_jsonl(output / "club_form.jsonl", forms)
         audit.update({"complete": True, "form_version": config["version"],
@@ -125,7 +129,7 @@ def main() -> int:
     parser.add_argument("--cutoff-utc", required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--research-only", action="store_true")
-    parser.add_argument("--permission-reference", help="Documented reuse permission; never inferred from public access")
+    parser.add_argument("--permission-reference", help="Optional receipt for review only; does not clear the source hold")
     args = parser.parse_args()
     result = run(load_json(args.captures), args.cutoff_utc, args.output_dir,
                  research_only=args.research_only, permission_reference=args.permission_reference)

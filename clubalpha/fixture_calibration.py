@@ -13,6 +13,8 @@ from collections import Counter, defaultdict
 from datetime import date
 from typing import Any, Iterable
 
+from clubalpha.forecast_boundary import inherit_restriction
+
 
 CALIBRATION_VERSION = "clubalpha_fixture_calibration_v1"
 
@@ -483,7 +485,7 @@ def calibrate_fixture_forecast(
     leader = max(
         ("home_win", "draw", "away_win"), key=lambda key: probabilities[key]
     )
-    return {
+    output = {
         "calibration_version": CALIBRATION_VERSION,
         "status": "shadow_only",
         "fixture": dict(fixture),
@@ -535,3 +537,4 @@ def calibrate_fixture_forecast(
             )
         ),
     }
+    return inherit_restriction(output, prediction, artifact)

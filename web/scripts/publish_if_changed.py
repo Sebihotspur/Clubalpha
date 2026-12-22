@@ -13,6 +13,9 @@ from urllib.request import urlopen
 
 
 ROOT = Path(__file__).resolve().parents[2]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from clubalpha.forecast_boundary import require_operational_artifact
 PROJECT = "clubalpha-club-form-v1"
 PRODUCTION = f"https://{PROJECT}.vercel.app"
 PUBLIC_DATA = ("dashboard", "matchups")
@@ -34,10 +37,25 @@ def live_data(name):
 
 
 def local_data(source):
-    return {
-        name: json.loads((source / f"data/{name}.json").read_text())
-        for name in PUBLIC_DATA
-    }
+    data = {}
+    for name in PUBLIC_DATA:
+        path = source / f"data/{name}.json"
+        data[name] = require_operational_artifact(path, json.loads(path.read_text()), boundary="publisher")
+    return data
+
+
+def reject_research_public_files(source):
+    """Check all static JSON/JSONL, including the legacy site payload."""
+    for path in sorted(source.rglob("*")):
+        if path.is_symlink():
+            raise ValueError(f"refusing symbolic link in public payload: {path}")
+        if path.suffix == ".json" and path.is_file():
+            payload = json.loads(path.read_text(encoding="utf-8"))
+        elif path.suffix == ".jsonl" and path.is_file():
+            payload = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+        else:
+            continue
+        require_operational_artifact(path, payload, boundary="publisher")
 
 
 def run(*args, cwd=ROOT):
@@ -58,8 +76,10 @@ def main():
     if not args.vercel_cli.is_file() or not args.node.is_file():
         raise SystemExit("The configured Vercel CLI or Node binary is missing.")
 
-    run(sys.executable, "web/scripts/build_site_data.py")
     public = ROOT / "web/public"
+    reject_research_public_files(public)
+    run(sys.executable, "web/scripts/build_site_data.py")
+    reject_research_public_files(public)
     data = local_data(public)
     if all(material_data(name, data[name]) == material_data(name, live_data(name))
            for name in PUBLIC_DATA):
@@ -76,6 +96,7 @@ def main():
         (staging / ".vercel").mkdir()
         shutil.copy2(link, staging / ".vercel/project.json")
         shutil.copy2(ROOT / "vercel.json", staging / "vercel.json")
+        reject_research_public_files(staging / "web/public")
         expected = local_data(staging / "web/public")
         run(str(args.node), str(args.vercel_cli), "deploy", "--prod", "--yes", cwd=staging)
 

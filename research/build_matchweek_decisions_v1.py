@@ -22,6 +22,7 @@ from clubalpha.decision_policy import (  # noqa: E402
     refresh_gate,
 )
 from clubalpha.fixture_calibration import calibrate_fixture_forecast  # noqa: E402
+from clubalpha.forecast_boundary import require_operational_artifact  # noqa: E402
 
 
 def parse_args() -> argparse.Namespace:
@@ -76,6 +77,8 @@ def main() -> int:
         raise FileExistsError(f"refusing to overwrite decision packet: {args.output}")
     baseline_rows = load_jsonl(args.baseline)
     contextual_rows = load_jsonl(args.contextual)
+    require_operational_artifact(args.baseline, baseline_rows, boundary="decision baseline")
+    require_operational_artifact(args.contextual, contextual_rows, boundary="decision contextual")
     load = load_json(args.prematch_load)
     calibration = load_json(args.calibration)
     calibration_config = load_json(args.calibration_config)

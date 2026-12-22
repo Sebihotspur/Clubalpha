@@ -16,6 +16,7 @@ if str(ROOT) not in sys.path:
 
 from clubalpha.official_shadow import score_results, validate_predictions  # noqa: E402
 from clubalpha.round_robin_archive import validate_results  # noqa: E402
+from clubalpha.forecast_boundary import require_operational_artifact  # noqa: E402
 from web.scripts.dashboard_data import build_dashboard  # noqa: E402
 
 
@@ -134,15 +135,16 @@ PUBLIC_DIR = ROOT / "web/public"
 
 
 def load_json(path: Path):
-    return json.loads(path.read_text(encoding="utf-8"))
+    return require_operational_artifact(path, json.loads(path.read_text(encoding="utf-8")), boundary="site source")
 
 
 def load_jsonl(path: Path):
-    return [
+    rows = [
         json.loads(line)
         for line in path.read_text(encoding="utf-8").splitlines()
         if line.strip()
     ]
+    return require_operational_artifact(path, rows, boundary="site source")
 
 
 def load_latest_research_state():

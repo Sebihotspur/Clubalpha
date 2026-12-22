@@ -321,8 +321,8 @@ def verify_form_manifest(form_path: Path, manifest: dict, cutoff: datetime, *, r
         raise ValueError("missing_source_clearance_status")
     if manifest.get("research_only") and not research_only:
         raise ValueError("research_source_not_cleared_for_forecast")
-    if not manifest.get("research_only") and not manifest.get("permission_reference"):
-        raise ValueError("source_permission_unverified")
+    if not manifest.get("research_only"):
+        raise ValueError("fpl_core_source_permission_unverified")
     if manifest.get("form_sha256") != sha256(form_path):
         raise ValueError("form_manifest_hash_mismatch")
 

@@ -88,10 +88,20 @@ now requires `--club-form /local/new-dated-refresh/club_form.jsonl`,
 `--cutoff-utc` matching the refresh exactly, in addition to the usual
 fixture/Alpha/History/config inputs. A missing or mismatched manifest, cutoff,
 hash, config, score coverage or official target schedule blocks the run.
-`--research-form-refresh` explicitly labels a local research-only output;
-do not feed those outputs to the decision/publishing workflow. Otherwise
-the source permissions reference is required and the target kickoff must
-still be in the future. The old PL replay path is intentionally explicit:
+`--research-form-refresh` explicitly labels a local research-only output.
+The restriction is now also carried by the form rows, baseline predictions,
+contextual transform (including nested outputs), calibration and manifests.
+The decision CLI and policy, official freeze, market gate, registered
+forecast archive, public source readers and publisher reject research-only
+forecast artifacts before decision creation or publication. Adjacent
+manifest/report restrictions are checked even if individual rows were compacted.
+Ordinary legacy calibrated shadow forecasts remain valid. The current
+FPL Core adapter is hard-held in research mode: even a nonempty
+`--permission-reference` is only evidence for review, not clearance. Once
+appropriate permission or a separate authorized source is reviewed, a
+reviewed implementation change must explicitly clear the hold, rather than
+editing a JSON flag. An operational run must still precede target kickoff.
+The old PL replay path is intentionally explicit:
 `--replay-manifest <original frozen baseline manifest>` requires every
 input hash and the original prediction/report hashes to match. UCL callers
 are unchanged.
@@ -118,8 +128,16 @@ missing finals. GW16 player match sample: 492 rows, 356 joined to nine PL
 matches by source match ID; populated fields vary, and no player rows are
 used in the refresh or Player Quality.
 
-**Rights and provenance:** FPL Core is FotMob-derived, not independent
-validation. The repository's license metadata was unverified/absent. The
+**Rights and provenance (rechecked Dec 22):** FPL Core is FotMob-derived, not independent
+validation. GitHub repository metadata returned `license: null` and the
+root file listing contains no LICENSE file. The publisher describes its
+data schema but no upstream redistribution grant was verified. The
+[FotMob terms dated October 22](https://www.fotmob.com/tos.txt) require express
+written consent for data reuse; the [Fantasy Premier League terms](https://fantasy.premierleague.com/help/terms)
+also restrict automated extraction and commercial use. The [league's data
+permissions guidance](https://www.premierleague.com/en/news/102426) directs
+match-data permission inquiries to Football DataCo. Public access and
+schema compatibility do not establish rights. The
 [existing source permissions hold](adaptive-learning-loop.md) still applies;
 public availability is not permission for ongoing collection or reuse in
 Club Alpha. The study is local research only. No raw feed, player records

@@ -13,6 +13,7 @@ from collections import Counter
 from typing import Any
 
 from clubalpha.style_matchup import evaluate_style_matchup
+from clubalpha.forecast_boundary import inherit_restriction
 
 
 def _softmax(values: dict[str, float], temperature: float) -> dict[str, float]:
@@ -249,7 +250,7 @@ def contextualize_prediction(
         if total_change >= total_threshold
         else "suppressed" if total_change <= -total_threshold else "neutral"
     )
-    return {
+    output = {
         "contextual_interaction_version": config["version"],
         "status": config["status"],
         "fixture": dict(fixture),
@@ -304,3 +305,6 @@ def contextualize_prediction(
             )
         ),
     }
+    inherit_restriction(output["baseline"], baseline, home_profile, away_profile)
+    inherit_restriction(output["contextual"], baseline, home_profile, away_profile)
+    return inherit_restriction(output, baseline, home_profile, away_profile)
