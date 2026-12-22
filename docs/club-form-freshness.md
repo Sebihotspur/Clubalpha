@@ -107,10 +107,55 @@ input hash and the original prediction/report hashes to match. UCL callers
 are unchanged.
 
 The operator must supply a refreshed, captured league schedule and candidate
-files for each cycle. No network collector, scheduler, alert, paper gate or
-publisher was changed or enabled by this PR. Do not turn an old file into
+files for each cycle. No network collector, scheduler or alert was enabled;
+no paper decision criteria changed or production publisher invoked. Do not turn an old file into
 "fresh" by copying it or changing its timestamps. A failed refresh is a
 data blocker, not a football pass.
+
+### Dec 22 follow-up: fail closed on missing provenance
+
+The independent review of `b615caa` (`forecast_boundary.py` blob
+`912926e9d3d7df1321fefdc2bda9160d1c721f55`) reproduced a synthetic packet
+with a nonexistent linked contextual forecast and a non-SHA `test` receipt.
+The marker guard skipped unavailable sources. No production incident was
+observed. This follow-up closes the evidence hole without changing football
+probabilities, the paper gate criteria, or historical packets.
+
+New decision packets keep the existing flat six-source `provenance` map
+(baseline, contextual, prematch load, calibration and two locked configs).
+They additionally carry `decision_provenance_version` v2, explicit required
+`provenance_roles`, and `forecast_receipts` pinning both manifest/report
+pairs plus the dated Form refresh receipt. The actual contextual writer
+now emits its input/output manifest before decisions are built. The writer
+validates the source and receipt bytes, canonical repository-relative paths,
+all required baseline/context input links, the contextual-to-baseline link,
+Form file/hash/cutoff and the existing reuse-clearance verifier. It consumes
+the verified primary inputs, checks that the receipts have not changed
+before writing, and rejects inconsistent fixture IDs/identity. New
+operational packets require a complete permitted Form receipt; current
+FPL Core and unknown source versions are blocked by the existing verifier.
+Keep FotMob preferred if an appropriate reuse grant is documented; no
+outreach, paid subscription or automated collection is performed here.
+
+The public site readers and market gate's saved-packet loader verify source
+files and all SHA-256 receipts before use, and reject missing or mismatched
+bytes or any restricted source/sidecar. Site build failure prevents the
+publisher from contacting Vercel. A SHA-256 establishes byte integrity,
+not licensing, author identity, or football evidence quality. For new runs,
+retain the exact local manifest/report and receipt files with the forecast
+and do not rewrite them after the decision packet is sealed. Later
+publication metadata belongs in a separate dated receipt; do not amend a
+hash-pinned pre-decision manifest. No raw caches are added to the site.
+
+The eight existing MW9–16 decision artifacts have an explicit path-and-byte
+SHA-256 legacy list. All eight have their six original sources present and
+matching plus valid forecast manifests/reports and contextual baseline
+links. They remain readable without fabricating a new v2 receipt or
+requiring newly captured raw legacy inputs. A copied/mutated packet, a
+missing source even for a listed historical control, or a future unversioned
+packet fails closed. Historical forecast-only replays retain their existing
+manifest/hash verification. No historical decision or forecast bytes were
+changed. This is a draft review fix only; no deployment or paper entry.
 
 ## Candidate evaluation, local Dec 21 cutoff
 
