@@ -181,3 +181,30 @@ Unapproved counterfactuals only: the raw-price book settled 1/3 for
 **−0.916667u**, and the structural discretionary queue settled 4/6 for
 **−0.062435u**, with one candidate pending. The model-only record is
 6/9 sides and 5/9 totals. No actual entry or change in model/sizing follows.
+
+## Matchweek 16 — final reconciliation, December 22
+
+Chelsea 0–2 Aston Villa closes all ten fixtures. The final was verified
+against the [Chelsea report](https://www.chelseafc.com/en/news/article/match-report-chelsea-0-2-aston-villa)
+and [Aston Villa report](https://www.avfc.co.uk/news/2026/december/21/report-chelsea-0-2-aston-villa),
+with identity and kickoff matched to the previously captured official
+league schedule (league fixture 155; canonical fixture 5795569).
+The score-only stream is appended separately; no xG, minutes or lineup
+facts were inferred. The frozen decision is dated December 16 13:13 UTC
+and the saved Kalshi 1X2 snapshot predates kickoff at 13:13 UTC that day.
+There is no saved executable totals quote for this match.
+
+The archived partial ledger was reproduced exactly except its generation
+timestamp using the previous gate and unapproved review replay. The final
+ledger still records zero official MW16 entries and season official P&L
+**+0.195439u gross**. The entire standardized bankroll simulation
+(positions and financial results) is unchanged at **$94,637.24 gross**
+(−5.36% from $100,000); coverage is now 110/110 priced fixtures with
+results. The historical reconstruction disclosure and the locked sizing,
+execution and risk rules remain unchanged.
+
+The unpriced Over 2.5 discretionary direction lost, affecting only its
+hit count: the structural queue finishes 4/7, **−0.062435u** gross
+counterfactual across six priced directions. The raw-price book remains
+1/3 for **−0.916667u**. Model-only hits are **6/10 1X2, 5/10 O/U 2.5**.
+No approval or missed entry was reconstructed; no trade was placed.
